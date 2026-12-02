@@ -2,7 +2,7 @@
 <HEAD1>EM for Mixture Models</HEAD1>
 This is the supporting page for my AI-STEP 2026 talk with the above title.
 <UL>
-<LI><LINK>Slides</LINK></LI>
+<LI><LINK to="aistep2026show.pdf">Slides</LINK></LI>
 <LI>Toy data sets:
 <UL>
 <LI><LINK to="measurements.txt">measurements.txt</LINK></LI>
