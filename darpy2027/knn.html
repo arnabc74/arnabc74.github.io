@@ -1,0 +1,733 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 24 19:53:48 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>k-nearest neighbour method</h3>
+<ul>
+<li>1. <a href="#N10007">k-nearest neighbour method</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000A">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N10017"> Read the data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. <a href="#N10021"> Divide into training and test samples</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.3. <a href="#N10029"> Standardise explanatory variables</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.4. <a href="#N10033"> Fit KNN classifier</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.5. <a href="#N1003F"> Predict class membership</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.6. <a href="#N10047"> Classification performance</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.7. <a href="#N10053"> Predict class probabilities</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.8. <a href="#N1005D"> Try different values of k</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.9. <a href="#N1006B"> Plot accuracy against k</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N1007C">R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. <a href="#N10089"> Read the data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. <a href="#N10093"> Divide into training and test samples</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.3. <a href="#N100A1"> Standardise explanatory variables</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.4. <a href="#N100AF"> Fit KNN classifier</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.5. <a href="#N100B9"> Classification performance</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.6. <a href="#N100C7"> Try different values of k</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.7. <a href="#N100DB"> Plot accuracy against k</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.8. <a href="#N100E5"> Predict class probabilities</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">k-nearest neighbour method</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. k-nearest neighbour method</a>
+</h1>
+
+<h2>
+<a name="N1000A"><span class="header">1.1</span>.
+Python</a>
+</h2>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# Install once, if necessary:
+# pip install pandas scikit-learn matplotlib
+<p></p>
+import pandas as pd
+import matplotlib.pyplot as plt
+<p></p>
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+<p></p>
+from sklearn.metrics import (
+    confusion_matrix,
+    classification_report,
+    accuracy_score
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10017"><span class="header">1.1.1</span>.  Read the data</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+# Three columns: X1, X2, Class
+data = pd.read_csv("classification_data.csv")
+<p></p>
+X = data\frac "X1", "X2"
+y = data["Class"]
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10021"><span class="header">1.1.2</span>.  Divide into training and test samples</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,
+    random_state=123,
+    stratify=y
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10029"><span class="header">1.1.3</span>.  Standardise explanatory variables</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+scaler = StandardScaler()
+<p></p>
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10033"><span class="header">1.1.4</span>.  Fit KNN classifier</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+k = 5
+<p></p>
+knn_model = KNeighborsClassifier(
+    n_neighbors=k,
+    weights="uniform",
+    metric="euclidean"
+)
+<p></p>
+knn_model.fit(X_train_scaled, y_train)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1003F"><span class="header">1.1.5</span>.  Predict class membership</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+y_pred = knn_model.predict(X_test_scaled)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10047"><span class="header">1.1.6</span>.  Classification performance</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+<p></p>
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+<p></p>
+print("Test Accuracy:",
+      accuracy_score(y_test, y_pred))
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10053"><span class="header">1.1.7</span>.  Predict class probabilities</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+probabilities = knn_model.predict_proba(X_test_scaled)
+<p></p>
+print("\nPredicted class probabilities:")
+print(pd.DataFrame(
+    probabilities,
+    columns=knn_model.classes_
+))
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1005D"><span class="header">1.1.8</span>.  Try different values of k</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+print("\nAccuracy for different values of k:")
+<p></p>
+for k in range(1, 16):
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train_scaled, y_train)
+<p></p>
+    predictions = model.predict(X_test_scaled)
+<p></p>
+    print(
+        "k =", k,
+        " Accuracy =", round(
+            accuracy_score(y_test, predictions), 4
+        )
+    )
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1006B"><span class="header">1.1.9</span>.  Plot accuracy against k</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+k_values = range(1, 16)
+accuracies = []
+<p></p>
+for k in k_values:
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train_scaled, y_train)
+<p></p>
+    predictions = model.predict(X_test_scaled)
+<p></p>
+    accuracies.append(
+        accuracy_score(y_test, predictions)
+    )
+<p></p>
+plt.plot(k_values, accuracies, marker="o")
+plt.xlabel("Number of neighbours (k)")
+plt.ylabel("Test accuracy")
+plt.title("KNN: Accuracy versus k")
+plt.xticks(list(k_values))
+plt.grid(True)
+plt.show()
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<h2>
+<a name="N1007C"><span class="header">1.2</span>.
+R</a>
+</h2>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# ============================================
+# K-Nearest Neighbour Classification: R
+# ============================================
+<p></p>
+# Install once, if necessary
+# install.packages("class")
+<p></p>
+library(class)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10089"><span class="header">1.2.1</span>.  Read the data</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# Three columns: X1, X2, Class
+data = read.csv("classification_data.csv")
+<p></p>
+# Treat class identifiers as categorical
+data$Class = as.factor(data$Class)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10093"><span class="header">1.2.2</span>.  Divide into training and test samples</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+set.seed(123)
+<p></p>
+n = nrow(data)
+<p></p>
+train_index = sample(
+  seq_len(n),
+  size = floor(0.75 * n)
+)
+<p></p>
+train_data = data[train_index, ]
+test_data  = data[-train_index, ]
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100A1"><span class="header">1.2.3</span>.  Standardise explanatory variables</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# Calculate mean and standard deviation
+# using training data only
+<p></p>
+means = sapply(train_data[, c("X1", "X2")], mean)
+sds   = sapply(train_data[, c("X1", "X2")], sd)
+<p></p>
+# Standardise training data
+X_train = scale(
+  train_data[, c("X1", "X2")],
+  center = means,
+  scale = sds
+)
+<p></p>
+# Standardise test data using training parameters
+X_test = scale(
+  test_data[, c("X1", "X2")],
+  center = means,
+  scale = sds
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100AF"><span class="header">1.2.4</span>.  Fit KNN classifier</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+k = 5
+<p></p>
+predicted_class = knn(
+  train = X_train,
+  test = X_test,
+  cl = train_data$Class,
+  k = k
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100B9"><span class="header">1.2.5</span>.  Classification performance</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+cat("\nConfusion Matrix:\n")
+<p></p>
+print(table(
+  Actual = test_data$Class,
+  Predicted = predicted_class
+))
+<p></p>
+# Test accuracy
+accuracy = mean(predicted_class == test_data$Class)
+<p></p>
+cat("\nTest Accuracy:", accuracy, "\n")
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100C7"><span class="header">1.2.6</span>.  Try different values of k</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+cat("\nAccuracy for different values of k:\n")
+<p></p>
+k_values = 1:15
+accuracies = numeric(length(k_values))
+<p></p>
+for (i in seq_along(k_values)) {
+<p></p>
+  k = k_values[i]
+<p></p>
+  prediction = knn(
+    train = X_train,
+    test = X_test,
+    cl = train_data$Class,
+    k = k
+  )
+<p></p>
+  accuracies[i] = mean(
+    prediction == test_data$Class
+  )
+<p></p>
+  cat(
+    "k =", k,
+    " Accuracy =", round(accuracies[i], 4),
+    "\n"
+  )
+}
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100DB"><span class="header">1.2.7</span>.  Plot accuracy against k</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+plot(
+  k_values,
+  accuracies,
+  type = "b",
+  pch = 19,
+  xlab = "Number of neighbours (k)",
+  ylab = "Test accuracy",
+  main = "KNN: Accuracy versus k"
+)
+<p></p>
+grid()
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100E5"><span class="header">1.2.8</span>.  Predict class probabilities</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# Use prob = TRUE to obtain the proportion
+# of neighbours voting for the winning class.
+<p></p>
+prediction_prob = knn(
+  train = X_train,
+  test = X_test,
+  cl = train_data$Class,
+  k = 5,
+  prob = TRUE
+)
+<p></p>
+# The attribute gives the winning-class probability
+winning_class_probability = attr(
+  prediction_prob, "prob"
+)
+<p></p>
+cat("\nPredicted classes:\n")
+print(prediction_prob)
+<p></p>
+cat("\nWinning-class probabilities:\n")
+print(winning_class_probability)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

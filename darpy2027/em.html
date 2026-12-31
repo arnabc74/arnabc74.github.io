@@ -1,0 +1,564 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 31 09:36:45 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Project 1: EM algorithm for language translation</h3>
+<ul>
+<li>1. <a href="#N1000A">Project 1: EM algorithm for language translation</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1004F">The basic idea</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N10085">The EM algorithm</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.3. <a href="#N100F8">Back to stochastic dictionary</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.1. <a href="#N1010B">The random experiment</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.4. <a href="#N1015B">Notation</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.5. <a href="#N1018C">Writing the complete log-likelihood</a>
+</li>
+</ul>
+<hr/>
+$\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\t}[1]{^{(#1)}}
+\newcommand{\ldie}{\ell_{die}}
+\newcommand{\ello}{\ell_{observed}}
+\newcommand{\hello}{\hat\ell_{observed}}
+\newcommand{\ellc}{\ell_{complete}}
+\newcommand{\v}[1]{\boldsymbol{#1}}
+$
+<title xmlns="">Project 1: EM algorithm for language translation</title>
+
+<h1>
+<a name="N1000A"><span class="header">1</span>. Project 1: EM algorithm for language translation</a>
+</h1>
+Here we shall deal with two languages $\calA$
+and $\calB.$ We already know $\calA.$,
+while $\calB$ is a new language.  We want to build a system
+that will create a <b><font color="red" size="40">stochastic dictionary</font></b> from $\calA$
+to $\calB$  based on
+a <b><font color="red" size="40">parallel corpus</font></b>. Let us understand these two
+terms.
+<p></p>
+A <b><font color="red" size="40">stochastic dictionary</font></b> gives for each 
+word in $\calA$ all the possible translations in $\calB,$ along
+with probabilities (denoting how commonly the translations are
+used).
+<p></p>
+A <b><font color="red" size="40">parallel corpus</font></b> is a set of sentences
+in $\calA$ and their translations in $\calB.$
+If $\calA$ is English and $\calB$ is Bengali a pair of
+sentences could be
+<ul>
+
+<li>("I love you very much","আমি তোমাকে ভীষণ ভালোবাসি৷)"</li>
+
+<li>("I also love my country","আমি আমার দেশকেও ভালোবাসি৷)"</li>
+
+<li>("I do not love selfish people","আমি স্বার্থপর মানুষদের
+ভালোবাসি না৷)"</li>
+
+</ul>
+
+<p></p>
+
+<h2>
+<a name="N1004F"><span class="header">1.1</span>.
+The basic idea</a>
+</h2>
+Let's see how we may construct a stochastic dictionary from the
+parallel corpus above.  Just by looking at these
+sentences you can see that the words "I" and "love" occur in all
+the first three English sentences, and the words "আমি" and
+"ভালোবাসি" occur in the corresponding Bengali sentences. So
+possibly these two pairs of words mean the same thing.
+<p></p>
+This is captured in the following  dictionary:
+<ul>
+
+<li>"I" $\rightarrow$  {"আমি":0.5, "ভালোবাসি":0.5}.</li>
+
+<li>"love" $\rightarrow$  {"আমি":0.5, "ভালোবাসি":0.5}.</li>
+
+</ul>
+Of course, as you encounter more paired sentences like
+<ul>
+
+<li>("I am hungry", আমি ক্ষুধার্ত)</li>
+
+<li>("Chirst said, 'Love all'", "খ্রীষ্ট বলেছেন, 'সবাইকে ভালোবাসো")</li>
+
+<li>("The tennis umpire  shouted, 'Love all'", "টেনিসের আম্পায়ার
+হাঁকলেন, 'সবাই শূন্য")</li>
+
+</ul>
+your stochastic dictionary will eventually update to something
+like:
+<ul>
+
+<li>"I" $\rightarrow$  {"আমি":1}.</li>
+
+<li>"love" $\rightarrow$  {"ভালোবাসো":0.49,
+"ভালোবাসি":0.49, শূন্য:0.02}.</li>
+
+</ul>
+
+<p></p>
+ IBM used the <b><font color="red" size="40">EM algorithm</font></b> to implement this intuitive approach
+in a computer. Let us take a quick look at this algorithm before
+proceeding further.
+<p></p>
+
+<h2>
+<a name="N10085"><span class="header">1.2</span>.
+The EM algorithm</a>
+</h2>
+Consider this die:
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/die.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+Here the probabilities of the different faces are all known
+functions of a single unknown parameter. We want to estimate that
+parameter.
+<p></p>
+We roll the die 8 times to get  2, 6, 1, 6, 5, 3, 1, 6.
+<p></p>
+Then we can use maximum likelihood estimation to
+estimate $\theta $ by maximising the
+likelihood, $L_{\small die}(\theta),$ or, equivalently, the log-likelihood, $\ell_{\small die}(\theta).$
+$$\begin{eqnarray*}
+L_{\small die}(\theta) &amp; = &amp; p_1(\theta)^2 p_2(\theta) p_3(\theta)^1
+p_4(\theta)^0p_5(\theta)^1p_6(\theta)^3\\
+\ell_{\small die}(\theta) &amp; = &amp; 2 \log(p_1(\theta))+  \cdots + 3
+\log(p_6(\theta)).
+\end{eqnarray*}$$
+Now suppose our vision is blurred, and we can only see the
+parities. 
+In other words, the die has now been flattened into a coin.
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/die2coin.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+
+<center>
+<table style="" border="1">
+
+<tr>
+<th colspan="" rowspan="">Was</th> <td colspan="" rowspan=""> 2 </td><td colspan="" rowspan=""> 6 </td><td colspan="" rowspan=""> 1 </td><td colspan="" rowspan=""> 6 </td><td colspan="" rowspan=""> 5 </td><td colspan="" rowspan=""> 3 </td><td colspan="" rowspan=""> 1 </td><td colspan="" rowspan=""> 6</td>
+</tr>
+
+<tr>
+<th colspan="" rowspan="">Becomes</th> <td colspan="" rowspan=""> ev </td><td colspan="" rowspan=""> ev </td><td colspan="" rowspan=""> od </td><td colspan="" rowspan=""> ev </td><td colspan="" rowspan=""> od </td><td colspan="" rowspan=""> od </td><td colspan="" rowspan=""> od </td><td colspan="" rowspan=""> ev
+</td>
+</tr>
+
+</table>
+</center>
+Can we estimate $\theta $ now?
+<p></p>
+You can of course maximise the new log-likelihood:
+$$\begin{eqnarray*}
+\ell_{\small coin}(\theta) &amp; = &amp; 5
+\log(p_1(\theta)+p_3(\theta)+p_5(\theta))+\\
+&amp; &amp; \quad 3
+\log(p_2(\theta)+p_4(\theta)+p_6(\theta))
+\end{eqnarray*}$$
+But a sum inside a log is difficult to manipulate
+analytically. So, instead we may use a different strategy called
+the EM algorithm. It is an iterative algorithm that will
+update $\theta $ step by step. We shall start with an
+initial guess $\theta_0.$ Using this we shall compute
+$$
+E(\ldie(\theta)|{\mathrm data}),
+$$
+and maximise that. The maximising $\theta$ will be
+called $\theta_1,$ and we shall proceed like this.
+<p></p>
+Let us compute this conditional
+expectation. In $\ldie(\theta)$ we need the frequency of
+occurence of each face. So we shall need to find conditional
+expectations of these face-frequencies given the
+parity-frequencies. As an example, let us
+find $E(X_6|n_{even}).$ It is
+$$
+\frac{p_6(\theta_0)}{p_2(\theta_0)+p_4(\theta_0)+p_6(\theta_0)}\times n_{even}.
+$$
+Indeed, it is a remarkable fact that the EM algorithm will
+eventually converge to the maximiser
+of $\ell_{coin}(\theta).$ If the $p_i(\cdot)$'s are not
+too complicated, then direct maximisation
+of $\ell_{coin}(\theta)$ is probably easier. But for more
+complicated examples (like the stochastic dictionary problem),
+the EM algorithm is much easier to implement.
+<p></p>
+
+<h2>
+<a name="N100F8"><span class="header">1.3</span>.
+Back to stochastic dictionary</a>
+</h2>
+Every application of the EM algorithm follows this die-to-coin
+idea: you have a full random experiment for which MLE is
+easy. But part of the outcome has been suppressed. In general, we
+use the terms $\ellc(\cdot)$ and $\ello(\cdot)$
+instead of $\ldie(\cdot)$ and $\ell_{coin}(\cdot),$ respectively.
+<p></p>
+So we visualise the parallel corpus as a partly-suppressed
+outcome of a random experiment.
+<p></p>
+
+<h3>
+<a name="N1010B"><span class="header">1.3.1</span>. The random experiment</a>
+</h3>
+Every random experiment starts with some specified numbers (like
+number of tosses to be performed, probability of head of the cin
+to be tossed). It ends with some random outcome. Some of the
+fixed numbers may also be published (like number of tosses performed).
+<p></p>
+In our case the fixed things are:
+<ul>
+<li>Complete vocabulary (a list of all possible words)
+for $\calA.$ (published)</li>
+
+<li>Complete vocabulary for $\calB.$ (published)</li>
+
+<li>A
+stochastic $\calA$-to-$\calB$ dictionary (to be estimated).
+</li>
+
+<li>A list of sentences in $\calA$ (published).</li>
+
+<li>For each of these sentences, the number of
+words in the corresponding sentence in $\calB$ (published).
+</li>
+</ul>
+With these inputs the random experiment proceeds to translate
+the $\calA$ sentence to a $\calB$ sentence. Each
+sentence is translated independently of the rest. Each position
+of the translated sentence is filled in an iid fashion as follows:
+<ol type="">
+
+<li>One position of the $\calA$ sentence or NULL is picked
+uniformly. This will be called the <b><font color="red" size="40">source</font></b> for that position.
+</li>
+
+<li>A $\calB$ word is obtained according to the entry of the
+stochastic dictionary of the $\calA$ word in the chosen
+position (or NULL).
+</li>
+
+</ol>
+Here is what is published:
+<ul>
+
+<li>The generated $\calB$ sentences.</li>
+
+<li>The sources of all the words in them.</li>
+
+</ul>
+This is the complete version (like the die in our toy
+example). Now part of the output is suppressed. The part to be
+suppressed are the sources.
+<p></p>
+
+<h2>
+<a name="N1015B"><span class="header">1.4</span>.
+Notation</a>
+</h2>
+Let our parallel corpus be denoted by
+$$
+(A\t1,B\t1),...,(A\t K,B\t K).
+$$
+Let $A\t k$ be $(a\t k_1,...,a\t k_{m_k}).$ Let $B\t
+i$ have length $n_i.$ Let the vocabularies
+for $\calA$ and $\calB$ be of length $M$
+and $N,$ respectively.
+<p></p>
+Let the stochastic dictionary entry for a word $a$
+in $\calA$ assign probability $\theta(a,b)$ to a
+word $b$ in $\calB.$
+<p></p>
+
+<h2>
+<a name="N1018C"><span class="header">1.5</span>.
+Writing the complete log-likelihood</a>
+</h2>
+Recall that we are processing each position of the $\calB$
+sentences independently. So each such position will contribute a
+factor to the final likelihood. The contribution of the $j$-th position
+in the $k$-th $\calB$ sentence is:
+$$
+\frac{1}{m_k+1} \theta(a\t k_{S\t k_j},b\t k_j),
+$$
+where $S\t k_j$ is the source for the $j$-th position
+in the $k$-th $\calB$ sentence.
+<p></p>
+So
+$$\ellc(\v \theta) = \sum_{k=1}^K\sum_{j=1}^{n_k}
+\big[-\log(m_k+1)+\log \theta(a\t k_{S\t k_j},b\t k_j)\big].
+$$
+Now the conditional expectation
+of $\log \theta(a\t k_{S\t k_j},b\t k_j)$
+is just
+$$
+\sum_{i=1}^{m\t k}\log \theta(a\t k_{i},b\t k_j)P(S\t k_j=i|\mathrm{data}),
+$$
+where
+$$
+P(S\t k_j=i|\mathrm{data}) = \frac{ \theta({a\t k_i}, b\t k_j) }{
+\sum_{r=0}^{m\t k}  \theta({a\t k_r}, b\t k_j)}
+\text{ for } i=0,1,...,m\t k.
+$$
+This diagram will help you to understand the formula above:
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/bayes.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+
+<p></p>
+So the conditional expectation of the log-likelihood is
+$$\begin{eqnarray*}
+\sum_{i=1}^{m\t k}\log \theta(a\t k_{i},b\t k_j)P(S\t
+k_j=i|\mathrm{data})
+&amp; = &amp; \sum_{a\in\calA}\sum_{b\in\calB} \log( \theta(a\t k_i,b\t
+k_j) t(a,b),
+\end{eqnarray*}$$
+where
+$$\begin{eqnarray*}
+t(a,b)
+&amp; = &amp;  \sum_{k=1}^K N_k(a,b),
+\end{eqnarray*}$$
+where
+$$
+N_k(a,b) = \left\{\begin{array}{ll}\frac{\theta_0(a,b)}{\sum_{i=0}^{m_k} \theta_0(a\t k_i,b)}&\text{if }a\in A\t k\text{ and } b\in B\t
+k\\
+0&\text{otherwise.}
+\end{array}\right.
+$$
+In the M-step we maximise this wrt $\theta(a,b)$'s subject
+to $\forall a\in\calA~~\sum_{b\in\calB} \theta(a,b) = 1.$
+<p></p>
+Using Lagrange multiplier method, we get
+$$
+\theta_1(a,b) = \frac{t(a,b)}{\sum_{b'\in\calB} t(a,b')}.
+$$
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

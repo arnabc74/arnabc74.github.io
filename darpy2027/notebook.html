@@ -1,0 +1,464 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Fri Dec 25 17:40:39 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Notebooks</h3>
+<ul>
+<li>1. <a href="#N10007">Notebooks</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000A">The concept</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N10048">Quarto</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. <a href="#N10050">Static rendering with R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. <a href="#N10068">Static rendering with Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.3. <a href="#N10072">Dynamic rendering with Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.4. <a href="#N10092">Dynamic rendering with R</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Notebooks</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Notebooks</a>
+</h1>
+
+<h2>
+<a name="N1000A"><span class="header">1.1</span>.
+The concept</a>
+</h2>
+Here is a program:
+<pre>
+sum = 0
+for(i in 1:100) {
+   sum = sum + x[i];
+}
+avg = sum/100;
+</pre>
+These lines are instructions for the computer. To a lay person this looks like gibberish.
+In the very old days that was hardly a problem, as no lay person
+back then ever wanted to <i>read</i>
+a program.
+<p></p>
+But as computers became more popular,
+even lay people  had to read programs. So codes needed to be  more human friendly. The
+first step to achieve this was to add comments:
+<pre>
+
+<font color="#ff0000"># Compute average of 100 numbers x[1],...,x[100]</font>
+sum = 0
+for(i in 1:100) {
+   sum = sum + x[i];
+}
+avg = sum/100;
+</pre>
+So now we have two descriptions: the comments for the human
+readers, and the actual code
+for the computer. Now there arose the question of their being compatible. For instance,
+was the comment updated when after debugging a piece of code?
+<p></p>
+To keep an eye on what various parts of the code is actually
+doing, people wanted local outputs to be embedded
+in the comment:
+<pre>
+
+<font color="#ff0000"># Compute average of 100 numbers x[1],...,x[100]</font>
+sum = 0
+for(i in 1:100) {
+   sum = sum + x[i];
+}
+avg = sum/100;
+print(avg)
+<font color="#ff0000">#Output:</font> <font color="#0000ff">238.98</font>
+
+</pre>
+This blue part of the comment is to be generated automatically by actually
+running the code.
+<p></p>
+So now the  programmer has to write three things:
+<ul>
+
+<li>Write the code in chunks.</li>
+
+<li>Write human readable comments between the chunks.</li>
+
+<li>Insert suitable output statements in each chunk.</li>
+
+</ul>
+The file where these three things are done is called
+the <b><font color="red" size="40">source file</font></b>.
+<p></p>
+The process of turning this into a human-readable commented version, where
+the program is run and the gaps in the comment are filled in
+automatically, is called <b><font color="red" size="40">rendering</font></b>. The outcome of
+rendering is a html or pdf or MS Word document. The comments may
+include formatted text (bold, italics etc), images, links etc.
+<p></p>
+Everytime you change the source file, you have to
+render it afresh to update the human readable document.
+<p></p>
+Then people got more ambitious. They did not want to have two
+different documents. They wanted the human readable document to
+be dynamic. Of course, it is not possible with pdf or MS Word. But it is
+possible with html. You open the document in a browser, and see
+the comments, code snippets and the embedded automatic
+outputs. But now you can edit the comments and the code snippets
+and the embedded outputs automatically change without your having
+to render. You even add fresh comments and/or code. Such a dynamic human readable document is called a
+<b><font color="red" size="40">notebook</font></b>. 
+<p></p>
+
+<h2>
+<a name="N10048"><span class="header">1.2</span>.
+Quarto</a>
+</h2>
+Quarto is a publishing system that combines static elements
+(<i>e.g.</i>, text, images, links) and dynamic elements (generated
+programmatically). Now the static aspect of Quarto is based on R,
+and so if you want to use Python, you need to do some extra preparation.
+The dynamic aspect of Quarto on the other hand is based on
+Python, and so in order to use R there you need to some extra
+work. 
+<p></p>
+
+<h3>
+<a name="N10050"><span class="header">1.2.1</span>. Static rendering with R</a>
+</h3>
+This is the simplest case. Here is a typical source file:
+<pre>
+---
+title: "A simple Quarto example"
+---
+## A heading
+<p></p>
+Here is a little R code:
+```{r}
+cat("It works!")
+```
+This is a link: [Google](https://www.google.com).
+<p></p>
+And here is an image ![A picture](image/jup2.png)
+<p></p>
+And some graphics output:
+<p></p>
+```{r}
+plot(1:90)
+```
+You can use evaluate R expressions like `{r} 2+sum(1:5)`. The
+space after the `{r}` is important.
+</pre>
+To render it you will need to install Quarto in your system. Also
+you need to install the R package RMarkdown.
+<p></p>
+You render it to pdf like this:
+<pre>
+quarto render myfile.qmd --to pdf
+</pre>
+You render it to pdf like this:
+<pre>
+quarto render myfile.qmd --to html
+</pre>
+
+<p></p>
+
+<h3>
+<a name="N10068"><span class="header">1.2.2</span>. Static rendering with Python</a>
+</h3>
+If you want to use Python, then you shall also need to install
+the R package <tt><font size="+2" color="red">reticulate</font></tt>. You can freely mix R and
+Python in the source file.
+<p></p>
+Also IRkernel in R and
+jupyter-client in pip. Then IRkernel::installspec() can let
+jupyter know about R.
+<p></p>
+
+<h3>
+<a name="N10072"><span class="header">1.2.3</span>. Dynamic rendering with Python</a>
+</h3>
+To turn a qmd file into a notebook, you have to specify
+the <b><font color="red" size="40">kernel</font></b>, <i>i.e.</i>, the program which will run the
+code chunks to produce output dynamically. We shall first show
+the Python kernel case.
+<p></p>
+Here is a source file:
+<p></p>
+
+<pre>
+---
+title: "A simple Quarto example"
+jupyter: python3
+---
+## A heading
+<p></p>
+Here is a little Python  code:
+```{python}
+import matplotlib.pyplot as plt
+print("It works!")
+```
+This is a link: [Google](https://www.google.com).
+<p></p>
+And here is an image ![A picture](image/jup2.png)
+<p></p>
+And some graphics output:
+<p></p>
+```{python}
+plt.plot([1,4,5,2])
+```
+You can use evaluate Python  expressions like `{python} 2+sum(range(5))`. The
+space after the `{python}` is important.
+</pre>
+Now render it as
+<pre>
+quarto render myfile.qmd --to ipynb
+</pre>
+Finally open it locally as
+<pre>
+jupyter notebook
+</pre>
+and click on the generated ipynb file.
+<p></p>
+
+<h3>
+<a name="N10092"><span class="header">1.2.4</span>. Dynamic rendering with R</a>
+</h3>
+As I have already mentioned, dynamic rendering works most easily
+for Python. Do use R, you need to
+install <tt><font size="+2" color="red">jupyter-client</font></tt> in your system and
+the <tt><font size="+2" color="red">IRkernel</font></tt> package in R. Then inside R you run:
+<tt><font size="+2" color="red">
+IRkernel::installspec()
+</font></tt>
+This connects to <tt><font size="+2" color="red">jupyter-client</font></tt> and lets jupyter
+know about the IRkernel. All this is to be done only once.
+<p></p>
+Here is a source file:
+<pre>
+---
+title: "A simple Quarto example"
+jupyter: <font color="#ff0000">ir</font>
+---
+## A heading
+<p></p>
+Here is a little R code:
+```{r}
+cat("It works!")
+```
+This is a link: [Google](https://www.google.com).
+<p></p>
+And here is an image ![A picture](image/jup2.png)
+<p></p>
+And some graphics output:
+<p></p>
+```{r}
+plot(1:90)
+```
+You can use evaluate R expressions like `{r} 2+sum(1:5)`. The
+space after the `{r}` is important.
+</pre>
+Now proceed with the rendering as for Python.
+<p></p>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

@@ -1,0 +1,420 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 24 05:37:53 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Loading data from a data file</h3>
+<ul>
+<li>1. <a href="#N10007">Loading data from a data file</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000C">CSV Format</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N1004F">Python code</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. <a href="#N10059">R code</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N10063">Excel format</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.3. <a href="#N10080">Hierarchical Data Format (HDF)</a>
+</li>
+</ul>
+<hr/>
+  
+<title xmlns="">Loading data from a data file</title>
+  
+<h1>
+<a name="N10007"><span class="header">1</span>. Loading data from a data file</a>
+</h1>
+  Most often you will load data from a data file. The different
+  file formats that we shall discuss here are CSV, Excel and HDF.
+<p></p>
+  
+<h2>
+<a name="N1000C"><span class="header">1.1</span>.
+CSV Format</a>
+</h2>
+
+<p></p>
+  A CSV (Comma-Separated Values) file is a plain-text format used to store tabular data, where each line represents a row and values within a row are separated by commas. It is lightweight, human-readable, and widely supported across spreadsheets, databases, and programming languages.
+<p></p>
+  The basic structure is as follows:
+  <ul>
+    
+<li>
+<b><font color="red" size="40">Header row:</font></b> Often the first line, defining column names (<i>e.g.</i>, Name,Age,City).</li>
+    
+<li>
+<b><font color="red" size="40">Data rows:</font></b> Subsequent lines containing values matching those columns (<i>e.g.</i>, Priya,28,Siliguri).</li>
+  
+</ul>
+
+<p></p>
+  Beware of the special cases:
+<p></p>
+  
+<ul>
+    
+<li>
+<b><font color="red" size="40">Commas inside values:</font></b> If a text field contains a comma (<i>e.g.</i>, "Siliguri, West Bengal"), the entire value must be wrapped in double quotes so the parser doesn't split it into two columns.</li>
+    
+<li>
+<b><font color="red" size="40">Quotes inside values:</font></b> A double quote within an already-quoted field must be escaped by doubling it (<i>e.g.</i>, "She said ""Hello""").</li>
+    
+<li>
+<b><font color="red" size="40">Line breaks inside cells:</font></b> Multi-line text within a single cell is valid only if the field is enclosed in double quotes; otherwise, the newline prematurely starts a new row.</li>
+    
+<li>
+<b><font color="red" size="40">Alternative delimiters:</font></b> In regions where a comma is used as a decimal separator (like parts of Europe), "CSV" files often use semicolons (;) or tabs (\t) instead.</li>
+    
+<li>
+<b><font color="red" size="40">Trailing spaces and empty values:</font></b> Leading/trailing spaces outside quotes (<i>e.g.</i>, Apple, Banana) may or may not be trimmed depending on the parser. Consecutive commas (A,,C) represent an empty/null field.</li>
+  
+</ul>
+  
+<h3>
+<a name="N1004F"><span class="header">1.1.1</span>. Python code</a>
+</h3>
+  
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">import pandas as pd
+<p></p>
+    df = pd.read_csv("data.csv")
+<p></p>
+    print(df)
+    print(df.dtypes)</code>
+</pre>
+</fieldset>
+  
+<h3>
+<a name="N10059"><span class="header">1.1.2</span>. R code</a>
+</h3>
+  
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">df = read.csv("data.csv",
+    stringsAsFactors=FALSE)
+<p></p>
+    print(df)
+    str(df)</code>
+</pre>
+</fieldset>        
+
+<p></p>
+  
+<h2>
+<a name="N10063"><span class="header">1.2</span>.
+Excel format</a>
+</h2>
+  You will use this format for most small data sets from
+  clients. As an Excel file may contain formatting
+  interfering with data loading, it is safest to turn it
+  into a CSV file first, and then load it. But if you do
+  need to load it directly:
+<p></p>
+  
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">import pandas as pd
+<p></p>
+    df = pd.read_excel("data.xlsx", sheet_name=0)
+<p></p>
+    print(df)
+    print(df.dtypes)
+<p></p>
+    df = pd.read_excel("data.xlsx", sheet_name="Sheet1")</code>
+</pre>
+</fieldset>
+
+<p></p>
+  
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">library(readxl)
+<p></p>
+    df = read_excel("data.xlsx",
+    sheet=1)
+<p></p>
+    df = as.data.frame(df)
+<p></p>
+    print(df)
+    str(df)
+<p></p>
+    df = read_excel("data.xlsx",
+    sheet="Sheet1")</code>
+</pre>
+</fieldset>
+
+<p></p>
+  
+<h2>
+<a name="N10080"><span class="header">1.3</span>.
+Hierarchical Data Format (HDF)</a>
+</h2>
+  HDF (specifically HDF5) is an open-source file format and data model designed to store, manage, and organize large, complex, and heterogeneous datasets efficiently.
+<p></p>
+  
+<font color="purple"><b>To do:</b>Need a diagrammatic representation of the format</font>
+
+<p></p>
+  
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">import pandas as pd
+<p></p>
+    df = pd.read_hdf("data.h5", key="mydata")
+<p></p>
+    print(df)
+    print(df.dtypes)
+<p></p>
+    with pd.HDFStore("data.h5", mode="r") as store:
+    print(store.keys())</code>
+</pre>
+</fieldset>
+
+<p></p>
+  You can also use:
+  <fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">import h5py
+    import pandas as pd
+<p></p>
+    with h5py.File("data.h5", "r") as f:
+<p></p>
+    print(list(f.keys()))
+<p></p>
+    x = f["mydata"}{:]
+<p></p>
+    df = pd.DataFrame(x)</code>
+</pre>
+</fieldset>
+
+<p></p>
+  
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">if (!requireNamespace("BiocManager", quietly=TRUE))
+    install.packages("BiocManager")
+<p></p>
+    BiocManager::install("rhdf5")
+    library(rhdf5)
+<p></p>
+    # Inspect the contents
+    h5ls("data.h5")
+<p></p>
+    # Read a particular dataset
+    x = h5read("data.h5", "mydata")
+<p></p>
+    # Convert to data frame
+    df = as.data.frame(x)
+<p></p>
+    print(df)
+    str(df)</code>
+</pre>
+</fieldset>
+  
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

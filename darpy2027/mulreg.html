@@ -1,0 +1,1159 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 24 19:19:41 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Multiple regression</h3>
+<ul>
+<li>1. <a href="#N10007">Multiple regression</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000A">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N1000D">Imports</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. <a href="#N10013">Load data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.3. <a href="#N1001F">Exploration</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.4. <a href="#N1002F">Fit multiple regression</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.5. <a href="#N1003D">COEFFICIENT TABLE AND CONFIDENCE INTERVALS</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.6. <a href="#N10047">GOODNESS OF FIT</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.7. <a href="#N1004D">Diagnosic plots</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N1007D">R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.3. <a href="#N100E1">categorical regressors</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.1. <a href="#N100E4">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.2. <a href="#N10104">R</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Multiple regression</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Multiple regression</a>
+</h1>
+
+<h2>
+<a name="N1000A"><span class="header">1.1</span>.
+Python</a>
+</h2>
+
+<h3>
+<a name="N1000D"><span class="header">1.1.1</span>. Imports</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import statsmodels.formula.api as smf
+import statsmodels.api as sm
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10013"><span class="header">1.1.2</span>. Load data</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+df = pd.read_csv("mydata.csv")
+<p></p>
+# Name of response variable
+response = "y"
+<p></p>
+# Make sure df is already defined.
+# Numerical columns are treated as numerical regressors.
+# String/categorical columns are treated as categorical regressors.
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N1001F"><span class="header">1.1.3</span>. Exploration</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ------------------------------------------------------------
+# 8. SCATTERPLOT MATRIX
+# ------------------------------------------------------------
+<p></p>
+# Includes response and all numerical regressors.
+# For very large datasets, consider sampling observations.
+<p></p>
+numeric_df = df.select_dtypes(include=np.number)
+<p></p>
+pd.plotting.scatter_matrix(
+    numeric_df,
+    figsize=(12, 12),
+    diagonal="hist",
+    alpha=0.6
+)
+plt.suptitle("Scatterplot Matrix", y=1.02)
+plt.show()
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N1002F"><span class="header">1.1.4</span>. Fit multiple regression</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# Construct formula using all columns except response.
+predictors = [c for c in df.columns if c != response]
+<p></p>
+# Q() allows column names containing spaces or special characters.
+formula = (
+    'Q("' + response + '") ~ ' +
+    " + ".join('Q("' + c + '")' for c in predictors)
+)
+<p></p>
+model = smf.ols(formula, data=df).fit()
+<p></p>
+print("\nREGRESSION SUMMARY")
+print(model.summary())
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N1003D"><span class="header">1.1.5</span>. COEFFICIENT TABLE AND CONFIDENCE INTERVALS</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+coef_table = pd.DataFrame({
+    "Coefficient": model.params,
+    "Std Error": model.bse,
+    "t statistic": model.tvalues,
+    "p value": model.pvalues,
+    "Lower 95% CI": model.conf_int()[0],
+    "Upper 95% CI": model.conf_int()[1]
+})
+<p></p>
+print("\nCOEFFICIENT TABLE")
+print(coef_table)
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N10047"><span class="header">1.1.6</span>. GOODNESS OF FIT</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+print("\nGOODNESS OF FIT")
+print("R-squared          :", model.rsquared)
+print("Adjusted R-squared :", model.rsquared_adj)
+print("Residual std. error:", np.sqrt(model.mse_resid))
+print("F statistic        :", model.fvalue)
+print("F-test p-value     :", model.f_pvalue)
+print("Number of observations:", int(model.nobs))
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N1004D"><span class="header">1.1.7</span>. Diagnosic plots</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ------------------------------------------------------------
+# 4. OBSERVED VERSUS FITTED VALUES
+# ------------------------------------------------------------
+<p></p>
+fitted = model.fittedvalues
+residuals = model.resid
+observed = model.model.endog
+<p></p>
+plt.figure(figsize=(7, 6))
+plt.scatter(observed, fitted, alpha=0.7)
+low = min(observed.min(), fitted.min())
+high = max(observed.max(), fitted.max())
+plt.plot([low, high], [low, high], "r--")
+plt.xlabel("Observed values")
+plt.ylabel("Fitted values")
+plt.title("Observed versus Fitted Values")
+plt.grid(alpha=0.3)
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ------------------------------------------------------------
+# 5. RESIDUALS VERSUS FITTED VALUES
+# ------------------------------------------------------------
+<p></p>
+plt.figure(figsize=(7, 5))
+plt.scatter(fitted, residuals, alpha=0.7)
+plt.axhline(0, color="red", linestyle="--")
+plt.xlabel("Fitted values")
+plt.ylabel("Residuals")
+plt.title("Residuals versus Fitted Values")
+plt.grid(alpha=0.3)
+plt.show()
+<p></p>
+# ------------------------------------------------------------
+# 6. NORMAL Q-Q PLOT OF RESIDUALS
+# ------------------------------------------------------------
+<p></p>
+sm.qqplot(residuals, line="45", fit=True)
+plt.title("Normal Q-Q Plot of Residuals")
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ------------------------------------------------------------
+# 7. HISTOGRAM OF RESIDUALS
+# ------------------------------------------------------------
+<p></p>
+plt.figure(figsize=(7, 5))
+sns.histplot(residuals, kde=True)
+plt.xlabel("Residuals")
+plt.title("Histogram of Residuals")
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ------------------------------------------------------------
+# 13. COOK'S DISTANCE AND INFLUENTIAL OBSERVATIONS
+# ------------------------------------------------------------
+<p></p>
+influence = model.get_influence()
+cooks_d = influence.cooks_distance[0]
+<p></p>
+plt.figure(figsize=(9, 5))
+plt.stem(
+    np.arange(len(cooks_d)),
+    cooks_d
+)
+plt.xlabel("Observation number")
+plt.ylabel("Cook's distance")
+plt.title("Cook's Distance")
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ------------------------------------------------------------
+# 15. RESIDUALS AGAINST EACH NUMERICAL REGRESSOR
+# ------------------------------------------------------------
+<p></p>
+for col in numeric_df.columns:
+    if col == response:
+        continue
+<p></p>
+    plt.figure(figsize=(6, 4))
+    plt.scatter(df.loc[model.model.data.row_labels, col],
+                residuals, alpha=0.6)
+    plt.axhline(0, color="red", linestyle="--")
+    plt.xlabel(col)
+    plt.ylabel("Residuals")
+    plt.title(f"Residuals versus {col}")
+    plt.grid(alpha=0.3)
+    plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h2>
+<a name="N1007D"><span class="header">1.2</span>.
+R</a>
+</h2>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+install.packages(c("car", "lmtest"))
+<p></p>
+# ============================================================
+# MULTIPLE LINEAR REGRESSION: COMPLETE ANALYSIS IN R
+# ============================================================
+<p></p>
+library(car)
+library(lmtest)
+<p></p>
+# ------------------------------------------------------------
+# 0. LOAD DATA
+# ------------------------------------------------------------
+<p></p>
+# Example:
+# df &lt;- read.csv("mydata.csv")
+<p></p>
+# Name of response variable
+response &lt;- "y"
+<p></p>
+# All remaining columns are regressors
+predictors &lt;- setdiff(names(df), response)
+<p></p>
+# Construct formula automatically
+form &lt;- reformulate(predictors, response = response)
+<p></p>
+# ------------------------------------------------------------
+# 1. FIT MULTIPLE LINEAR REGRESSION
+# ------------------------------------------------------------
+<p></p>
+model &lt;- lm(form, data = df)
+<p></p>
+cat("\nREGRESSION SUMMARY\n")
+print(summary(model))
+<p></p>
+# ------------------------------------------------------------
+# 2. COEFFICIENT TABLE AND CONFIDENCE INTERVALS
+# ------------------------------------------------------------
+<p></p>
+cat("\nCOEFFICIENT TABLE\n")
+print(coef(summary(model)))
+<p></p>
+cat("\n95% CONFIDENCE INTERVALS\n")
+print(confint(model))
+<p></p>
+# ------------------------------------------------------------
+# 3. GOODNESS OF FIT
+# ------------------------------------------------------------
+<p></p>
+s &lt;- summary(model)
+<p></p>
+cat("\nGOODNESS OF FIT\n")
+cat("R-squared          :", s$r.squared, "\n")
+cat("Adjusted R-squared :", s$adj.r.squared, "\n")
+cat("Residual std. error:", s$sigma, "\n")
+cat("F statistic        :", s$fstatistic[1], "\n")
+<p></p>
+f &lt;- s$fstatistic
+<p></p>
+cat("F-test p-value     :",
+    pf(f[1], f[2], f[3], lower.tail = FALSE), "\n")
+<p></p>
+cat("Number of observations:",
+    nobs(model), "\n")
+<p></p>
+# ------------------------------------------------------------
+# 4. OBSERVED VERSUS FITTED VALUES
+# ------------------------------------------------------------
+<p></p>
+observed &lt;- model.response(model.frame(model))
+fitted &lt;- fitted(model)
+<p></p>
+plot(
+  observed, fitted,
+  xlab = "Observed values",
+  ylab = "Fitted values",
+  main = "Observed versus Fitted Values",
+  pch = 19,
+  col = "blue"
+)
+<p></p>
+abline(0, 1, col = "red", lty = 2)
+<p></p>
+# ------------------------------------------------------------
+# 5. RESIDUALS VERSUS FITTED VALUES
+# ------------------------------------------------------------
+<p></p>
+plot(
+  fitted(model), residuals(model),
+  xlab = "Fitted values",
+  ylab = "Residuals",
+  main = "Residuals versus Fitted Values",
+  pch = 19
+)
+<p></p>
+abline(h = 0, col = "red", lty = 2)
+<p></p>
+# ------------------------------------------------------------
+# 6. NORMAL Q-Q PLOT
+# ------------------------------------------------------------
+<p></p>
+qqnorm(
+  residuals(model),
+  main = "Normal Q-Q Plot of Residuals"
+)
+<p></p>
+qqline(residuals(model), col = "red")
+<p></p>
+# ------------------------------------------------------------
+# 7. HISTOGRAM OF RESIDUALS
+# ------------------------------------------------------------
+<p></p>
+hist(
+  residuals(model),
+  breaks = 20,
+  probability = TRUE,
+  main = "Histogram of Residuals",
+  xlab = "Residuals",
+  col = "lightblue"
+)
+<p></p>
+lines(
+  density(residuals(model)),
+  col = "red",
+  lwd = 2
+)
+<p></p>
+# ------------------------------------------------------------
+# 8. SCATTERPLOT MATRIX
+# ------------------------------------------------------------
+<p></p>
+# Include response and numerical regressors.
+# Categorical regressors are excluded.
+<p></p>
+numeric_df &lt;- df[
+  sapply(df, is.numeric)
+]
+<p></p>
+pairs(
+  numeric_df,
+  main = "Scatterplot Matrix",
+  pch = 19,
+  col = rgb(0, 0, 1, 0.4)
+)
+<p></p>
+# ------------------------------------------------------------
+# 13. COOK'S DISTANCE
+# ------------------------------------------------------------
+<p></p>
+cook &lt;- cooks.distance(model)
+<p></p>
+plot(
+  cook,
+  type = "h",
+  xlab = "Observation number",
+  ylab = "Cook's distance",
+  main = "Cook's Distance"
+)
+<p></p>
+abline(
+  h = 4 / nobs(model),
+  col = "red",
+  lty = 2
+)
+<p></p>
+# ------------------------------------------------------------
+# 15. RESIDUALS AGAINST EACH NUMERICAL REGRESSOR
+# ------------------------------------------------------------
+<p></p>
+mf &lt;- model.frame(model)
+<p></p>
+for (col in predictors) {
+<p></p>
+  if (is.numeric(mf\frac col)) {
+<p></p>
+    plot(
+      mf\frac col,
+      residuals(model),
+      xlab = col,
+      ylab = "Residuals",
+      main = paste("Residuals versus", col),
+      pch = 19
+    )
+<p></p>
+    abline(h = 0, col = "red", lty = 2)
+  }
+}
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h2>
+<a name="N100E1"><span class="header">1.3</span>.
+categorical regressors</a>
+</h2>
+
+<h3>
+<a name="N100E4"><span class="header">1.3.1</span>. Python</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# All columns other than the response are regressors.
+<p></p>
+predictors = [c for c in df.columns if c != response]
+<p></p>
+# Treat strings, categorical columns and Boolean columns
+# as categorical regressors.
+#
+# IMPORTANT:
+# If an integer column represents categories rather than
+# a quantitative variable, explicitly include it in
+# categorical_columns below.
+<p></p>
+categorical_columns = []
+<p></p>
+# Example:
+# categorical_columns = ["education_level", "region"]
+<p></p>
+terms = []
+<p></p>
+for c in predictors:
+<p></p>
+    is_categorical = (
+        pd.api.types.is_object_dtype(df[c])
+        or isinstance(df[c].dtype, pd.CategoricalDtype)
+        or pd.api.types.is_bool_dtype(df[c])
+        or c in categorical_columns
+    )
+<p></p>
+    if is_categorical:
+        terms.append(f'C(Q("{c}"))')
+    else:
+        terms.append(f'Q("{c}")')
+<p></p>
+# ------------------------------------------------------------
+# 2. FIT MULTIPLE LINEAR REGRESSION
+# ------------------------------------------------------------
+<p></p>
+# C() instructs statsmodels to use dummy-variable coding.
+# By default, treatment coding is used, with one category
+# serving as the reference category.
+<p></p>
+formula = f'Q("{response}") ~ ' + ' + '.join(terms)
+<p></p>
+model = smf.ols(formula, data=df).fit()
+<p></p>
+print("\nREGRESSION SUMMARY")
+print(model.summary())
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10104"><span class="header">1.3.2</span>. R</a>
+</h3>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# ============================================================
+# MULTIPLE LINEAR REGRESSION: COMPLETE R PROGRAM
+#
+# Covers:
+# 1. Loading data
+# 2. Numerical and categorical regressors
+# 3. OLS regression
+# 4. Coefficients, tests and confidence intervals
+# 5. Observed versus fitted plot
+# 6. Residual diagnostic plots
+# 7. Scatterplot matrix
+# 8. Multicollinearity (VIF)
+# 9. Heteroscedasticity tests
+# 10. Normality test
+# 11. Autocorrelation test
+# 12. Cook's distance
+# 13. Residuals against individual regressors
+# 14. Robust standard errors
+#
+# Required additional packages:
+# install.packages(c("car", "lmtest", "sandwich"))
+# ============================================================
+<p></p>
+# ------------------------------------------------------------
+# 0. LOAD PACKAGES AND DATA
+# ------------------------------------------------------------
+<p></p>
+library(car)
+library(lmtest)
+library(sandwich)
+<p></p>
+# Load your data.
+# Example:
+# df &lt;- read.csv("mydata.csv")
+<p></p>
+# Name of continuous response variable.
+response &lt;- "y"
+<p></p>
+# ------------------------------------------------------------
+# 1. IDENTIFY NUMERICAL AND CATEGORICAL REGRESSORS
+# ------------------------------------------------------------
+<p></p>
+# All columns other than response are regressors.
+<p></p>
+predictors &lt;- setdiff(names(df), response)
+<p></p>
+# R automatically treats factor variables as categorical.
+# Character variables are converted to factors automatically
+# by model.matrix() and lm().
+<p></p>
+# IMPORTANT:
+# If an integer column represents categories rather than
+# a quantitative variable, explicitly convert it to factor.
+<p></p>
+categorical_columns &lt;- c()
+<p></p>
+# Example:
+# categorical_columns &lt;- c("education_level", "region")
+<p></p>
+for (col in categorical_columns) {
+  df\frac col &lt;- factor(df\frac col)
+}
+<p></p>
+# Convert character regressors to factors explicitly.
+<p></p>
+for (col in predictors) {
+  if (is.character(df\frac col)) {
+    df\frac col &lt;- factor(df\frac col)
+  }
+}
+<p></p>
+# ------------------------------------------------------------
+# 2. FIT MULTIPLE LINEAR REGRESSION
+# ------------------------------------------------------------
+<p></p>
+# lm() automatically generates dummy variables for factors.
+# By default, the first factor level is the reference category.
+<p></p>
+form &lt;- reformulate(
+  predictors,
+  response = response
+)
+<p></p>
+model &lt;- lm(form, data = df)
+<p></p>
+cat("\nREGRESSION SUMMARY\n")
+print(summary(model))
+<p></p>
+# ------------------------------------------------------------
+# 3. COEFFICIENT TABLE AND CONFIDENCE INTERVALS
+# ------------------------------------------------------------
+<p></p>
+cat("\nCOEFFICIENT TABLE\n")
+print(coef(summary(model)))
+<p></p>
+cat("\n95% CONFIDENCE INTERVALS\n")
+print(confint(model))
+<p></p>
+# ------------------------------------------------------------
+# 4. GOODNESS OF FIT
+# ------------------------------------------------------------
+<p></p>
+s &lt;- summary(model)
+<p></p>
+cat("\nGOODNESS OF FIT\n")
+<p></p>
+cat("R-squared          :", s$r.squared, "\n")
+cat("Adjusted R-squared :", s$adj.r.squared, "\n")
+cat("Residual std. error:", s$sigma, "\n")
+cat("F statistic        :", s$fstatistic[1], "\n")
+<p></p>
+f &lt;- s$fstatistic
+<p></p>
+cat(
+  "F-test p-value     :",
+  pf(f[1], f[2], f[3], lower.tail = FALSE),
+  "\n"
+)
+<p></p>
+cat("Number of observations:", nobs(model), "\n")
+<p></p>
+# ------------------------------------------------------------
+# 5. OBSERVED VERSUS FITTED VALUES
+# ------------------------------------------------------------
+<p></p>
+observed &lt;- model.response(model.frame(model))
+fitted_values &lt;- fitted(model)
+<p></p>
+plot(
+  observed,
+  fitted_values,
+  xlab = "Observed values",
+  ylab = "Fitted values",
+  main = "Observed versus Fitted Values",
+  pch = 19,
+  col = "blue"
+)
+<p></p>
+abline(0, 1, col = "red", lty = 2)
+<p></p>
+# ------------------------------------------------------------
+# 6. RESIDUALS VERSUS FITTED VALUES
+# ------------------------------------------------------------
+<p></p>
+plot(
+  fitted(model),
+  residuals(model),
+  xlab = "Fitted values",
+  ylab = "Residuals",
+  main = "Residuals versus Fitted Values",
+  pch = 19
+)
+<p></p>
+abline(h = 0, col = "red", lty = 2)
+<p></p>
+# ------------------------------------------------------------
+# 7. NORMAL Q-Q PLOT
+# ------------------------------------------------------------
+<p></p>
+qqnorm(
+  residuals(model),
+  main = "Normal Q-Q Plot of Residuals"
+)
+<p></p>
+qqline(residuals(model), col = "red")
+<p></p>
+# ------------------------------------------------------------
+# 8. HISTOGRAM OF RESIDUALS
+# ------------------------------------------------------------
+<p></p>
+hist(
+  residuals(model),
+  breaks = 20,
+  probability = TRUE,
+  main = "Histogram of Residuals",
+  xlab = "Residuals",
+  col = "lightblue"
+)
+<p></p>
+lines(
+  density(residuals(model)),
+  col = "red",
+  lwd = 2
+)
+<p></p>
+# ------------------------------------------------------------
+# 9. SCATTERPLOT MATRIX
+# ------------------------------------------------------------
+<p></p>
+# Includes response and numerical regressors.
+# Categorical regressors are omitted.
+<p></p>
+numeric_df &lt;- df[
+  sapply(df, is.numeric)
+]
+<p></p>
+pairs(
+  numeric_df,
+  main = "Scatterplot Matrix",
+  pch = 19,
+  col = rgb(0, 0, 1, 0.4)
+)
+<p></p>
+# ------------------------------------------------------------
+# 10. MULTICOLLINEARITY: VARIANCE INFLATION FACTORS
+# ------------------------------------------------------------
+<p></p>
+cat("\nVARIANCE INFLATION FACTORS\n")
+<p></p>
+print(vif(model))
+<p></p>
+# For categorical regressors with multiple degrees of freedom,
+# car::vif() may report GVIF rather than ordinary VIF.
+# Adjusted GVIF is also provided.
+<p></p>
+# ------------------------------------------------------------
+# 11. BREUSCH-PAGAN TEST FOR HETEROSCEDASTICITY
+# ------------------------------------------------------------
+<p></p>
+cat("\nBREUSCH-PAGAN TEST\n")
+<p></p>
+print(bptest(model))
+<p></p>
+# ------------------------------------------------------------
+# 12. WHITE TEST FOR HETEROSCEDASTICITY
+# ------------------------------------------------------------
+<p></p>
+# White's test can be obtained by allowing the auxiliary
+# variance regression to include squares and cross-products.
+<p></p>
+cat("\nWHITE TEST\n")
+<p></p>
+print(bptest(model, ~ fitted(model) + I(fitted(model)^2)))
+<p></p>
+# ------------------------------------------------------------
+# 13. NORMALITY TEST: SHAPIRO-WILK
+# ------------------------------------------------------------
+<p></p>
+# Shapiro-Wilk accepts between 3 and 5000 observations.
+# For larger datasets, take a random sample.
+<p></p>
+r &lt;- residuals(model)
+<p></p>
+if (length(r) &gt;= 3) {
+<p></p>
+  set.seed(123)
+<p></p>
+  r_sample &lt;- if (length(r) &gt; 5000) {
+    sample(r, 5000)
+  } else {
+    r
+  }
+<p></p>
+  cat("\nSHAPIRO-WILK TEST\n")
+<p></p>
+  print(shapiro.test(r_sample))
+}
+<p></p>
+# ------------------------------------------------------------
+# 14. DURBIN-WATSON TEST
+# ------------------------------------------------------------
+<p></p>
+cat("\nDURBIN-WATSON TEST\n")
+<p></p>
+print(dwtest(model))
+<p></p>
+# Particularly relevant for time-ordered observations.
+# The observation order must be meaningful.
+<p></p>
+# ------------------------------------------------------------
+# 15. COOK'S DISTANCE
+# ------------------------------------------------------------
+<p></p>
+cook &lt;- cooks.distance(model)
+<p></p>
+plot(
+  cook,
+  type = "h",
+  xlab = "Observation number",
+  ylab = "Cook's distance",
+  main = "Cook's Distance"
+)
+<p></p>
+# Common screening threshold: 4/n.
+# This is a heuristic, not a formal significance test.
+<p></p>
+abline(
+  h = 4 / nobs(model),
+  col = "red",
+  lty = 2
+)
+<p></p>
+influential &lt;- which(cook &gt; 4 / nobs(model))
+<p></p>
+cat("\nPOTENTIALLY INFLUENTIAL OBSERVATIONS\n")
+<p></p>
+print(influential)
+<p></p>
+# ------------------------------------------------------------
+# 16. SCALE-LOCATION PLOT
+# ------------------------------------------------------------
+<p></p>
+plot(
+  fitted(model),
+  sqrt(abs(rstandard(model))),
+  xlab = "Fitted values",
+  ylab = "Sqrt(|Standardized residuals|)",
+  main = "Scale-Location Plot",
+  pch = 19
+)
+<p></p>
+# ------------------------------------------------------------
+# 17. RESIDUALS AGAINST INDIVIDUAL NUMERICAL REGRESSORS
+# ------------------------------------------------------------
+<p></p>
+mf &lt;- model.frame(model)
+<p></p>
+for (col in predictors) {
+<p></p>
+  if (is.numeric(mf\frac col)) {
+<p></p>
+    plot(
+      mf\frac col,
+      residuals(model),
+      xlab = col,
+      ylab = "Residuals",
+      main = paste("Residuals versus", col),
+      pch = 19
+    )
+<p></p>
+    abline(h = 0, col = "red", lty = 2)
+  }
+}
+<p></p>
+# ------------------------------------------------------------
+# 18. HETEROSCEDASTICITY-ROBUST STANDARD ERRORS
+# ------------------------------------------------------------
+<p></p>
+# HC3 provides heteroscedasticity-robust standard errors.
+# The OLS coefficient estimates remain unchanged.
+<p></p>
+cat("\nREGRESSION WITH HC3 ROBUST STANDARD ERRORS\n")
+<p></p>
+robust_results &lt;- coeftest(
+  model,
+  vcov. = vcovHC(model, type = "HC3")
+)
+<p></p>
+print(robust_results)
+<p></p>
+# ============================================================
+# END OF PROGRAM
+# ============================================================
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

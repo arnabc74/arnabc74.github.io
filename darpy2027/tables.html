@@ -1,0 +1,341 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 24 16:08:16 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Working with contingency tables</h3>
+<ul>
+<li>1. <a href="#N10007">Working with contingency tables</a>
+</li>
+</ul>
+<hr/>
+  
+<title xmlns="">Working with contingency tables</title>
+  
+<h1>
+<a name="N10007"><span class="header">1</span>. Working with contingency tables</a>
+</h1>
+  
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+    import pandas as pd
+    from scipy.stats import chi2_contingency
+<p></p>
+    # Assume df is your data frame, with one row per person and columns:
+    #   Education: one of three educational levels
+    #   Income:    one of four income groups
+<p></p>
+    # Optional: specify the order in which categories should appear.
+    education_levels = ["School", "Undergraduate", "Postgraduate"]
+    income_groups = ["Low", "Lower-middle", "Upper-middle", "High"]
+<p></p>
+    # Convert the columns to categorical variables so the table has a
+    # consistent row/column order, even if a category has zero observations.
+    df["Education"] = pd.Categorical(
+    df["Education"], categories=education_levels, ordered=True
+    )
+    df["Income"] = pd.Categorical(
+    df["Income"], categories=income_groups, ordered=True
+    )
+<p></p>
+    # 1. Construct the contingency table of observed frequencies.
+    contingency_table = pd.crosstab(
+    df["Education"], df["Income"], dropna=False
+    )
+<p></p>
+    print("Observed contingency table:")
+    print(contingency_table)
+<p></p>
+    # 2. Perform the chi-square test of independence.
+    # correction=False is immaterial for a 3 x 4 table, but makes the
+    # choice explicit (Yates' continuity correction is for 2 x 2 tables).
+    chi2, p_value, degrees_of_freedom, expected = chi2_contingency(
+    contingency_table, correction=False
+    )
+<p></p>
+    print("\nExpected frequencies under independence:")
+    print(pd.DataFrame(
+    expected,
+    index=contingency_table.index,
+    columns=contingency_table.columns
+    ))
+<p></p>
+    print("\nChi-square test of independence:")
+    print(f"Chi-square statistic = {chi2:.4f}")
+    print(f"Degrees of freedom   = {degrees_of_freedom}")
+    print(f"p-value              = {p_value:.6g}")
+<p></p>
+    # 3. A conventional interpretation at the 5% significance level.
+    if p_value &lt; 0.05:
+                 print("Conclusion: reject independence at the 5% significance level.")
+                 print("There is evidence of an association between education and income.")
+                 else:
+                 print("Conclusion: do not reject independence at the 5% significance level.")
+                 print("The sample does not provide sufficient evidence of an association.")
+<p></p>
+                 # Note:
+                 # Check the expected frequencies printed above. If several are very small,
+                 # the chi-square approximation may be unreliable. In that case, consider
+                 # combining substantively similar categories or using an exact/Monte Carlo
+                 # procedure appropriate for an RxC table.
+<p></p>
+                 
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+  
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+    # Assume df is your data frame, with one row per person and columns:
+    #   Education: one of three educational levels
+    #   Income:    one of four income groups
+<p></p>
+    # Optional: specify the order in which categories should appear.
+    education_levels = c("School", "Undergraduate", "Postgraduate")
+    income_groups = c("Low", "Lower-middle", "Upper-middle", "High")
+<p></p>
+    # Convert the columns to factors with the desired order.
+    df$Education = factor(df$Education, levels = education_levels)
+    df$Income = factor(df$Income, levels = income_groups)
+<p></p>
+    # 1. Construct the contingency table of observed frequencies.
+    contingency_table = table(df$Education, df$Income)
+<p></p>
+    cat("Observed contingency table:\n")
+    print(contingency_table)
+<p></p>
+    # 2. Perform the chi-square test of independence.
+    test_result = chisq.test(contingency_table, correct = FALSE)
+<p></p>
+    cat("\nExpected frequencies under independence:\n")
+    print(test_result$expected)
+<p></p>
+    cat("\nChi-square test of independence:\n")
+    cat("Chi-square statistic =", unname(test_result$statistic), "\n")
+    cat("Degrees of freedom   =", unname(test_result$parameter), "\n")
+    cat("p-value              =", test_result$p.value, "\n")
+<p></p>
+    # 3. A conventional interpretation at the 5% significance level.
+    if (test_result$p.value &lt; 0.05) {
+                              cat("Conclusion: reject independence at the 5% significance level.\n")
+                              cat("There is evidence of an association between education and income.\n")
+                              } else {
+                              cat("Conclusion: do not reject independence at the 5% significance level.\n")
+                              cat("The sample does not provide sufficient evidence of an association.\n")
+                              }
+<p></p>
+                              # Note:
+                              # Check the expected frequencies printed above. If several are very small,
+                              # the chi-square approximation may be unreliable. In that case, consider
+                              # combining substantively similar categories or using an exact/Monte Carlo
+                              # procedure appropriate for an RxC table.
+<p></p>
+                              
+</code>
+</pre>
+</fieldset>
+  
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

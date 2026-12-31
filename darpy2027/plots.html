@@ -1,0 +1,754 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Fri Dec 25 17:55:01 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Making plots</h3>
+<ul>
+<li>1. <a href="#N10007">Making plots</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N10015">Philosophy of Python plots</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N10051">Philosophy of R plots</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.3. <a href="#N10063">The main plot categories</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.1. <a href="#N10068">Histogram</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.2. <a href="#N10075">Box-n-whisker plot</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.3. <a href="#N10082">Bar chart</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.4. <a href="#N10091">Line chart</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.5. <a href="#N100A4">Scatter plot</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.6. <a href="#N100B5">Pie chart</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.7. <a href="#N100CF">Heat map</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.4. <a href="#N100E4">Saving plots</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.5. <a href="#N1010C">Data summary</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Making plots</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Making plots</a>
+</h1>
+Python and R have quite a few different plotting packages. We
+shall discuss two of them here. <tt><font size="+2" color="red">matplotlib</font></tt>
+and <tt><font size="+2" color="red">seaborn</font></tt> for Python and <tt><font size="+2" color="red">ggplot2</font></tt> for
+R. These packages are somewhat overwhelming. Let us understand
+their philosophies first.
+<p></p>
+
+<h2>
+<a name="N10015"><span class="header">1.1</span>.
+Philosophy of Python plots</a>
+</h2>
+
+<tt><font size="+2" color="red">matplotlib</font></tt> is the lowlevel plotting package,
+and <tt><font size="+2" color="red">seaborn</font></tt> uses it to create high level plots.
+<p></p>
+We shall always start with the following imports:
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+import seaborn as sns
+</code>
+</pre>
+</fieldset>
+Now imagine the plotting as being done on a number of different
+  pages, each called a <b><font color="red" size="40">figure</font></b> in Python's
+  jargon. Each figure can hold a rectangular array of plots, each
+called an <b><font color="red" size="40">axes</font></b>. This is how you get hold of them:
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+fig, ax = plt.subplots(2,3)
+</code>
+</pre>
+</fieldset>
+Even if you have a single page and a
+single plot on it, you should use <tt><font size="+2" color="red">subplots</font></tt> as
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+fig, ax = plt.subplots()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+Now remember that:
+<ul>
+  
+<li>When you plot, you plot on an axes: <tt><font size="+2" color="red">ax.plot()</font></tt>
+</li>
+  
+<li>When you save a plot as a file, you save a figure: <tt><font size="+2" color="red">fig.savefig()</font></tt>
+</li>
+  
+<li>When you display the plots, you show all the pages
+  together: <tt><font size="+2" color="red">plt.show()</font></tt>
+</li>
+
+</ul>
+If you have just one page with only one plot on it,
+then  <tt><font size="+2" color="red">plt.plot()</font></tt> and <tt><font size="+2" color="red">plt.savefig()</font></tt> will
+also work. But for multiple plots, you must stick to using
+figures for saving and axes for plotting to avoid unexpected
+behaviours. Also no plots are shown until you call <tt><font size="+2" color="red">plt.show()</font></tt>.
+<p></p>
+
+<h2>
+<a name="N10051"><span class="header">1.2</span>.
+Philosophy of R plots</a>
+</h2>
+Just as Python has a lowlevel package and a highlevel one sitting
+on its top, R also has two levels. The lower level routine is
+called <tt><font size="+2" color="red">plot</font></tt> and is part of base R (<i>i.e.</i>, no package
+is needed for that). There are many higher level plotting
+packages in R. We shall use <tt><font size="+2" color="red">ggplot2</font></tt>. It has an
+interesting philosophy that is given in <a href="https://ggplot2-book.org/mastery.html">this
+  ggplot2 book chapter</a>. 
+<p></p>
+
+<h2>
+<a name="N10063"><span class="header">1.3</span>.
+The main plot categories</a>
+</h2>
+
+<p></p>
+
+<h3>
+<a name="N10068"><span class="header">1.3.1</span>. Histogram</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+import seaborn as sns
+<p></p>
+df = sns.load_dataset("mpg").dropna(subset=["mpg"])
+ax = sns.histplot(data=df, x="mpg", bins=8, color="#2b6cb0")
+ax.set_title("Fuel Efficiency Distribution")
+ax.set_xlabel("Miles per Gallon")
+ax.set_ylabel("Count")
+plt.tight_layout()
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(ggplot2)
+<p></p>
+ggplot(mtcars, aes(x = mpg)) +
+  geom_histogram(bins = 8, fill = "#2b6cb0", color = "white") +
+  labs(title = "Fuel Efficiency Distribution", x = "Miles per Gallon", y = "Count")
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10075"><span class="header">1.3.2</span>. Box-n-whisker plot</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+import seaborn as sns
+<p></p>
+df = sns.load_dataset("mpg").dropna(subset=["cylinders", "mpg"])
+ax = sns.boxplot(data=df, x="cylinders", y="mpg")
+ax.set_title("MPG by Cylinder Count")
+ax.set_xlabel("Cylinders")
+ax.set_ylabel("Miles per Gallon")
+plt.tight_layout()
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(ggplot2)
+<p></p>
+ggplot(mtcars, aes(x = factor(cyl), y = mpg, fill = factor(cyl))) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(title = "MPG by Cylinder Count", x = "Cylinders", y = "Miles per Gallon")
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10082"><span class="header">1.3.3</span>. Bar chart</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+import seaborn as sns
+<p></p>
+df = sns.load_dataset("mpg").dropna(subset=["cylinders"])
+ax = sns.countplot(data=df, x="cylinders", color="#2b6cb0")
+ax.set_title("Vehicle Count by Cylinder Group")
+ax.set_xlabel("Cylinders")
+ax.set_ylabel("Number of Cars")
+plt.tight_layout()
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(ggplot2)
+<p></p>
+ggplot(mtcars, aes(x = factor(cyl))) +
+  geom_bar(fill = "#2b6cb0") +
+  labs(title = "Vehicle Count by Cylinder Group", x = "Cylinders", y = "Number of Cars")
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10091"><span class="header">1.3.4</span>. Line chart</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+import seaborn as sns
+<p></p>
+flights = sns.load_dataset("flights")
+annual = flights.groupby("year", as_index=False)["passengers"].sum()
+<p></p>
+ax = sns.lineplot(data=annual, x="year", y="passengers", marker="o", color="#2b6cb0")
+ax.set_title("Total Passengers by Year")
+ax.set_xlabel("Year")
+ax.set_ylabel("Passengers")
+plt.tight_layout()
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(ggplot2)
+<p></p>
+ggplot(economics, aes(x = date, y = unemploy)) +
+  geom_line(color = "#2b6cb0", linewidth = 0.8) +
+  labs(title = "US Unemployment Over Time", x = "Date", y = "Unemployed (Thousands)")
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N100A4"><span class="header">1.3.5</span>. Scatter plot</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+import seaborn as sns
+<p></p>
+df = sns.load_dataset("mpg").dropna(subset=["horsepower", "mpg"])
+ax = sns.regplot(
+    data=df,
+    x="horsepower",
+    y="mpg",
+    scatter_kws={"alpha": 0.7, "color": "#2b6cb0"},
+    line_kws={"color": "#c53030"},
+    ci=None,
+)
+ax.set_title("Horsepower vs. Fuel Efficiency")
+ax.set_xlabel("Horsepower")
+ax.set_ylabel("Miles per Gallon")
+plt.tight_layout()
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(ggplot2)
+<p></p>
+ggplot(mtcars, aes(x = hp, y = mpg)) +
+  geom_point(color = "#2b6cb0", alpha = 0.8) +
+  geom_smooth(method = "lm", se = FALSE, color = "#c53030") +
+  labs(title = "Horsepower vs. Fuel Efficiency", x = "Horsepower", y = "Miles per Gallon")
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N100B5"><span class="header">1.3.6</span>. Pie chart</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+<p></p>
+# Data
+categories = ['Housing', 'Food', 'Transportation', 'Utilities', 'Savings']
+expenses = [1200, 450, 300, 200, 500]
+colors = ['#ff9999', '#66b3ff', '#99ff99', '#ffcc99', '#c2c2f0']
+explode = (0.05, 0, 0, 0, 0)  # Slightly pull out the first slice
+<p></p>
+# Create chart
+plt.figure(figsize=(7, 7))
+plt.pie(
+    expenses,
+    labels=categories,
+    colors=colors,
+    explode=explode,
+    autopct='%1.1f&',  # Show percentages
+    startangle=140,     # Rotate starting position
+    wedgeprops={'edgecolor': 'white', 'linewidth': 1.5}
+)
+<p></p>
+plt.title('Monthly Expense Breakdown', fontsize=14, fontweight='bold')
+plt.axis('equal')  # Ensures the pie is drawn as a circle
+plt.show()
+</code>
+</pre>
+</fieldset>
+Simple:
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+# Data
+values &lt;- c(40, 20, 15, 10, 15)
+categories &lt;- c("Housing", "Food", "Transport", "Utilities", "Savings")
+<p></p>
+# Calculate percentages for labels
+pct &lt;- round(values / sum(values) * 100, 1)
+labels &lt;- paste(categories, "-", pct, "%", sep = " ")
+<p></p>
+# Create chart
+pie(
+  values,
+  labels = labels,
+  main = "Monthly Budget Breakdown",
+  col = rainbow(length(values)),
+  init.angle = 90
+)
+</code>
+</pre>
+</fieldset>
+Fancy:
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(ggplot2)
+<p></p>
+# Data
+df &lt;- data.frame(
+  category = c("Housing", "Food", "Transport", "Utilities", "Savings"),
+  value = c(40, 20, 15, 10, 15)
+)
+<p></p>
+# Create chart
+ggplot(df, aes(x = "", y = value, fill = category)) +
+  geom_bar(stat = "identity", width = 1, color = "white") +
+  coord_polar("y", start = 0) +
+  theme_void() +  # Removes background grid and axes
+  labs(title = "Monthly Budget Breakdown", fill = "Category") +
+  geom_text(
+    aes(label = paste0(value, "%")),
+    position = position_stack(vjust = 0.5),
+    color = "white",
+    fontface = "bold"
+  )
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N100CF"><span class="header">1.3.7</span>. Heat map</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+import seaborn as sns
+<p></p>
+df = sns.load_dataset("mpg")\frac "mpg", "displacement", "horsepower", "weight".dropna()
+corr = df.corr()
+<p></p>
+ax = sns.heatmap(corr, annot=True, fmt=".2f", cmap="RdBu_r", center=0, vmin=-1, vmax=1)
+ax.set_title("Correlation Matrix")
+plt.tight_layout()
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(ggplot2)
+<p></p>
+corr_mat = cor(mtcars[, c("mpg", "disp", "hp", "wt")])
+corr_df = as.data.frame(as.table(corr_mat))
+names(corr_df) = c("Var1", "Var2", "Correlation")
+<p></p>
+ggplot(corr_df, aes(x = Var1, y = Var2, fill = Correlation)) +
+  geom_tile(color = "white") +
+  scale_fill_gradient2(low = "#2b6cb0", mid = "white", high = "#c53030",
+                       midpoint = 0, limits = c(-1, 1)) +
+  labs(title = "Correlation Matrix", x = NULL, y = NULL)
+                  </code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h2>
+<a name="N100E4"><span class="header">1.4</span>.
+Saving plots</a>
+</h2>
+
+<p></p>
+  For saving/exporting use ggsave() and fig.saveFig().
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import matplotlib.pyplot as plt
+<p></p>
+fig,ax = plt.subplots()
+ax.plot([1, 2, 3, 4], [10, 20, 25, 30])
+ax.title("Sample Line Plot")
+<p></p>
+# Save the plot BEFORE calling plt.show()
+fig.savefig("my_plot.png", dpi=300, bbox_inches="tight")
+<p></p>
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+  ax.set_title("local title")
+  fig.suptitle("global title")
+<p></p>
+  # All public methods and attributes on ax
+public_items = [m for m in dir(ax) if not m.startswith("_")]
+print(public_items)
+<p></p>
+# Filter specifically for setter methods (like set_title, set_xlabel, set_xlim)
+setters = [m for m in dir(ax) if m.startswith("set_")]
+print(setters)
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(ggplot2)
+<p></p>
+# 1. Create and store a plot in a variable
+p &lt;- ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point() +
+  labs(title = "Car Weight vs. MPG")
+<p></p>
+# 2. Explicit save (Recommended - works like fig.savefig)
+ggsave("my_plot.png", plot = p, width = 8, height = 5, units = "in", dpi = 300)
+<p></p>
+# 3. Implicit save (Works like plt.savefig - saves whichever plot ran last)
+ggsave("last_plot.pdf")
+<p></p>
+     
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+See: 
+<h2>
+<a name="N1010C"><span class="header">1.5</span>.
+Data summary</a>
+</h2>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+data.describe()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+summary(dat)
+</code>
+</pre>
+</fieldset>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

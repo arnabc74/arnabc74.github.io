@@ -1,0 +1,73 @@
+@{<NOTE>
+<TITLE>Notebooks</TITLE>
+<HEAD1>Notebooks</HEAD1>
+Codes are instructions for the computer. In the very old days
+that was their sole purpose. Nobody wanted to <I>look</I> at the
+program
+<PRE>
+sum = 0
+for(i in 1:100) {
+   sum = sum + x[i];
+}
+avg = sum/100;
+</PRE>
+To a lay person this looks like gibberish. People  
+wanted codes to be more human friendly. The
+first step was to add comments, like this:
+<PRE>
+# Compute average of 100 numbers x[1],...,x[100] 
+sum = 0
+for(i in 1:100) {
+   sum = sum + x[i];
+}
+avg = sum/100;
+</PRE>
+But is the code really doing what the comment before it claims?
+It is not easy to ensure this in a statically commendted code
+like this. So people wanted local outputs to be embedded
+in the comment.
+<PRE>
+# Compute average of 100 numbers x[1],...,x[100] 
+sum = 0
+for(i in 1:100) {
+   sum = sum + x[i];
+}
+avg = sum/100;
+print(avg)
+##Output: 238.98
+</PRE>
+This last comment is to be generated automatically by actually
+running the code. The idea is that the programmer leaves gaps in
+the comments for
+such automatic outputs to be inserted. The comments (and the
+gaps) are all ignored when you run the program ordinarily. But
+you can also generate a human-readable commented version, where
+the program is run and the gaps in the comment are filled in
+automatically, and you get a nice human readable document (pdf or
+html) with the comments, codes and embedded output. This was
+called tangling. Everytime you change the code, you have to
+tangle it afresh to update the human readable document.
+
+Then people got more ambitious. They did not want to have two
+different documents. They wanted the human readable document to
+be dynamic. Of course, it was not possible with pdf. But it is
+possible with html. You open the document in a browser, and see
+the comments, code snippets and the embedded automatic
+outputs. But now you can edit the comments and the code snippets
+and the embedded outputs automatically change without your having
+to tangle. Such a dynamic human readable document is called a
+notebook. We shall now learn how to create them in python and R.
+
+<HEAD2>In Python</HEAD2>
+There are basically two ways: from scratch or from an existing
+Python file. Both require the jupyter package to be installed.
+
+<HEAD3>From scratch</HEAD3>
+Open a terminal and type <CODE>jupyter lab</CODE>. This
+immediately starts a browser showing an interface like this:
+<COMMENT>
+Local variables:
+  cust-comp-comm: "dobookpage"
+End:
+</COMMENT>
+</NOTE>@}

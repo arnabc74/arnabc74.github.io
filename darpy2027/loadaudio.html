@@ -1,0 +1,540 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 24 14:53:46 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Loading data from an audio file</h3>
+<ul>
+<li>1. <a href="#N10007">Loading data from an audio file</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000A">Audio to numbers</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N1000D">Loading audio from a wav/mp3/aiff/ogg/flac file</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N1008E">Numbers to audio</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. <a href="#N100D3">Some examples</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Loading data from an audio file</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Loading data from an audio file</a>
+</h1>
+Data science applications like voice recognition works a lot with
+audio data.  
+<h2>
+<a name="N1000A"><span class="header">1.1</span>.
+Audio to numbers</a>
+</h2>
+
+<h3>
+<a name="N1000D"><span class="header">1.1.1</span>. Loading audio from a wav/mp3/aiff/ogg/flac file</a>
+</h3>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import soundfile as sf
+import numpy as np
+import pandas as pd
+<p></p>
+audio, sr = sf.read("audio.wav")
+<p></p>
+print("Sampling rate:", sr)
+print("Shape:", audio.shape)
+</code>
+</pre>
+</fieldset>
+Turning into a data frame:
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+if audio.ndim == 1:
+    df = pd.DataFrame({"Amplitude": audio})
+else:
+    df = pd.DataFrame(audio, columns=["Left", "Right"])
+<p></p>
+df.insert(0, "Time", np.arange(len(audio)) / sr)
+<p></p>
+print(df)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+install.packages("tuneR") #One-time
+library(tuneR)
+<p></p>
+w = readWave("audio.wav")
+<p></p>
+print(w)
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(tuneR)
+<p></p>
+w = readMP3("audio.mp3")
+<p></p>
+print(w)
+<p></p>
+w@samp.rate    # Sampling rate
+w@bit          # Bit depth
+w@stereo       # TRUE if stereo
+w@left         # Left channel samples
+w@right        # Right channel samples
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+Turning into a data frame:
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+df = data.frame(
+    Time = (0:(length(w@left)-1)) / w@samp.rate,
+    Amplitude = w@left
+)
+<p></p>
+df = data.frame(
+    Time = (0:length(w@left)-1) / w@samp.rate,
+    Left = w@left,
+    Right = w@right
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+
+<h2>
+<a name="N1008E"><span class="header">1.2</span>.
+Numbers to audio</a>
+</h2>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+import numpy as np
+import pandas as pd
+import soundfile as sf
+<p></p>
+def save_audio(df, filename, sampling_rate, bit_depth=16):
+<p></p>
+    # Extract audio samples from the data frame
+    if "Amplitude" in df.columns:
+        audio = df["Amplitude"].to_numpy()
+<p></p>
+    elif "Left" in df.columns and "Right" in df.columns:
+        audio = df\frac "Left", "Right".to_numpy()
+<p></p>
+    else:
+        raise ValueError("Expected Amplitude or Left/Right columns")
+<p></p>
+    # Convert integer PCM samples to normalized floating point.
+    # Assumes the input is either normalized (-1 to +1)
+    # or 16-bit signed integer PCM.
+    if np.issubdtype(audio.dtype, np.integer):
+        audio = audio.astype(np.float64) / 32768.0
+    else:
+        audio = audio.astype(np.float64)
+<p></p>
+    # Clip to valid normalized audio range
+    audio = np.clip(audio, -1.0, 1.0)
+<p></p>
+    # Write WAV file
+    subtype = {16: "PCM_16", 24: "PCM_24", 32: "PCM_32"}
+<p></p>
+    if bit_depth not in subtype:
+        raise ValueError("Supported bit depths: 16, 24, 32")
+<p></p>
+    sf.write(
+        filename,
+        audio,
+        sampling_rate,
+        subtype=subtype[bit_depth]
+    )
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+library(tuneR)
+<p></p>
+save_audio = function(df, filename, sampling_rate,
+                       bit_depth=16) {
+<p></p>
+    # Determine whether the data frame is mono or stereo
+    if ("Amplitude" %in% names(df)) {
+<p></p>
+        left = df$Amplitude
+        stereo = FALSE
+<p></p>
+    } else if (all(c("Left", "Right") %in% names(df))) {
+<p></p>
+        left = df$Left
+        right = df$Right
+        stereo = TRUE
+<p></p>
+    } else {
+<p></p>
+        stop("Expected Amplitude or Left/Right columns")
+    }
+<p></p>
+    # Convert normalized floating-point amplitudes (-1 to +1)
+    # into signed integer PCM values.
+    maxval = 2^(bit_depth - 1) - 1
+    minval = -2^(bit_depth - 1)
+<p></p>
+    left = round(left * maxval)
+    left = pmax(minval, pmin(maxval, left))
+<p></p>
+    if (stereo) {
+        right = round(right * maxval)
+        right = pmax(minval, pmin(maxval, right))
+    }
+<p></p>
+    # Create Wave object
+    if (stereo) {
+<p></p>
+        w = Wave(
+            left = as.integer(left),
+            right = as.integer(right),
+            samp.rate = sampling_rate,
+            bit = bit_depth
+        )
+<p></p>
+    } else {
+<p></p>
+        w = Wave(
+            left = as.integer(left),
+            samp.rate = sampling_rate,
+            bit = bit_depth
+        )
+    }
+<p></p>
+    # Write WAV file
+    writeWave(w, filename)
+}
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N100D3"><span class="header">1.2.1</span>. Some examples</a>
+</h3>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ------------------------------------------------
+# Example 1: Generate a simple 440 Hz sine wave
+# ------------------------------------------------
+<p></p>
+sr = 44100
+duration = 2.0
+<p></p>
+t = np.arange(int(sr * duration)) / sr
+<p></p>
+df = pd.DataFrame({
+    "Time": t,
+    "Amplitude": 0.5 * np.sin(2 * np.pi * 440 * t)
+})
+<p></p>
+save_audio(df, "sine.wav", sr)
+<p></p>
+# ------------------------------------------------
+# Example 2: Save an existing audio data frame
+# ------------------------------------------------
+<p></p>
+# Mono:
+# save_audio(df, "output.wav", sr)
+<p></p>
+# Stereo:
+# save_audio(df, "stereo.wav", sr)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# ------------------------------------------------
+# Example 1: Generate a simple 440 Hz sine wave
+# ------------------------------------------------
+<p></p>
+sr = 44100
+duration = 2
+<p></p>
+t = (0:(sr * duration - 1)) / sr
+<p></p>
+df = data.frame(
+    Time = t,
+    Amplitude = 0.5 * sin(2 * pi * 440 * t)
+)
+<p></p>
+save_audio(df, "sine.wav", sr)
+<p></p>
+# ------------------------------------------------
+# Example 2: Save an existing audio data frame
+# ------------------------------------------------
+<p></p>
+# Mono:
+# save_audio(df, "output.wav", sr)
+<p></p>
+# Stereo:
+# save_audio(stereo_df, "stereo.wav", sr)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

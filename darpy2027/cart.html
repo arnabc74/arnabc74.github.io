@@ -1,0 +1,560 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 24 19:49:39 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Classification tree</h3>
+<ul>
+<li>1. <a href="#N10007">Classification tree</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000A">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N10015">Read the data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. <a href="#N1001D">Split into training and test sets</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.3. <a href="#N10023">Fit CART classification tree</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.4. <a href="#N1002B">Display the tree</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.5. <a href="#N10035">Predictions on test data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.6. <a href="#N1003B">Confusion matrix</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.7. <a href="#N10041">Classification report</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.8. <a href="#N10047">Test accuracy</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N1004C">R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. <a href="#N10055">Read the data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. <a href="#N1005D">Fit CART classification tree</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.3. <a href="#N10065">Display the fitted tree</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.4. <a href="#N1006B">Plot the tree</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.5. <a href="#N10071">Predict class membership</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.6. <a href="#N10077">Confusion matrix</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.7. <a href="#N1007D">Training classification accuracy</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Classification tree</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Classification tree</a>
+</h1>
+
+<h2>
+<a name="N1000A"><span class="header">1.1</span>.
+Python</a>
+</h2>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# Install once, if necessary:
+# pip install pandas scikit-learn matplotlib
+<p></p>
+import pandas as pd
+import matplotlib.pyplot as plt
+<p></p>
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.model_selection import (
+    train_test_split,
+    GridSearchCV
+)
+from sklearn.metrics import (
+    confusion_matrix,
+    classification_report,
+    accuracy_score
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10015"><span class="header">1.1.1</span>. Read the data</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# Three columns: X1, X2, Class
+data = pd.read_csv("classification_data.csv")
+<p></p>
+# Explanatory variables and class labels
+X = data\frac "X1", "X2"
+y = data["Class"]
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1001D"><span class="header">1.1.2</span>. Split into training and test sets</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,
+    random_state=123,
+    stratify=y
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10023"><span class="header">1.1.3</span>. Fit CART classification tree</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+cart_model = DecisionTreeClassifier(
+    criterion="gini",
+    max_depth=10,
+    min_samples_split=10,
+    min_samples_leaf=5,
+    random_state=123
+)
+<p></p>
+cart_model.fit(X_train, y_train)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1002B"><span class="header">1.1.4</span>. Display the tree</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+plt.figure(figsize=(14, 8))
+<p></p>
+plot_tree(
+    cart_model,
+    feature_names=["X1", "X2"],
+    class_names=[str(c) for c in cart_model.classes_],
+    filled=True,
+    rounded=True,
+    proportion=True
+)
+<p></p>
+plt.title("CART Classification Tree")
+plt.show()
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10035"><span class="header">1.1.5</span>. Predictions on test data</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+y_pred = cart_model.predict(X_test)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1003B"><span class="header">1.1.6</span>. Confusion matrix</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10041"><span class="header">1.1.7</span>. Classification report</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10047"><span class="header">1.1.8</span>. Test accuracy</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+print("Test Accuracy:", accuracy_score(y_test, y_pred))
+</code>
+</pre>
+</fieldset>
+
+<h2>
+<a name="N1004C"><span class="header">1.2</span>.
+R</a>
+</h2>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+library(rpart)
+library(rpart.plot)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10055"><span class="header">1.2.1</span>. Read the data</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+# Three columns: X1, X2, Class
+data &lt;- read.csv("classification_data.csv")
+<p></p>
+# Make sure Class is treated as a categorical variable
+data$Class &lt;- as.factor(data$Class)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1005D"><span class="header">1.2.2</span>. Fit CART classification tree</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+set.seed(123)
+<p></p>
+cart_model &lt;- rpart(
+  Class ~ X1 + X2,
+  data = data,
+  method = "class",
+  parms = list(split = "gini"),
+  control = rpart.control(
+    minsplit = 10,
+    minbucket = 5,
+    cp = 0.01,
+    maxdepth = 10
+  )
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10065"><span class="header">1.2.3</span>. Display the fitted tree</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+print(cart_model)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1006B"><span class="header">1.2.4</span>. Plot the tree</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+rpart.plot(
+  cart_model,
+  type = 3,
+  extra = 104,
+  fallen.leaves = TRUE,
+  main = "CART Classification Tree"
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10071"><span class="header">1.2.5</span>. Predict class membership</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+predicted_class &lt;- predict(
+  cart_model,
+  newdata = data,
+  type = "class"
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10077"><span class="header">1.2.6</span>. Confusion matrix</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+cat("\nConfusion Matrix:\n")
+print(table(
+  Actual = data$Class,
+  Predicted = predicted_class
+))
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1007D"><span class="header">1.2.7</span>. Training classification accuracy</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+accuracy &lt;- mean(predicted_class == data$Class)
+<p></p>
+cat("\nTraining Accuracy:", accuracy, "\n")
+<p></p>
+            
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

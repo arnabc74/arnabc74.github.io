@@ -1,0 +1,624 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Wed Dec 30 17:31:25 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Project 2: Face recognition by Principal component analysis</h3>
+<ul>
+<li>1. <a href="#N10007">Project 2: Face recognition by Principal component analysis</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N10011">The basic idea</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N10014">Directions of scatter</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. <a href="#N10028">Direction as "aspect"</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N10038">Computationally</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.3. <a href="#N10072">Face recognition</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.1. <a href="#N1011B">Using R</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Project 2: Face recognition by Principal component analysis</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Project 2: Face recognition by Principal component analysis</a>
+</h1>
+Face recognition (or recognition of any class of objects from
+images) is a popular application of AI. We are not talking about
+recognising <i>whether</i> an image contains faces. Rather we
+want to identify a person given a photo of their face. Our
+training set will consist of a number of photos of faces of
+certain people, and we shall be shown another photo of one of
+them, and the system is supposed to recognise the person. 
+<p></p>
+Modern implementations will use techniques calling for an
+enourmous amount of training data and a lot of computing
+resource. Here we shall aim for something less ambitious,
+requiring only 5 face photos (greylevel) of 10 persons each. This
+computation will be over in a matter of seconds in any
+laptop. Indeed, the system we are about to describe was the first
+face recognition system to be developed.
+<p></p>
+
+<h2>
+<a name="N10011"><span class="header">1.1</span>.
+The basic idea</a>
+</h2>
+
+<h3>
+<a name="N10014"><span class="header">1.1.1</span>. Directions of scatter</a>
+</h3>
+
+
+<p>
+<b>EXAMPLE 1:</b>&nbsp;Consider the scatterplot shown below.
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/pca1.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+Identify the
+direction along which the points are scattered the most. Also
+identify the direction corresponding to the minimum
+scatter.<p></p>
+<b>SOLUTION:</b>
+
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/pca2.png"></th>
+</tr>
+<tr>
+<th>Red for maximum, blue for minimum</th>
+</tr>
+</table>
+</center>
+ ■
+</p>
+
+<p></p>
+
+<h3>
+<a name="N10028"><span class="header">1.1.2</span>. Direction as "aspect"</a>
+</h3>
+The arrows show directions in a space of points. But when we
+consider points as individuals, the directions are  more
+appropriately considered as "aspects". 
+<p></p>
+
+<p>
+<b>EXAMPLE 2:</b>&nbsp;Consider the 12 girls shown below.
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/girlscat.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+The scatterplot shows maximum scatter along the vertical
+direction. But most people will like to say "The girls differ
+most in their hair lengths". 
+ ■
+</p>
+In this example, the "aspect" happened to be one of the original
+variables. But often it is a combination of the different
+variables. For example if the variables are marks obtained in
+Math, Physics, Statistics and English and Hindi, then a direction
+like $(0.01, 0.02, 0.04, 0.48, 0.45)$ may be called
+"language skill".
+<p></p>
+
+<h2>
+<a name="N10038"><span class="header">1.2</span>.
+Computationally</a>
+</h2>
+The human eye is quite adept at detecting the directions of maximum
+scatter from a 2D scatterplot (and also to some extent from a 3D
+one, if we can rotate it). But for higher dimensions (<i>i.e.</i>, when
+the number of variables exceeds 3), the human eye just gives up.
+Then we use a data analysis technique called the <b><font color="red" size="40">principal
+component analysis</font></b>.
+<p></p>
+Simply put, it is a blackbox which takes the data set as its
+input, and produces directions in the order of
+decreasing  amounts of scatter.
+<p></p>
+Let's feed a 2D data set into this blackbox, and compare its
+output with the what our eye says.
+<p></p>
+
+
+<p>
+<b>EXAMPLE 3:</b>&nbsp;Download the data from <a
+href="pca2d.csv">pca2d.csv</a> and perform
+principal component analysis on it using R.<p></p>
+<b>SOLUTION:</b>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+x = read.csv('pca2d.csv')
+prcomp(x)
+</code>
+</pre>
+</fieldset>
+This produces output:
+<font color="blue">
+<pre>
+Standard deviations (1, .., p=2):
+[1] 2.7855368 0.9730446
+<p></p>
+Rotation (n x k) = (2 x 2):
+          PC1        PC2
+v1 -0.7403228 -0.6722516
+v2  0.6722516 -0.7403228
+</pre>
+</font>
+The directions are given by the two <tt><font size="+2" color="red">PC</font></tt> columns:
+$(-0.7403228, 0.6722516)$ and $(-0.6722516,
+-0.7403228).$
+<p></p>
+If you overlay these as arrows you get the following.
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/princomp1.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+To reconstruct the $k$-th case use
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+cen + (res$x %*% t(pca))[k,]
+</code>
+</pre>
+</fieldset>
+ ■
+</p>
+
+<p></p>
+
+<h2>
+<a name="N10072"><span class="header">1.3</span>.
+Face recognition</a>
+</h2>
+To understand how principal component analysis can help in face
+recognition, let us see how <i>we</i> human being recognise
+faces.
+<p></p>
+
+<p>
+<b>EXAMPLE 4:</b>&nbsp;Consider the following faces.
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/famous.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+We recognise them all, even though these are just cartoon
+pictures.
+We do this by extracting features, like hair, moustache, beard.
+Here is a typical mental picture that helps us recognise these
+personalities:
+<center>
+<table style="" border="1">
+
+<tr>
+<th colspan="" rowspan=""></th><th colspan="" rowspan="">Hair</th><th colspan="" rowspan="">Moustache</th><th colspan="" rowspan="">Beard</th><th colspan="" rowspan="">Glasses</th><th colspan="" rowspan="">No.of eyes</th>
+</tr>
+
+<tr>
+<th colspan="" rowspan="">Einstein</th><td colspan="" rowspan="">Shaggy</td><td colspan="" rowspan="">Thick</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">2</td>
+</tr>
+
+<tr>
+<th colspan="" rowspan="">Rabindranath</th><td colspan="" rowspan="">Long</td><td colspan="" rowspan="">Connects to beard</td><td colspan="" rowspan="">Flowing</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">2</td>
+</tr>
+
+<tr>
+<th colspan="" rowspan="">Gandhi</th><td colspan="" rowspan="">Bald</td><td colspan="" rowspan="">Thick</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">Round</td><td colspan="" rowspan="">2</td>
+</tr>
+
+<tr>
+<th colspan="" rowspan="">Kohli</th><td colspan="" rowspan="">Stylish</td><td colspan="" rowspan="">Connects to beard</td><td colspan="" rowspan="">Pointed</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">2</td>
+</tr>
+
+<tr>
+<th colspan="" rowspan="">Netaji</th><td colspan="" rowspan="">Bald</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">Round</td><td colspan="" rowspan="">2</td>
+</tr>
+
+<tr>
+<th colspan="" rowspan="">Shahrukh</th><td colspan="" rowspan="">Stylish</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">None</td><td colspan="" rowspan="">2</td>
+</tr>
+
+</table>
+</center>
+
+<p></p>
+Using these features we may express Gandhi as
+<blockquote>Gandhi $\approx$ <font color="#ff0000">No</font> <font color="#0000ff">hair</font>+<font color="#ff0000">Thick</font>
+<font color="#0000ff">moustache</font> + <font color="#ff0000">No</font> <font color="#0000ff">beard</font> + <font color="#ff0000">round</font>
+<font color="#0000ff">glasses</font>+$2$ <font color="#0000ff">eyes</font>. </blockquote>
+
+<p></p>
+Useful features are those that  differ much from person to
+person. Number of eyes, for example, is a pretty useless feature
+here. Our brain chooses the features based on experience.
+<p></p>
+Any recognition system works with a set of all possible features,
+and picks good features based on their discriminatory power. 
+ ■
+</p>
+
+<p></p>
+Modern AI can handle an enormous types of possible
+features. The
+version we are going to construct uses only a single type: linear
+combination of the pixel values.
+Thus, each of the blue features can be expressed by a vector of
+coefficients. The red adjectves will become nunbers (indicating
+the strengh with which that particular feature is present in an individual).
+<p></p>
+And it will judge the
+discriminatory power of a feature by the amount of scatter. The
+data nalysis tool used for this  purpose is the principal
+component analysis.
+<p></p>
+
+
+<p></p>
+
+<h3>
+<a name="N1011B"><span class="header">1.3.1</span>. Using R</a>
+</h3>
+We start with a bunch of facial photographs, 5 photos of 10 persons each. 
+All the images are 200x180 in size. So they are 36000 dimensional 
+vectors. Our aim is to reduce the dimension as much as possible without 
+losing our ability to recognise the faces.
+<p></p>
+We start with loading the images.
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+library(jpeg)
+#------
+loadImages = function() {
+  name = c("male.pacole","male.pspliu","male.sjbeck","male.skumar","male.rsanti",
+    "female.anpage","female.asamma","female.klclar","female.ekavaz","female.drbost")
+#------  
+  x = matrix(0,nrow=10*5,ncol=200*180)
+#------
+  k = 0
+<p></p>
+  for(i in 1:10) {
+    for(j in 1:5) {
+      k = k + 1
+      #The first argument below should be the location of the face folder.
+      filename = paste("/home/asu/na/s/othernotes/isi/isijrfmult/grayfaces/",name[i],".",j,".jpg",sep="")
+      x[k,] = as.vector(readJPEG(filename))
+    }
+  }
+#------
+  return(x)
+}
+#---------------
+</code>
+</pre>
+</fieldset>
+Let us load the image data:
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+x = loadImages()
+dim(x)
+</code>
+</pre>
+</fieldset>
+Next, we perform PCA.
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+res = prcomp(x)
+names(res)
+meanFace = res$center
+pc = res$rot
+cf = res$x
+scatter = res$sdev
+barplot(scatter)
+</code>
+</pre>
+</fieldset>
+Each principal component is again a 200*180 dimensional vector, and hence may
+be considered as an image. It might be instructive to take a look at these.
+The following function helps you to just that.
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+showVec = function(v) {
+  bareplot(1:2,ty='n',asp=1,cex.main=3)
+  y = abs(v)
+  minY = min(y); maxY = max(y)
+  y = (y-minY)/(maxY-minY)
+  dim(y) = c(200,180)
+  rasterImage(as.raster(y),1,1,2,2)
+}
+</code>
+</pre>
+</fieldset>
+
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/features1.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+
+<center>
+<table width="100%">
+<tr>
+<th><img width="" src="image/features20.png"></th>
+</tr>
+<tr>
+<th></th>
+</tr>
+</table>
+</center>
+Let's use it:
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+showVec(x[20,])
+showVec(meanFace)
+</code>
+</pre>
+</fieldset>
+The next function reconstucts the faces from the principal components.
+It starts with the "mean face" and then gradually adds the details.
+You'll need to hit "enter" to step through the process.
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+for(k in 1:10) {
+  showVec(meanFace + (cf[20,1:k] %*% t(pc[,1:k])))
+  title(k)
+  readline()
+}
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

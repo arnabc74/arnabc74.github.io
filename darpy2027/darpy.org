@@ -1,0 +1,4074 @@
+* Basics
+** [page:rintro]Intro to R 
+   See this [[./arnabRtut.pdf]]
+
+** Concept of notebook and dynamically updated code, like Jupyter or Tangle, etc.
+#+begin_src fish
+sudo apt install python3-pip
+python3 -m pip install notebook
+jupyter notebook
+python3 -m pip install jupytext
+jupytext --to ipynb myprogram.py
+#+end_src
+
+
+A typical python file:
+#+begin_src python
+# %% [markdown]
+# Demonstration of a simple statistical experiment
+# We generate 100 random observations.
+
+# %%
+import numpy as np
+import matplotlib.pyplot as plt
+
+# %%
+np.random.seed(123)
+x = np.random.normal(0, 1, 100)
+
+# %%
+plt.hist(x, bins=15)
+plt.show()
+#+end_src
+* Simple
+** Data from files
+*** [page:loaddata]CSV, Excel, hdf
+
+#+begin_src fish
+pip install pandas openpyxl tables h5py
+#+end_src
+
+#+begin_src python
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+
+print(df)
+print(df.dtypes)
+
+import pandas as pd
+
+df = pd.read_excel("data.xlsx", sheet_name=0)
+
+print(df)
+print(df.dtypes)
+
+df = pd.read_excel("data.xlsx", sheet_name="Sheet1")
+
+import pandas as pd
+
+df = pd.read_hdf("data.h5", key="mydata")
+
+print(df)
+print(df.dtypes)
+
+with pd.HDFStore("data.h5", mode="r") as store:
+    print(store.keys())
+
+import pandas as pd
+import os
+
+def load_data(filename, key=None, sheet=0):
+
+    ext = os.path.splitext(filename)[1].lower()
+
+    if ext == ".csv":
+        return pd.read_csv(filename)
+
+    elif ext in [".xlsx", ".xls"]:
+        return pd.read_excel(filename, sheet_name=sheet)
+
+    elif ext in [".h5", ".hdf5", ".hdf"]:
+        return pd.read_hdf(filename, key=key)
+
+    else:
+        raise ValueError("Unsupported file format")
+
+df = load_data("data.csv")
+df = load_data("data.xlsx")
+df = load_data("data.h5", key="mydata")
+
+for other hdf
+import h5py
+import pandas as pd
+
+with h5py.File("data.h5", "r") as f:
+
+    print(list(f.keys()))
+
+    x = f["mydata"][:]
+
+    df = pd.DataFrame(x)
+
+#+end_src
+
+#+begin_src r
+install.packages("readxl")
+
+if (!requireNamespace("BiocManager", quietly=TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install("rhdf5")
+
+
+df <- read.csv("data.csv",
+               stringsAsFactors=FALSE)
+
+print(df)
+str(df)
+
+library(readxl)
+
+df <- read_excel("data.xlsx",
+                 sheet=1)
+
+df <- as.data.frame(df)
+
+print(df)
+str(df)
+
+df <- read_excel("data.xlsx",
+                 sheet="Sheet1")
+
+library(rhdf5)
+
+# Inspect the contents
+h5ls("data.h5")
+
+# Read a particular dataset
+x <- h5read("data.h5", "mydata")
+
+# Convert to data frame
+df <- as.data.frame(x)
+
+print(df)
+str(df)
+
+load_data <- function(filename, key=NULL, sheet=1) {
+
+    ext <- tolower(tools::file_ext(filename))
+
+    if (ext == "csv") {
+
+        df <- read.csv(filename,
+                       stringsAsFactors=FALSE)
+
+    } else if (ext %in% c("xlsx", "xls")) {
+
+        library(readxl)
+
+        df <- as.data.frame(
+            read_excel(filename, sheet=sheet)
+        )
+
+    } else if (ext %in% c("h5", "hdf5", "hdf")) {
+
+        library(rhdf5)
+
+        if (is.null(key))
+            stop("Please specify the HDF5 dataset name")
+
+        x <- h5read(filename, key)
+        df <- as.data.frame(x)
+
+    } else {
+
+        stop("Unsupported file format")
+    }
+
+    return(df)
+}
+
+df <- load_data("data.csv")
+
+df <- load_data("data.xlsx")
+
+df <- load_data("data.h5", key="mydata")
+#+end_src
+
+*** [page:loadimage]Image
+#+begin_src fish
+pip install numpy pandas pillow
+#+end_src
+
+
+#+begin_src python
+from PIL import Image
+import numpy as np
+
+img = Image.open("photo.jpg")
+
+# Convert to RGB (three channels)
+img = img.convert("RGB")
+
+# Extract pixel values
+pixels = np.array(img)
+
+print("Dimensions:", pixels.shape)
+print(pixels)
+
+import pandas as pd
+
+height, width, channels = pixels.shape
+
+df = pd.DataFrame(
+    pixels.reshape(-1, 3),
+    columns=["Red", "Green", "Blue"]
+)
+
+df.insert(0, "Y", np.repeat(np.arange(height), width))
+df.insert(0, "X", np.tile(np.arange(width), height))
+
+print(df)
+
+from PIL import Image
+import numpy as np
+import pandas as pd
+
+def load_image(filename, alpha=False):
+
+    img = Image.open(filename)
+
+    if alpha:
+        img = img.convert("RGBA")
+        names = ["Red", "Green", "Blue", "Alpha"]
+    else:
+        img = img.convert("RGB")
+        names = ["Red", "Green", "Blue"]
+
+    pixels = np.array(img)
+
+    height, width, channels = pixels.shape
+
+    df = pd.DataFrame(
+        pixels.reshape(-1, channels),
+        columns=names
+    )
+
+    df.insert(0, "Y", np.repeat(np.arange(height), width))
+    df.insert(0, "X", np.tile(np.arange(width), height))
+
+    return df
+
+df = load_image("photo.jpg")
+
+df = load_image("picture.png", alpha=True)
+
+
+# Average red intensity
+print(df["Red"].mean())
+
+# Pixels with high red intensity
+red_pixels = df[df["Red"] > 200]
+
+# Average RGB values
+print(df[["Red", "Green", "Blue"]].mean())
+#+end_src
+
+#+begin_src r
+install.packages("png")
+install.packages("jpeg")
+
+library(png)
+
+pixels <- readPNG("picture.png")
+
+dim(pixels)
+
+library(jpeg)
+
+pixels <- readJPEG("photo.jpg")
+
+dim(pixels)
+
+height <- dim(pixels)[1]
+width  <- dim(pixels)[2]
+
+df <- data.frame(
+    X = rep(0:(width-1), times=height),
+    Y = rep(0:(height-1), each=width),
+
+    Red = as.vector(pixels[,,1]),
+    Green = as.vector(pixels[,,2]),
+    Blue = as.vector(pixels[,,3])
+)
+
+print(df)
+
+load_image <- function(filename) {
+
+    ext <- tolower(tools::file_ext(filename))
+
+    if (ext == "png") {
+
+        pixels <- png::readPNG(filename)
+
+    } else if (ext %in% c("jpg", "jpeg")) {
+
+        pixels <- jpeg::readJPEG(filename)
+
+    } else {
+
+        stop("Unsupported image format")
+    }
+
+    d <- dim(pixels)
+
+    height <- d[1]
+    width  <- d[2]
+
+    if (length(d) == 2) {
+
+        # Grayscale image
+        df <- data.frame(
+            X = rep(0:(width-1), times=height),
+            Y = rep(0:(height-1), each=width),
+            Gray = as.vector(t(pixels))
+        )
+
+    } else {
+
+        channels <- d[3]
+
+        names <- switch(as.character(channels),
+            "3" = c("Red", "Green", "Blue"),
+            "4" = c("Red", "Green", "Blue", "Alpha"),
+            paste0("Channel", 1:channels)
+        )
+
+        df <- data.frame(
+            X = rep(0:(width-1), times=height),
+            Y = rep(0:(height-1), each=width)
+        )
+
+        for (i in seq_len(channels)) {
+            df[[names[i]]] <- as.vector(t(pixels[,,i]))
+        }
+    }
+
+    return(df)
+}
+
+
+df <- load_image("photo.jpg")
+
+df <- load_image("picture.png")
+
+
+#+end_src
+
+
+*** Numbers to image
+
+#+begin_src python
+from PIL import Image
+import numpy as np
+
+def save_image(df, filename, width, height):
+
+    pixels = np.zeros((height, width, 3), dtype=np.uint8)
+
+    x = df["X"].to_numpy(dtype=int)
+    y = df["Y"].to_numpy(dtype=int)
+
+    pixels[y, x, 0] = df["Red"]
+    pixels[y, x, 1] = df["Green"]
+    pixels[y, x, 2] = df["Blue"]
+
+    img = Image.fromarray(pixels, mode="RGB")
+    img.save(filename)
+
+save_image(df, "reconstructed.png", width=640, height=480)
+from PIL import Image
+import numpy as np
+
+def save_image(df, filename, width, height):
+
+    if "Gray" in df.columns:
+
+        pixels = np.zeros((height, width), dtype=np.uint8)
+
+        pixels[df["Y"], df["X"]] = df["Gray"]
+
+        img = Image.fromarray(pixels, mode="L")
+
+    else:
+
+        if "Alpha" in df.columns:
+            names = ["Red", "Green", "Blue", "Alpha"]
+            mode = "RGBA"
+        else:
+            names = ["Red", "Green", "Blue"]
+            mode = "RGB"
+
+        pixels = np.zeros(
+            (height, width, len(names)),
+            dtype=np.uint8
+        )
+
+        pixels[df["Y"], df["X"], :] = df[names].to_numpy()
+
+        img = Image.fromarray(pixels, mode=mode)
+
+    img.save(filename)
+
+
+#+end_src
+
+
+#+begin_src r
+library(png)
+
+save_image <- function(df, filename, width, height) {
+
+    pixels <- array(0, dim=c(height, width, 3))
+
+    for (i in 1:nrow(df)) {
+
+        x <- df$X[i] + 1
+        y <- df$Y[i] + 1
+
+        pixels[y, x, 1] <- df$Red[i] / 255
+        pixels[y, x, 2] <- df$Green[i] / 255
+        pixels[y, x, 3] <- df$Blue[i] / 255
+    }
+
+    writePNG(pixels, filename)
+}
+
+save_image(df, "reconstructed.png",
+           width=640, height=480)
+save_image <- function(df, filename, width, height) {
+
+    if ("Gray" %in% names(df)) {
+
+        pixels <- matrix(0, nrow=height, ncol=width)
+
+        pixels[cbind(df$Y + 1, df$X + 1)] <- df$Gray / 255
+
+    } else {
+
+        if ("Alpha" %in% names(df)) {
+            cols <- c("Red", "Green", "Blue", "Alpha")
+        } else {
+            cols <- c("Red", "Green", "Blue")
+        }
+
+        pixels <- array(
+            0,
+            dim=c(height, width, length(cols))
+        )
+
+        for (i in seq_len(nrow(df))) {
+
+            x <- df$X[i] + 1
+            y <- df$Y[i] + 1
+
+            pixels[y, x, ] <- as.numeric(df[i, cols]) / 255
+        }
+    }
+
+    png::writePNG(pixels, target=filename)
+}
+#+end_src
+*** [page:loadaudio]audio
+**** to numbers
+#+begin_src python 
+pip install numpy pandas soundfile librosa
+#+end_src
+
+#+begin_src python 
+import soundfile as sf
+import numpy as np
+import pandas as pd
+
+audio, sr = sf.read("audio.wav")
+
+print("Sampling rate:", sr)
+print("Shape:", audio.shape)
+
+if audio.ndim == 1:
+    df = pd.DataFrame({"Amplitude": audio})
+else:
+    df = pd.DataFrame(audio, columns=["Left", "Right"])
+
+df.insert(0, "Time", np.arange(len(audio)) / sr)
+
+print(df)
+
+if audio.ndim == 1:
+    df = pd.DataFrame({"Amplitude": audio})
+else:
+    df = pd.DataFrame(audio, columns=["Left", "Right"])
+
+df.insert(0, "Time", np.arange(len(audio)) / sr)
+
+print(df)
+
+if audio.ndim == 1:
+    df = pd.DataFrame({"Amplitude": audio})
+else:
+    df = pd.DataFrame(audio, columns=["Left", "Right"])
+
+df.insert(0, "Time", np.arange(len(audio)) / sr)
+
+print(df)
+
+import librosa
+import numpy as np
+import pandas as pd
+
+audio, sr = librosa.load(
+    "audio.mp3",
+    sr=None,
+    mono=False
+)
+
+print("Sampling rate:", sr)
+print("Shape:", audio.shape)
+
+if audio.ndim == 1:
+    df = pd.DataFrame({"Amplitude": audio})
+else:
+    df = pd.DataFrame(
+        audio.T,
+        columns=["Left", "Right"]
+    )
+
+df.insert(0, "Time", np.arange(len(audio.T) if audio.ndim > 1 else len(audio)) / sr)
+
+import librosa
+import numpy as np
+import pandas as pd
+import os
+
+def load_audio(filename):
+
+    audio, sr = librosa.load(
+        filename,
+        sr=None,
+        mono=False
+    )
+
+    if audio.ndim == 1:
+        df = pd.DataFrame({
+            "Amplitude": audio
+        })
+    else:
+        df = pd.DataFrame(
+            audio.T,
+            columns=["Left", "Right"]
+        )
+
+    df.insert(
+        0, "Time",
+        np.arange(len(audio.T) if audio.ndim > 1
+                  else len(audio)) / sr
+    )
+
+    return df, sr
+
+df, sr = load_audio("music.mp3")
+
+print("Sampling rate:", sr)
+print(df.head())
+#+end_src
+
+#+begin_src r
+install.packages("tuneR")
+
+
+library(tuneR)
+
+w <- readWave("audio.wav")
+
+print(w)
+
+
+library(tuneR)
+
+w <- readMP3("audio.mp3")
+
+print(w)
+
+w@samp.rate    # Sampling rate
+w@bit          # Bit depth
+w@stereo       # TRUE if stereo
+w@left         # Left channel samples
+w@right        # Right channel samples
+
+
+df <- data.frame(
+    Time = (0:(length(w@left)-1)) / w@samp.rate,
+    Amplitude = w@left
+)
+
+df <- data.frame(
+    Time = (0:length(w@left)-1) / w@samp.rate,
+    Left = w@left,
+    Right = w@right
+)
+
+
+library(tuneR)
+
+load_audio <- function(filename) {
+
+    ext <- tolower(tools::file_ext(filename))
+
+    if (ext == "wav") {
+
+        w <- readWave(filename)
+
+    } else if (ext == "mp3") {
+
+        w <- readMP3(filename)
+
+    } else {
+
+        stop("Unsupported audio format")
+    }
+
+    sr <- w@samp.rate
+
+    if (w@stereo) {
+
+        n <- length(w@left)
+
+        df <- data.frame(
+            Time = (0:(n-1)) / sr,
+            Left = w@left,
+            Right = w@right
+        )
+
+    } else {
+
+        n <- length(w@left)
+
+        df <- data.frame(
+            Time = (0:(n-1)) / sr,
+            Amplitude = w@left
+        )
+    }
+
+    return(list(
+        data = df,
+        sampling_rate = sr,
+        bit_depth = w@bit
+    ))
+}
+
+result <- load_audio("music.mp3")
+
+df <- result$data
+
+sr <- result$sampling_rate
+
+print(sr)
+head(df)
+#+end_src
+
+**** from numbers
+#+begin_src python 
+
+import numpy as np
+import pandas as pd
+import soundfile as sf
+
+def save_audio(df, filename, sampling_rate, bit_depth=16):
+
+    # Extract audio samples from the data frame
+    if "Amplitude" in df.columns:
+        audio = df["Amplitude"].to_numpy()
+
+    elif "Left" in df.columns and "Right" in df.columns:
+        audio = df[["Left", "Right"]].to_numpy()
+
+    else:
+        raise ValueError("Expected Amplitude or Left/Right columns")
+
+    # Convert integer PCM samples to normalized floating point.
+    # Assumes the input is either normalized (-1 to +1)
+    # or 16-bit signed integer PCM.
+    if np.issubdtype(audio.dtype, np.integer):
+        audio = audio.astype(np.float64) / 32768.0
+    else:
+        audio = audio.astype(np.float64)
+
+    # Clip to valid normalized audio range
+    audio = np.clip(audio, -1.0, 1.0)
+
+    # Write WAV file
+    subtype = {16: "PCM_16", 24: "PCM_24", 32: "PCM_32"}
+
+    if bit_depth not in subtype:
+        raise ValueError("Supported bit depths: 16, 24, 32")
+
+    sf.write(
+        filename,
+        audio,
+        sampling_rate,
+        subtype=subtype[bit_depth]
+    )
+
+
+# ------------------------------------------------
+# Example 1: Generate a simple 440 Hz sine wave
+# ------------------------------------------------
+
+sr = 44100
+duration = 2.0
+
+t = np.arange(int(sr * duration)) / sr
+
+df = pd.DataFrame({
+    "Time": t,
+    "Amplitude": 0.5 * np.sin(2 * np.pi * 440 * t)
+})
+
+save_audio(df, "sine.wav", sr)
+
+
+# ------------------------------------------------
+# Example 2: Save an existing audio data frame
+# ------------------------------------------------
+
+# Mono:
+# save_audio(df, "output.wav", sr)
+
+# Stereo:
+# save_audio(df, "stereo.wav", sr)
+#+end_src
+
+#+begin_src r
+
+library(tuneR)
+
+save_audio <- function(df, filename, sampling_rate,
+                       bit_depth=16) {
+
+    # Determine whether the data frame is mono or stereo
+    if ("Amplitude" %in% names(df)) {
+
+        left <- df$Amplitude
+        stereo <- FALSE
+
+    } else if (all(c("Left", "Right") %in% names(df))) {
+
+        left <- df$Left
+        right <- df$Right
+        stereo <- TRUE
+
+    } else {
+
+        stop("Expected Amplitude or Left/Right columns")
+    }
+
+    # Convert normalized floating-point amplitudes (-1 to +1)
+    # into signed integer PCM values.
+    maxval <- 2^(bit_depth - 1) - 1
+    minval <- -2^(bit_depth - 1)
+
+    left <- round(left * maxval)
+    left <- pmax(minval, pmin(maxval, left))
+
+    if (stereo) {
+        right <- round(right * maxval)
+        right <- pmax(minval, pmin(maxval, right))
+    }
+
+    # Create Wave object
+    if (stereo) {
+
+        w <- Wave(
+            left = as.integer(left),
+            right = as.integer(right),
+            samp.rate = sampling_rate,
+            bit = bit_depth
+        )
+
+    } else {
+
+        w <- Wave(
+            left = as.integer(left),
+            samp.rate = sampling_rate,
+            bit = bit_depth
+        )
+    }
+
+    # Write WAV file
+    writeWave(w, filename)
+}
+
+
+# ------------------------------------------------
+# Example 1: Generate a simple 440 Hz sine wave
+# ------------------------------------------------
+
+sr <- 44100
+duration <- 2
+
+t <- (0:(sr * duration - 1)) / sr
+
+df <- data.frame(
+    Time = t,
+    Amplitude = 0.5 * sin(2 * pi * 440 * t)
+)
+
+save_audio(df, "sine.wav", sr)
+
+
+# ------------------------------------------------
+# Example 2: Save an existing audio data frame
+# ------------------------------------------------
+
+# Mono:
+# save_audio(df, "output.wav", sr)
+
+# Stereo:
+# save_audio(stereo_df, "stereo.wav", sr)
+#+end_src
+
+** Plots, summaries & dashboards
+   CLOSED: [2026-12-14 Mon 18:06]
+
+*** [page:plots]Plots and summaries
+    CLOSED: [2026-12-14 Mon 18:07]
+
+  Use ggplot2 in R and matplotlib/seaborn in Python
+
+  For saving/exporting use ggsave() and fig.saveFig().
+
+  The main plot categories are as follows.
+
+**** Histogram
+In R: 
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(mtcars, aes(x = mpg)) +
+  geom_histogram(bins = 8, fill = "#2b6cb0", color = "white") +
+  labs(title = "Fuel Efficiency Distribution", x = "Miles per Gallon", y = "Count")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg").dropna(subset=["mpg"])
+ax = sns.histplot(data=df, x="mpg", bins=8, color="#2b6cb0")
+ax.set_title("Fuel Efficiency Distribution")
+ax.set_xlabel("Miles per Gallon")
+ax.set_ylabel("Count")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+**** Box-n-whisker
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(mtcars, aes(x = factor(cyl), y = mpg, fill = factor(cyl))) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(title = "MPG by Cylinder Count", x = "Cylinders", y = "Miles per Gallon")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg").dropna(subset=["cylinders", "mpg"])
+ax = sns.boxplot(data=df, x="cylinders", y="mpg")
+ax.set_title("MPG by Cylinder Count")
+ax.set_xlabel("Cylinders")
+ax.set_ylabel("Miles per Gallon")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+**** Bar chart
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(mtcars, aes(x = factor(cyl))) +
+  geom_bar(fill = "#2b6cb0") +
+  labs(title = "Vehicle Count by Cylinder Group", x = "Cylinders", y = "Number of Cars")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg").dropna(subset=["cylinders"])
+ax = sns.countplot(data=df, x="cylinders", color="#2b6cb0")
+ax.set_title("Vehicle Count by Cylinder Group")
+ax.set_xlabel("Cylinders")
+ax.set_ylabel("Number of Cars")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+**** Line chart
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(economics, aes(x = date, y = unemploy)) +
+  geom_line(color = "#2b6cb0", linewidth = 0.8) +
+  labs(title = "US Unemployment Over Time", x = "Date", y = "Unemployed (Thousands)")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+flights = sns.load_dataset("flights")
+annual = flights.groupby("year", as_index=False)["passengers"].sum()
+
+ax = sns.lineplot(data=annual, x="year", y="passengers", marker="o", color="#2b6cb0")
+ax.set_title("Total Passengers by Year")
+ax.set_xlabel("Year")
+ax.set_ylabel("Passengers")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+**** Scatter plot
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(mtcars, aes(x = hp, y = mpg)) +
+  geom_point(color = "#2b6cb0", alpha = 0.8) +
+  geom_smooth(method = "lm", se = FALSE, color = "#c53030") +
+  labs(title = "Horsepower vs. Fuel Efficiency", x = "Horsepower", y = "Miles per Gallon")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg").dropna(subset=["horsepower", "mpg"])
+ax = sns.regplot(
+    data=df,
+    x="horsepower",
+    y="mpg",
+    scatter_kws={"alpha": 0.7, "color": "#2b6cb0"},
+    line_kws={"color": "#c53030"},
+    ci=None,
+)
+ax.set_title("Horsepower vs. Fuel Efficiency")
+ax.set_xlabel("Horsepower")
+ax.set_ylabel("Miles per Gallon")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+
+**** Heat map
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+corr_mat <- cor(mtcars[, c("mpg", "disp", "hp", "wt")])
+corr_df <- as.data.frame(as.table(corr_mat))
+names(corr_df) <- c("Var1", "Var2", "Correlation")
+
+ggplot(corr_df, aes(x = Var1, y = Var2, fill = Correlation)) +
+  geom_tile(color = "white") +
+  scale_fill_gradient2(low = "#2b6cb0", mid = "white", high = "#c53030", midpoint = 0, limits = c(-1, 1)) +
+  labs(title = "Correlation Matrix", x = NULL, y = NULL)
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg")[["mpg", "displacement", "horsepower", "weight"]].dropna()
+corr = df.corr()
+
+ax = sns.heatmap(corr, annot=True, fmt=".2f", cmap="RdBu_r", center=0, vmin=-1, vmax=1)
+ax.set_title("Correlation Matrix")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+
+**** Summaries
+
+*** [page:dash]Dashboards
+    CLOSED: [2026-12-14 Mon 18:07]
+     Quarto for static and Shiny for interactive (both for R and
+     Python)
+
+     See this [[https://www.youtube.com/watch?v=HW7QbqI4fH0][youtube video]] for quarto (both R and Python)
+
+** [page:tables]Tabular data, contingency tables, chi-square test of independence 
+#+begin_src python
+import pandas as pd
+from scipy.stats import chi2_contingency
+
+# Assume df is your data frame, with one row per person and columns:
+#   Education: one of three educational levels
+#   Income:    one of four income groups
+
+# Optional: specify the order in which categories should appear.
+education_levels = ["School", "Undergraduate", "Postgraduate"]
+income_groups = ["Low", "Lower-middle", "Upper-middle", "High"]
+
+# Convert the columns to categorical variables so the table has a
+# consistent row/column order, even if a category has zero observations.
+df["Education"] = pd.Categorical(
+    df["Education"], categories=education_levels, ordered=True
+)
+df["Income"] = pd.Categorical(
+    df["Income"], categories=income_groups, ordered=True
+)
+
+# 1. Construct the contingency table of observed frequencies.
+contingency_table = pd.crosstab(
+    df["Education"], df["Income"], dropna=False
+)
+
+print("Observed contingency table:")
+print(contingency_table)
+
+# 2. Perform the chi-square test of independence.
+# correction=False is immaterial for a 3 x 4 table, but makes the
+# choice explicit (Yates' continuity correction is for 2 x 2 tables).
+chi2, p_value, degrees_of_freedom, expected = chi2_contingency(
+    contingency_table, correction=False
+)
+
+print("\nExpected frequencies under independence:")
+print(pd.DataFrame(
+    expected,
+    index=contingency_table.index,
+    columns=contingency_table.columns
+))
+
+print("\nChi-square test of independence:")
+print(f"Chi-square statistic = {chi2:.4f}")
+print(f"Degrees of freedom   = {degrees_of_freedom}")
+print(f"p-value              = {p_value:.6g}")
+
+# 3. A conventional interpretation at the 5% significance level.
+if p_value < 0.05:
+    print("Conclusion: reject independence at the 5% significance level.")
+    print("There is evidence of an association between education and income.")
+else:
+    print("Conclusion: do not reject independence at the 5% significance level.")
+    print("The sample does not provide sufficient evidence of an association.")
+
+# Note:
+# Check the expected frequencies printed above. If several are very small,
+# the chi-square approximation may be unreliable. In that case, consider
+# combining substantively similar categories or using an exact/Monte Carlo
+# procedure appropriate for an RxC table.
+
+#+end_src
+
+[[./chat/chisquare.R]]
+** [page:simul]Random number generation and simulation, with mention of initializing and possibly generating artificial data for neural network training 
+#+begin_src python 
+
+  # ============================================================
+  # RANDOM NUMBERS FROM STANDARD PROBABILITY DISTRIBUTIONS
+  #
+  # For each distribution:
+  #   1. Generate a random sample.
+  #   2. Plot its histogram or bar chart.
+  #   3. Plot its empirical cumulative distribution function.
+  #
+  # Packages required:
+  #   numpy, matplotlib
+  #
+  # Install if necessary:
+  #   pip install numpy matplotlib
+  # ============================================================
+
+  import numpy as np
+  import matplotlib.pyplot as plt
+
+  # ------------------------------------------------------------
+  # 1. Sample size and random number generator
+  # ------------------------------------------------------------
+
+  n = 10000
+
+  # Using a random generator makes the results reproducible
+  rng = np.random.default_rng(seed=12345)
+
+
+  # ------------------------------------------------------------
+  # 2. Define the distributions and generate random samples
+  # ------------------------------------------------------------
+
+  samples = {}
+
+  # DISCRETE DISTRIBUTIONS
+
+  # Bernoulli(p): values 0 and 1
+  samples["Bernoulli (p=0.4)"] = rng.binomial(
+      n=1, p=0.4, size=n
+  )
+
+  # Binomial(n=10, p=0.3)
+  samples["Binomial (10, 0.3)"] = rng.binomial(
+      n=10, p=0.3, size=n
+  )
+
+  # Poisson(lambda=4)
+  samples["Poisson (lambda=4)"] = rng.poisson(
+      lam=4, size=n
+  )
+
+  # Geometric(p=0.3): number of trials until first success
+  samples["Geometric (p=0.3)"] = rng.geometric(
+      p=0.3, size=n
+  )
+
+  # CONTINUOUS DISTRIBUTIONS
+
+  # Uniform(0, 1)
+  samples["Uniform (0, 1)"] = rng.uniform(
+      low=0, high=1, size=n
+  )
+
+  # Normal(0, 1)
+  samples["Standard Normal"] = rng.normal(
+      loc=0, scale=1, size=n
+  )
+
+  # Exponential(rate=1)
+  # NumPy uses scale = 1/rate
+  samples["Exponential (rate=1)"] = rng.exponential(
+      scale=1, size=n
+  )
+
+  # Gamma(shape=2, scale=2)
+  samples["Gamma (shape=2, scale=2)"] = rng.gamma(
+      shape=2, scale=2, size=n
+  )
+
+  # Beta(2, 5)
+  samples["Beta (2, 5)"] = rng.beta(
+      a=2, b=5, size=n
+  )
+
+  # Chi-square with 5 degrees of freedom
+  samples["Chi-square (df=5)"] = rng.chisquare(
+      df=5, size=n
+  )
+
+  # Student's t with 5 degrees of freedom
+  samples["Student t (df=5)"] = rng.standard_t(
+      df=5, size=n
+  )
+
+  # ------------------------------------------------------------
+  # 3. Identify discrete distributions
+  # ------------------------------------------------------------
+
+  discrete_distributions = [
+      "Bernoulli (p=0.4)",
+      "Binomial (10, 0.3)",
+      "Poisson (lambda=4)",
+      "Geometric (p=0.3)"
+  ]
+
+
+  # ------------------------------------------------------------
+  # 4. Plot bar charts / histograms and ECDFs
+  # ------------------------------------------------------------
+
+  def plot_distribution(name, x):
+
+      is_discrete = name in discrete_distributions
+
+      fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+
+      # --------------------------------------------------------
+      # Left plot: bar chart for discrete distributions,
+      #            histogram for continuous distributions
+      # --------------------------------------------------------
+
+      if is_discrete:
+
+          values, counts = np.unique(x, return_counts=True)
+
+          # Relative frequencies
+          proportions = counts / len(x)
+
+          axes[0].bar(
+              values,
+              proportions,
+              width=0.8,
+              edgecolor="black"
+          )
+
+          axes[0].set_xlabel("Value")
+          axes[0].set_ylabel("Relative frequency")
+          axes[0].set_title(name + " - Bar chart")
+
+      else:
+
+          axes[0].hist(
+              x,
+              bins=40,
+              density=True,
+              edgecolor="black",
+              alpha=0.7
+          )
+
+          axes[0].set_xlabel("Value")
+          axes[0].set_ylabel("Density")
+          axes[0].set_title(name + " - Histogram")
+
+      # --------------------------------------------------------
+      # Right plot: Empirical Cumulative Distribution Function
+      #
+      # ECDF(x) = proportion of observations <= x
+      # --------------------------------------------------------
+
+      sorted_x = np.sort(x)
+
+      ecdf_y = np.arange(1, len(x) + 1) / len(x)
+
+      axes[1].step(
+          sorted_x,
+          ecdf_y,
+          where="post"
+      )
+
+      axes[1].set_xlabel("Value")
+      axes[1].set_ylabel("Empirical cumulative probability")
+      axes[1].set_title(name + " - ECDF")
+
+      axes[1].set_ylim(0, 1.02)
+      axes[1].grid(alpha=0.3)
+
+      plt.tight_layout()
+      plt.show()
+
+
+  # ------------------------------------------------------------
+  # 5. Generate all plots
+  # ------------------------------------------------------------
+
+  for name, x in samples.items():
+
+      plot_distribution(name, x)
+
+
+  # ============================================================
+  # END OF PROGRAM
+  # ============================================================
+
+#+end_src
+* Special topics
+** [page:em]EM algorithm together with application, as in Moses, for speech recognition 
+  
+   [[./ref/em-for-word-alignment.pdf][EM for word alignment]] Also see [[./chat/toy-em.pdf][this small numerical example]]. 
+The exact math formulation us [[./chat/EMder.pdf]]
+** Regression, together with matrix regression, and introduction to fitting one layer of a neural network 
+***  [page:mulreg]Multiple regression
+****  Using python
+
+#+begin_src python
+pip install pandas numpy matplotlib seaborn statsmodels scipy
+
+
+# ============================================================
+# MULTIPLE LINEAR REGRESSION: COMPLETE ANALYSIS IN PYTHON
+# ============================================================
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import statsmodels.formula.api as smf
+import statsmodels.api as sm
+from statsmodels.stats.outliers_influence import (
+    variance_inflation_factor
+)
+from statsmodels.stats.diagnostic import (
+    het_breuschpagan, het_white
+)
+from scipy.stats import shapiro
+
+# ------------------------------------------------------------
+# 0. LOAD DATA
+# ------------------------------------------------------------
+
+# Example:
+# df = pd.read_csv("mydata.csv")
+
+# Name of response variable
+response = "y"
+
+# Make sure df is already defined.
+# Numerical columns are treated as numerical regressors.
+# String/categorical columns are treated as categorical regressors.
+
+# ------------------------------------------------------------
+# 1. FIT MULTIPLE LINEAR REGRESSION
+# ------------------------------------------------------------
+
+# Construct formula using all columns except response.
+predictors = [c for c in df.columns if c != response]
+
+# Q() allows column names containing spaces or special characters.
+formula = (
+    'Q("' + response + '") ~ ' +
+    " + ".join('Q("' + c + '")' for c in predictors)
+)
+
+model = smf.ols(formula, data=df).fit()
+
+print("\nREGRESSION SUMMARY")
+print(model.summary())
+
+# ------------------------------------------------------------
+# 2. COEFFICIENT TABLE AND CONFIDENCE INTERVALS
+# ------------------------------------------------------------
+
+coef_table = pd.DataFrame({
+    "Coefficient": model.params,
+    "Std Error": model.bse,
+    "t statistic": model.tvalues,
+    "p value": model.pvalues,
+    "Lower 95% CI": model.conf_int()[0],
+    "Upper 95% CI": model.conf_int()[1]
+})
+
+print("\nCOEFFICIENT TABLE")
+print(coef_table)
+
+# ------------------------------------------------------------
+# 3. GOODNESS OF FIT
+# ------------------------------------------------------------
+
+print("\nGOODNESS OF FIT")
+print("R-squared          :", model.rsquared)
+print("Adjusted R-squared :", model.rsquared_adj)
+print("Residual std. error:", np.sqrt(model.mse_resid))
+print("F statistic        :", model.fvalue)
+print("F-test p-value     :", model.f_pvalue)
+print("Number of observations:", int(model.nobs))
+
+# ------------------------------------------------------------
+# 4. OBSERVED VERSUS FITTED VALUES
+# ------------------------------------------------------------
+
+fitted = model.fittedvalues
+residuals = model.resid
+observed = model.model.endog
+
+plt.figure(figsize=(7, 6))
+plt.scatter(observed, fitted, alpha=0.7)
+low = min(observed.min(), fitted.min())
+high = max(observed.max(), fitted.max())
+plt.plot([low, high], [low, high], "r--")
+plt.xlabel("Observed values")
+plt.ylabel("Fitted values")
+plt.title("Observed versus Fitted Values")
+plt.grid(alpha=0.3)
+plt.show()
+
+# ------------------------------------------------------------
+# 5. RESIDUALS VERSUS FITTED VALUES
+# ------------------------------------------------------------
+
+plt.figure(figsize=(7, 5))
+plt.scatter(fitted, residuals, alpha=0.7)
+plt.axhline(0, color="red", linestyle="--")
+plt.xlabel("Fitted values")
+plt.ylabel("Residuals")
+plt.title("Residuals versus Fitted Values")
+plt.grid(alpha=0.3)
+plt.show()
+
+# ------------------------------------------------------------
+# 6. NORMAL Q-Q PLOT OF RESIDUALS
+# ------------------------------------------------------------
+
+sm.qqplot(residuals, line="45", fit=True)
+plt.title("Normal Q-Q Plot of Residuals")
+plt.show()
+
+# ------------------------------------------------------------
+# 7. HISTOGRAM OF RESIDUALS
+# ------------------------------------------------------------
+
+plt.figure(figsize=(7, 5))
+sns.histplot(residuals, kde=True)
+plt.xlabel("Residuals")
+plt.title("Histogram of Residuals")
+plt.show()
+
+# ------------------------------------------------------------
+# 8. SCATTERPLOT MATRIX
+# ------------------------------------------------------------
+
+# Includes response and all numerical regressors.
+# For very large datasets, consider sampling observations.
+
+numeric_df = df.select_dtypes(include=np.number)
+
+pd.plotting.scatter_matrix(
+    numeric_df,
+    figsize=(12, 12),
+    diagonal="hist",
+    alpha=0.6
+)
+plt.suptitle("Scatterplot Matrix", y=1.02)
+plt.show()
+
+# ------------------------------------------------------------
+# 9. MULTICOLLINEARITY: VARIANCE INFLATION FACTORS
+# ------------------------------------------------------------
+
+# Use the actual regression design matrix.
+# Remove the intercept column before calculating VIF.
+
+X = model.model.exog
+exog_names = model.model.exog_names
+
+X_no_intercept = pd.DataFrame(
+    X,
+    columns=exog_names
+).drop(columns=["Intercept"], errors="ignore")
+
+vif_table = pd.DataFrame({
+    "Variable": X_no_intercept.columns,
+    "VIF": [
+        variance_inflation_factor(
+            X_no_intercept.values, i
+        )
+        for i in range(X_no_intercept.shape[1])
+    ]
+})
+
+print("\nVARIANCE INFLATION FACTORS")
+print(vif_table)
+
+# ------------------------------------------------------------
+# 10. BREUSCH-PAGAN TEST FOR HETEROSCEDASTICITY
+# ------------------------------------------------------------
+
+bp = het_breuschpagan(
+    residuals,
+    model.model.exog
+)
+
+print("\nBREUSCH-PAGAN TEST")
+print("LM statistic :", bp[0])
+print("LM p-value   :", bp[1])
+print("F statistic  :", bp[2])
+print("F p-value    :", bp[3])
+
+# Optional White test (also tests for heteroscedasticity)
+white = het_white(
+    residuals,
+    model.model.exog
+)
+
+print("\nWHITE TEST")
+print("LM statistic :", white[0])
+print("LM p-value   :", white[1])
+
+# ------------------------------------------------------------
+# 11. NORMALITY TEST: SHAPIRO-WILK
+# ------------------------------------------------------------
+
+# Shapiro-Wilk is restricted to at most 5000 observations
+# here, so use a random subsample if necessary.
+
+resid_sample = pd.Series(residuals).sample(
+    n=min(5000, len(residuals)),
+    random_state=123
+)
+
+shapiro_result = shapiro(resid_sample)
+
+print("\nSHAPIRO-WILK TEST")
+print("Statistic:", shapiro_result.statistic)
+print("p-value  :", shapiro_result.pvalue)
+
+# ------------------------------------------------------------
+# 12. DURBIN-WATSON TEST FOR RESIDUAL AUTOCORRELATION
+# ------------------------------------------------------------
+
+from statsmodels.stats.stattools import durbin_watson
+
+print("\nDURBIN-WATSON STATISTIC")
+print(durbin_watson(residuals))
+
+# This is especially relevant for time-ordered data.
+
+# ------------------------------------------------------------
+# 13. COOK'S DISTANCE AND INFLUENTIAL OBSERVATIONS
+# ------------------------------------------------------------
+
+influence = model.get_influence()
+cooks_d = influence.cooks_distance[0]
+
+plt.figure(figsize=(9, 5))
+plt.stem(
+    np.arange(len(cooks_d)),
+    cooks_d
+)
+plt.xlabel("Observation number")
+plt.ylabel("Cook's distance")
+plt.title("Cook's Distance")
+plt.show()
+
+# A commonly used screening threshold
+threshold = 4 / model.nobs
+
+influential = np.where(cooks_d > threshold)[0]
+
+print("\nPOTENTIALLY INFLUENTIAL OBSERVATIONS")
+print("Screening threshold:", threshold)
+print("Observation indices (zero-based):", influential)
+
+# ------------------------------------------------------------
+# 14. SCALE-LOCATION PLOT
+# ------------------------------------------------------------
+
+standardized_resid = influence.resid_studentized_internal
+
+plt.figure(figsize=(7, 5))
+plt.scatter(
+    fitted,
+    np.sqrt(np.abs(standardized_resid)),
+    alpha=0.7
+)
+plt.xlabel("Fitted values")
+plt.ylabel("Sqrt(|Standardized residuals|)")
+plt.title("Scale-Location Plot")
+plt.grid(alpha=0.3)
+plt.show()
+
+# ------------------------------------------------------------
+# 15. RESIDUALS AGAINST EACH NUMERICAL REGRESSOR
+# ------------------------------------------------------------
+
+for col in numeric_df.columns:
+    if col == response:
+        continue
+
+    plt.figure(figsize=(6, 4))
+    plt.scatter(df.loc[model.model.data.row_labels, col],
+                residuals, alpha=0.6)
+    plt.axhline(0, color="red", linestyle="--")
+    plt.xlabel(col)
+    plt.ylabel("Residuals")
+    plt.title(f"Residuals versus {col}")
+    plt.grid(alpha=0.3)
+    plt.show()
+
+# ============================================================
+# END OF PROGRAM
+# ============================================================
+
+
+#+end_src
+
+when categorical regressors are present:
+
+#+begin_src python
+
+# ============================================================
+# MULTIPLE LINEAR REGRESSION: COMPLETE PYTHON PROGRAM
+#
+# Covers:
+# 1. Loading data
+# 2. Numerical and categorical regressors
+# 3. OLS regression
+# 4. Coefficients, tests and confidence intervals
+# 5. Observed versus fitted plot
+# 6. Residual diagnostic plots
+# 7. Scatterplot matrix
+# 8. Multicollinearity (VIF)
+# 9. Heteroscedasticity tests
+# 10. Normality test
+# 11. Autocorrelation test
+# 12. Cook's distance
+# 13. Residuals against individual regressors
+#
+# Required packages:
+# pip install pandas numpy matplotlib seaborn statsmodels scipy
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 0. IMPORT PACKAGES AND LOAD DATA
+# ------------------------------------------------------------
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import statsmodels.formula.api as smf
+import statsmodels.api as sm
+
+from statsmodels.stats.outliers_influence import (
+    variance_inflation_factor
+)
+
+from statsmodels.stats.diagnostic import (
+    het_breuschpagan,
+    het_white
+)
+
+from statsmodels.stats.stattools import durbin_watson
+from scipy.stats import shapiro
+
+
+# Load your data.
+# Example:
+# df = pd.read_csv("mydata.csv")
+
+# Name of the continuous response variable.
+response = "y"
+
+
+# ------------------------------------------------------------
+# 1. IDENTIFY NUMERICAL AND CATEGORICAL REGRESSORS
+# ------------------------------------------------------------
+
+# All columns other than the response are regressors.
+
+predictors = [c for c in df.columns if c != response]
+
+# Treat strings, categorical columns and Boolean columns
+# as categorical regressors.
+#
+# IMPORTANT:
+# If an integer column represents categories rather than
+# a quantitative variable, explicitly include it in
+# categorical_columns below.
+
+categorical_columns = []
+
+# Example:
+# categorical_columns = ["education_level", "region"]
+
+terms = []
+
+for c in predictors:
+
+    is_categorical = (
+        pd.api.types.is_object_dtype(df[c])
+        or isinstance(df[c].dtype, pd.CategoricalDtype)
+        or pd.api.types.is_bool_dtype(df[c])
+        or c in categorical_columns
+    )
+
+    if is_categorical:
+        terms.append(f'C(Q("{c}"))')
+    else:
+        terms.append(f'Q("{c}")')
+
+
+# ------------------------------------------------------------
+# 2. FIT MULTIPLE LINEAR REGRESSION
+# ------------------------------------------------------------
+
+# C() instructs statsmodels to use dummy-variable coding.
+# By default, treatment coding is used, with one category
+# serving as the reference category.
+
+formula = f'Q("{response}") ~ ' + ' + '.join(terms)
+
+model = smf.ols(formula, data=df).fit()
+
+print("\nREGRESSION SUMMARY")
+print(model.summary())
+
+
+# ------------------------------------------------------------
+# 3. COEFFICIENT TABLE AND CONFIDENCE INTERVALS
+# ------------------------------------------------------------
+
+coef_table = pd.DataFrame({
+    "Coefficient": model.params,
+    "Std Error": model.bse,
+    "t statistic": model.tvalues,
+    "p value": model.pvalues,
+    "Lower 95% CI": model.conf_int()[0],
+    "Upper 95% CI": model.conf_int()[1]
+})
+
+print("\nCOEFFICIENT TABLE")
+print(coef_table)
+
+
+# ------------------------------------------------------------
+# 4. GOODNESS OF FIT
+# ------------------------------------------------------------
+
+print("\nGOODNESS OF FIT")
+
+print("R-squared          :", model.rsquared)
+print("Adjusted R-squared :", model.rsquared_adj)
+print("Residual std. error:", np.sqrt(model.mse_resid))
+print("F statistic        :", model.fvalue)
+print("F-test p-value     :", model.f_pvalue)
+print("Number of observations:", int(model.nobs))
+
+
+# ------------------------------------------------------------
+# 5. OBSERVED VERSUS FITTED VALUES
+# ------------------------------------------------------------
+
+fitted = model.fittedvalues
+residuals = model.resid
+observed = model.model.endog
+
+plt.figure(figsize=(7, 6))
+
+plt.scatter(observed, fitted, alpha=0.7)
+
+low = min(observed.min(), fitted.min())
+high = max(observed.max(), fitted.max())
+
+plt.plot([low, high], [low, high], "r--")
+
+plt.xlabel("Observed values")
+plt.ylabel("Fitted values")
+plt.title("Observed versus Fitted Values")
+plt.grid(alpha=0.3)
+plt.show()
+
+
+# ------------------------------------------------------------
+# 6. RESIDUALS VERSUS FITTED VALUES
+# ------------------------------------------------------------
+
+plt.figure(figsize=(7, 5))
+
+plt.scatter(fitted, residuals, alpha=0.7)
+plt.axhline(0, color="red", linestyle="--")
+
+plt.xlabel("Fitted values")
+plt.ylabel("Residuals")
+plt.title("Residuals versus Fitted Values")
+plt.grid(alpha=0.3)
+plt.show()
+
+
+# ------------------------------------------------------------
+# 7. NORMAL Q-Q PLOT OF RESIDUALS
+# ------------------------------------------------------------
+
+sm.qqplot(residuals, line="45", fit=True)
+
+plt.title("Normal Q-Q Plot of Residuals")
+plt.show()
+
+
+# ------------------------------------------------------------
+# 8. HISTOGRAM OF RESIDUALS
+# ------------------------------------------------------------
+
+plt.figure(figsize=(7, 5))
+
+sns.histplot(residuals, kde=True)
+
+plt.xlabel("Residuals")
+plt.title("Histogram of Residuals")
+plt.show()
+
+
+# ------------------------------------------------------------
+# 9. SCATTERPLOT MATRIX
+# ------------------------------------------------------------
+
+# Includes response and numerical regressors.
+# Categorical regressors are omitted.
+#
+# For a large dataset, consider taking a random sample
+# of observations before making this plot.
+
+numeric_df = df.select_dtypes(include=np.number)
+
+pd.plotting.scatter_matrix(
+    numeric_df,
+    figsize=(12, 12),
+    diagonal="hist",
+    alpha=0.6
+)
+
+plt.suptitle("Scatterplot Matrix", y=1.02)
+plt.show()
+
+
+# ------------------------------------------------------------
+# 10. MULTICOLLINEARITY: VIF
+# ------------------------------------------------------------
+
+# Use the actual regression design matrix.
+# This includes the dummy variables created for categorical
+# regressors.
+#
+# Remove the intercept before calculating VIF.
+
+X = pd.DataFrame(
+    model.model.exog,
+    columns=model.model.exog_names
+)
+
+X_no_intercept = X.drop(
+    columns=["Intercept"],
+    errors="ignore"
+)
+
+vif_table = pd.DataFrame({
+    "Variable": X_no_intercept.columns,
+    "VIF": [
+        variance_inflation_factor(
+            X_no_intercept.values, i
+        )
+        for i in range(X_no_intercept.shape[1])
+    ]
+})
+
+print("\nVARIANCE INFLATION FACTORS")
+print(vif_table)
+
+
+# ------------------------------------------------------------
+# 11. BREUSCH-PAGAN TEST FOR HETEROSCEDASTICITY
+# ------------------------------------------------------------
+
+bp = het_breuschpagan(
+    residuals,
+    model.model.exog
+)
+
+print("\nBREUSCH-PAGAN TEST")
+print("LM statistic :", bp[0])
+print("LM p-value   :", bp[1])
+print("F statistic  :", bp[2])
+print("F p-value    :", bp[3])
+
+
+# ------------------------------------------------------------
+# 12. WHITE TEST FOR HETEROSCEDASTICITY
+# ------------------------------------------------------------
+
+white = het_white(
+    residuals,
+    model.model.exog
+)
+
+print("\nWHITE TEST")
+print("LM statistic :", white[0])
+print("LM p-value   :", white[1])
+
+
+# ------------------------------------------------------------
+# 13. NORMALITY TEST: SHAPIRO-WILK
+# ------------------------------------------------------------
+
+# Shapiro-Wilk accepts at most 5000 observations here.
+# If necessary, use a random sample of residuals.
+
+resid_sample = pd.Series(residuals).sample(
+    n=min(5000, len(residuals)),
+    random_state=123
+)
+
+shapiro_result = shapiro(resid_sample)
+
+print("\nSHAPIRO-WILK TEST")
+print("Statistic:", shapiro_result.statistic)
+print("p-value  :", shapiro_result.pvalue)
+
+
+# ------------------------------------------------------------
+# 14. DURBIN-WATSON TEST
+# ------------------------------------------------------------
+
+print("\nDURBIN-WATSON STATISTIC")
+
+print(durbin_watson(residuals))
+
+# This test is particularly relevant for time-ordered data.
+# The order of observations must be meaningful.
+
+
+# ------------------------------------------------------------
+# 15. COOK'S DISTANCE
+# ------------------------------------------------------------
+
+influence = model.get_influence()
+
+cooks_d = influence.cooks_distance[0]
+
+plt.figure(figsize=(9, 5))
+
+plt.stem(
+    np.arange(len(cooks_d)),
+    cooks_d
+)
+
+plt.xlabel("Observation number")
+plt.ylabel("Cook's distance")
+plt.title("Cook's Distance")
+plt.show()
+
+# A commonly used screening threshold is 4/n.
+# This is a heuristic, not a formal significance test.
+
+threshold = 4 / model.nobs
+
+influential = np.where(cooks_d > threshold)[0]
+
+print("\nPOTENTIALLY INFLUENTIAL OBSERVATIONS")
+print("Screening threshold:", threshold)
+print("Observation indices (zero-based):", influential)
+
+
+# ------------------------------------------------------------
+# 16. SCALE-LOCATION PLOT
+# ------------------------------------------------------------
+
+standardized_resid = influence.resid_studentized_internal
+
+plt.figure(figsize=(7, 5))
+
+plt.scatter(
+    fitted,
+    np.sqrt(np.abs(standardized_resid)),
+    alpha=0.7
+)
+
+plt.xlabel("Fitted values")
+plt.ylabel("Sqrt(|Standardized residuals|)")
+plt.title("Scale-Location Plot")
+plt.grid(alpha=0.3)
+plt.show()
+
+
+# ------------------------------------------------------------
+# 17. RESIDUALS AGAINST INDIVIDUAL NUMERICAL REGRESSORS
+# ------------------------------------------------------------
+
+# Use the model's estimation sample, so that observations
+# correspond exactly to the residuals.
+
+analysis_df = df.loc[model.model.data.row_labels]
+
+for col in predictors:
+
+    if pd.api.types.is_numeric_dtype(analysis_df[col]):
+
+        plt.figure(figsize=(6, 4))
+
+        plt.scatter(
+            analysis_df[col],
+            residuals,
+            alpha=0.6
+        )
+
+        plt.axhline(0, color="red", linestyle="--")
+
+        plt.xlabel(col)
+        plt.ylabel("Residuals")
+        plt.title(f"Residuals versus {col}")
+        plt.grid(alpha=0.3)
+        plt.show()
+
+
+# ------------------------------------------------------------
+# 18. OPTIONAL: HETEROSCEDASTICITY-ROBUST STANDARD ERRORS
+# ------------------------------------------------------------
+
+# HC3 provides heteroscedasticity-robust standard errors.
+# The OLS coefficient estimates remain unchanged.
+
+robust_model = model.get_robustcov_results(cov_type="HC3")
+
+print("\nREGRESSION WITH HC3 ROBUST STANDARD ERRORS")
+print(robust_model.summary())
+
+
+# ============================================================
+# END OF PROGRAM
+# ============================================================
+
+#+end_src
+
+**** Using R
+#+begin_src r
+install.packages(c("car", "lmtest"))
+
+
+# ============================================================
+# MULTIPLE LINEAR REGRESSION: COMPLETE ANALYSIS IN R
+# ============================================================
+
+library(car)
+library(lmtest)
+
+# ------------------------------------------------------------
+# 0. LOAD DATA
+# ------------------------------------------------------------
+
+# Example:
+# df <- read.csv("mydata.csv")
+
+# Name of response variable
+response <- "y"
+
+# All remaining columns are regressors
+predictors <- setdiff(names(df), response)
+
+# Construct formula automatically
+form <- reformulate(predictors, response = response)
+
+# ------------------------------------------------------------
+# 1. FIT MULTIPLE LINEAR REGRESSION
+# ------------------------------------------------------------
+
+model <- lm(form, data = df)
+
+cat("\nREGRESSION SUMMARY\n")
+print(summary(model))
+
+# ------------------------------------------------------------
+# 2. COEFFICIENT TABLE AND CONFIDENCE INTERVALS
+# ------------------------------------------------------------
+
+cat("\nCOEFFICIENT TABLE\n")
+print(coef(summary(model)))
+
+cat("\n95% CONFIDENCE INTERVALS\n")
+print(confint(model))
+
+# ------------------------------------------------------------
+# 3. GOODNESS OF FIT
+# ------------------------------------------------------------
+
+s <- summary(model)
+
+cat("\nGOODNESS OF FIT\n")
+cat("R-squared          :", s$r.squared, "\n")
+cat("Adjusted R-squared :", s$adj.r.squared, "\n")
+cat("Residual std. error:", s$sigma, "\n")
+cat("F statistic        :", s$fstatistic[1], "\n")
+
+f <- s$fstatistic
+
+cat("F-test p-value     :",
+    pf(f[1], f[2], f[3], lower.tail = FALSE), "\n")
+
+cat("Number of observations:",
+    nobs(model), "\n")
+
+# ------------------------------------------------------------
+# 4. OBSERVED VERSUS FITTED VALUES
+# ------------------------------------------------------------
+
+observed <- model.response(model.frame(model))
+fitted <- fitted(model)
+
+plot(
+  observed, fitted,
+  xlab = "Observed values",
+  ylab = "Fitted values",
+  main = "Observed versus Fitted Values",
+  pch = 19,
+  col = "blue"
+)
+
+abline(0, 1, col = "red", lty = 2)
+
+# ------------------------------------------------------------
+# 5. RESIDUALS VERSUS FITTED VALUES
+# ------------------------------------------------------------
+
+plot(
+  fitted(model), residuals(model),
+  xlab = "Fitted values",
+  ylab = "Residuals",
+  main = "Residuals versus Fitted Values",
+  pch = 19
+)
+
+abline(h = 0, col = "red", lty = 2)
+
+# ------------------------------------------------------------
+# 6. NORMAL Q-Q PLOT
+# ------------------------------------------------------------
+
+qqnorm(
+  residuals(model),
+  main = "Normal Q-Q Plot of Residuals"
+)
+
+qqline(residuals(model), col = "red")
+
+# ------------------------------------------------------------
+# 7. HISTOGRAM OF RESIDUALS
+# ------------------------------------------------------------
+
+hist(
+  residuals(model),
+  breaks = 20,
+  probability = TRUE,
+  main = "Histogram of Residuals",
+  xlab = "Residuals",
+  col = "lightblue"
+)
+
+lines(
+  density(residuals(model)),
+  col = "red",
+  lwd = 2
+)
+
+# ------------------------------------------------------------
+# 8. SCATTERPLOT MATRIX
+# ------------------------------------------------------------
+
+# Include response and numerical regressors.
+# Categorical regressors are excluded.
+
+numeric_df <- df[
+  sapply(df, is.numeric)
+]
+
+pairs(
+  numeric_df,
+  main = "Scatterplot Matrix",
+  pch = 19,
+  col = rgb(0, 0, 1, 0.4)
+)
+
+# ------------------------------------------------------------
+# 9. MULTICOLLINEARITY: VARIANCE INFLATION FACTORS
+# ------------------------------------------------------------
+
+cat("\nVARIANCE INFLATION FACTORS\n")
+print(vif(model))
+
+# For categorical regressors with multiple degrees
+# of freedom, car::vif may return GVIF.
+# The adjusted GVIF is also reported.
+
+# ------------------------------------------------------------
+# 10. BREUSCH-PAGAN TEST
+# ------------------------------------------------------------
+
+cat("\nBREUSCH-PAGAN TEST\n")
+print(bptest(model))
+
+# ------------------------------------------------------------
+# 11. NORMALITY TEST: SHAPIRO-WILK
+# ------------------------------------------------------------
+
+# Shapiro-Wilk accepts between 3 and 5000 observations.
+
+r <- residuals(model)
+
+if (length(r) >= 3) {
+  set.seed(123)
+
+  r_sample <- if (length(r) > 5000) {
+    sample(r, 5000)
+  } else {
+    r
+  }
+
+  cat("\nSHAPIRO-WILK TEST\n")
+  print(shapiro.test(r_sample))
+}
+
+# ------------------------------------------------------------
+# 12. DURBIN-WATSON TEST
+# ------------------------------------------------------------
+
+cat("\nDURBIN-WATSON TEST\n")
+print(dwtest(model))
+
+# Particularly relevant for time-ordered observations.
+
+# ------------------------------------------------------------
+# 13. COOK'S DISTANCE
+# ------------------------------------------------------------
+
+cook <- cooks.distance(model)
+
+plot(
+  cook,
+  type = "h",
+  xlab = "Observation number",
+  ylab = "Cook's distance",
+  main = "Cook's Distance"
+)
+
+abline(
+  h = 4 / nobs(model),
+  col = "red",
+  lty = 2
+)
+
+influential <- which(cook > 4 / nobs(model))
+
+cat("\nPOTENTIALLY INFLUENTIAL OBSERVATIONS\n")
+print(influential)
+
+# ------------------------------------------------------------
+# 14. SCALE-LOCATION PLOT
+# ------------------------------------------------------------
+
+plot(
+  fitted(model),
+  sqrt(abs(rstandard(model))),
+  xlab = "Fitted values",
+  ylab = "Sqrt(|Standardized residuals|)",
+  main = "Scale-Location Plot",
+  pch = 19
+)
+
+# ------------------------------------------------------------
+# 15. RESIDUALS AGAINST EACH NUMERICAL REGRESSOR
+# ------------------------------------------------------------
+
+mf <- model.frame(model)
+
+for (col in predictors) {
+
+  if (is.numeric(mf[[col]])) {
+
+    plot(
+      mf[[col]],
+      residuals(model),
+      xlab = col,
+      ylab = "Residuals",
+      main = paste("Residuals versus", col),
+      pch = 19
+    )
+
+    abline(h = 0, col = "red", lty = 2)
+  }
+}
+
+# ============================================================
+# END OF PROGRAM
+# ============================================================
+
+#+end_src
+
+in the presence of categorical regressors:
+
+#+begin_src r
+
+# ============================================================
+# MULTIPLE LINEAR REGRESSION: COMPLETE R PROGRAM
+#
+# Covers:
+# 1. Loading data
+# 2. Numerical and categorical regressors
+# 3. OLS regression
+# 4. Coefficients, tests and confidence intervals
+# 5. Observed versus fitted plot
+# 6. Residual diagnostic plots
+# 7. Scatterplot matrix
+# 8. Multicollinearity (VIF)
+# 9. Heteroscedasticity tests
+# 10. Normality test
+# 11. Autocorrelation test
+# 12. Cook's distance
+# 13. Residuals against individual regressors
+# 14. Robust standard errors
+#
+# Required additional packages:
+# install.packages(c("car", "lmtest", "sandwich"))
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 0. LOAD PACKAGES AND DATA
+# ------------------------------------------------------------
+
+library(car)
+library(lmtest)
+library(sandwich)
+
+# Load your data.
+# Example:
+# df <- read.csv("mydata.csv")
+
+# Name of continuous response variable.
+response <- "y"
+
+# ------------------------------------------------------------
+# 1. IDENTIFY NUMERICAL AND CATEGORICAL REGRESSORS
+# ------------------------------------------------------------
+
+# All columns other than response are regressors.
+
+predictors <- setdiff(names(df), response)
+
+# R automatically treats factor variables as categorical.
+# Character variables are converted to factors automatically
+# by model.matrix() and lm().
+
+# IMPORTANT:
+# If an integer column represents categories rather than
+# a quantitative variable, explicitly convert it to factor.
+
+categorical_columns <- c()
+
+# Example:
+# categorical_columns <- c("education_level", "region")
+
+for (col in categorical_columns) {
+  df[[col]] <- factor(df[[col]])
+}
+
+# Convert character regressors to factors explicitly.
+
+for (col in predictors) {
+  if (is.character(df[[col]])) {
+    df[[col]] <- factor(df[[col]])
+  }
+}
+
+# ------------------------------------------------------------
+# 2. FIT MULTIPLE LINEAR REGRESSION
+# ------------------------------------------------------------
+
+# lm() automatically generates dummy variables for factors.
+# By default, the first factor level is the reference category.
+
+form <- reformulate(
+  predictors,
+  response = response
+)
+
+model <- lm(form, data = df)
+
+cat("\nREGRESSION SUMMARY\n")
+print(summary(model))
+
+
+# ------------------------------------------------------------
+# 3. COEFFICIENT TABLE AND CONFIDENCE INTERVALS
+# ------------------------------------------------------------
+
+cat("\nCOEFFICIENT TABLE\n")
+print(coef(summary(model)))
+
+cat("\n95% CONFIDENCE INTERVALS\n")
+print(confint(model))
+
+
+# ------------------------------------------------------------
+# 4. GOODNESS OF FIT
+# ------------------------------------------------------------
+
+s <- summary(model)
+
+cat("\nGOODNESS OF FIT\n")
+
+cat("R-squared          :", s$r.squared, "\n")
+cat("Adjusted R-squared :", s$adj.r.squared, "\n")
+cat("Residual std. error:", s$sigma, "\n")
+cat("F statistic        :", s$fstatistic[1], "\n")
+
+f <- s$fstatistic
+
+cat(
+  "F-test p-value     :",
+  pf(f[1], f[2], f[3], lower.tail = FALSE),
+  "\n"
+)
+
+cat("Number of observations:", nobs(model), "\n")
+
+
+# ------------------------------------------------------------
+# 5. OBSERVED VERSUS FITTED VALUES
+# ------------------------------------------------------------
+
+observed <- model.response(model.frame(model))
+fitted_values <- fitted(model)
+
+plot(
+  observed,
+  fitted_values,
+  xlab = "Observed values",
+  ylab = "Fitted values",
+  main = "Observed versus Fitted Values",
+  pch = 19,
+  col = "blue"
+)
+
+abline(0, 1, col = "red", lty = 2)
+
+
+# ------------------------------------------------------------
+# 6. RESIDUALS VERSUS FITTED VALUES
+# ------------------------------------------------------------
+
+plot(
+  fitted(model),
+  residuals(model),
+  xlab = "Fitted values",
+  ylab = "Residuals",
+  main = "Residuals versus Fitted Values",
+  pch = 19
+)
+
+abline(h = 0, col = "red", lty = 2)
+
+
+# ------------------------------------------------------------
+# 7. NORMAL Q-Q PLOT
+# ------------------------------------------------------------
+
+qqnorm(
+  residuals(model),
+  main = "Normal Q-Q Plot of Residuals"
+)
+
+qqline(residuals(model), col = "red")
+
+
+# ------------------------------------------------------------
+# 8. HISTOGRAM OF RESIDUALS
+# ------------------------------------------------------------
+
+hist(
+  residuals(model),
+  breaks = 20,
+  probability = TRUE,
+  main = "Histogram of Residuals",
+  xlab = "Residuals",
+  col = "lightblue"
+)
+
+lines(
+  density(residuals(model)),
+  col = "red",
+  lwd = 2
+)
+
+
+# ------------------------------------------------------------
+# 9. SCATTERPLOT MATRIX
+# ------------------------------------------------------------
+
+# Includes response and numerical regressors.
+# Categorical regressors are omitted.
+
+numeric_df <- df[
+  sapply(df, is.numeric)
+]
+
+pairs(
+  numeric_df,
+  main = "Scatterplot Matrix",
+  pch = 19,
+  col = rgb(0, 0, 1, 0.4)
+)
+
+
+# ------------------------------------------------------------
+# 10. MULTICOLLINEARITY: VARIANCE INFLATION FACTORS
+# ------------------------------------------------------------
+
+cat("\nVARIANCE INFLATION FACTORS\n")
+
+print(vif(model))
+
+# For categorical regressors with multiple degrees of freedom,
+# car::vif() may report GVIF rather than ordinary VIF.
+# Adjusted GVIF is also provided.
+
+
+# ------------------------------------------------------------
+# 11. BREUSCH-PAGAN TEST FOR HETEROSCEDASTICITY
+# ------------------------------------------------------------
+
+cat("\nBREUSCH-PAGAN TEST\n")
+
+print(bptest(model))
+
+
+# ------------------------------------------------------------
+# 12. WHITE TEST FOR HETEROSCEDASTICITY
+# ------------------------------------------------------------
+
+# White's test can be obtained by allowing the auxiliary
+# variance regression to include squares and cross-products.
+
+cat("\nWHITE TEST\n")
+
+print(bptest(model, ~ fitted(model) + I(fitted(model)^2)))
+
+
+# ------------------------------------------------------------
+# 13. NORMALITY TEST: SHAPIRO-WILK
+# ------------------------------------------------------------
+
+# Shapiro-Wilk accepts between 3 and 5000 observations.
+# For larger datasets, take a random sample.
+
+r <- residuals(model)
+
+if (length(r) >= 3) {
+
+  set.seed(123)
+
+  r_sample <- if (length(r) > 5000) {
+    sample(r, 5000)
+  } else {
+    r
+  }
+
+  cat("\nSHAPIRO-WILK TEST\n")
+
+  print(shapiro.test(r_sample))
+}
+
+
+# ------------------------------------------------------------
+# 14. DURBIN-WATSON TEST
+# ------------------------------------------------------------
+
+cat("\nDURBIN-WATSON TEST\n")
+
+print(dwtest(model))
+
+# Particularly relevant for time-ordered observations.
+# The observation order must be meaningful.
+
+
+# ------------------------------------------------------------
+# 15. COOK'S DISTANCE
+# ------------------------------------------------------------
+
+cook <- cooks.distance(model)
+
+plot(
+  cook,
+  type = "h",
+  xlab = "Observation number",
+  ylab = "Cook's distance",
+  main = "Cook's Distance"
+)
+
+# Common screening threshold: 4/n.
+# This is a heuristic, not a formal significance test.
+
+abline(
+  h = 4 / nobs(model),
+  col = "red",
+  lty = 2
+)
+
+influential <- which(cook > 4 / nobs(model))
+
+cat("\nPOTENTIALLY INFLUENTIAL OBSERVATIONS\n")
+
+print(influential)
+
+
+# ------------------------------------------------------------
+# 16. SCALE-LOCATION PLOT
+# ------------------------------------------------------------
+
+plot(
+  fitted(model),
+  sqrt(abs(rstandard(model))),
+  xlab = "Fitted values",
+  ylab = "Sqrt(|Standardized residuals|)",
+  main = "Scale-Location Plot",
+  pch = 19
+)
+
+
+# ------------------------------------------------------------
+# 17. RESIDUALS AGAINST INDIVIDUAL NUMERICAL REGRESSORS
+# ------------------------------------------------------------
+
+mf <- model.frame(model)
+
+for (col in predictors) {
+
+  if (is.numeric(mf[[col]])) {
+
+    plot(
+      mf[[col]],
+      residuals(model),
+      xlab = col,
+      ylab = "Residuals",
+      main = paste("Residuals versus", col),
+      pch = 19
+    )
+
+    abline(h = 0, col = "red", lty = 2)
+  }
+}
+
+
+# ------------------------------------------------------------
+# 18. HETEROSCEDASTICITY-ROBUST STANDARD ERRORS
+# ------------------------------------------------------------
+
+# HC3 provides heteroscedasticity-robust standard errors.
+# The OLS coefficient estimates remain unchanged.
+
+cat("\nREGRESSION WITH HC3 ROBUST STANDARD ERRORS\n")
+
+robust_results <- coeftest(
+  model,
+  vcov. = vcovHC(model, type = "HC3")
+)
+
+print(robust_results)
+
+
+# ============================================================
+# END OF PROGRAM
+# ============================================================
+#+end_src
+
+*** [page:matreg]Matrix regression using NN
+#+begin_src python
+
+# ============================================================
+# MULTIVARIATE LINEAR REGRESSION USING A NEURAL NETWORK
+#
+# Model: y = A x + b
+#
+# p input nodes
+# q output nodes
+# No hidden layer
+# No ReLU or other nonlinear activation
+# Linear output layer with bias
+#
+# Backpropagation and gradient descent are performed
+# automatically by Keras.
+#
+# Install:
+# pip install tensorflow numpy
+# ============================================================
+
+import numpy as np
+import tensorflow as tf
+
+# ------------------------------------------------------------
+# 1. GENERATE A SAMPLE DATASET
+# ------------------------------------------------------------
+
+# This is an illustrative dataset.
+# Replace this section with your own X and Y arrays.
+
+np.random.seed(42)
+tf.random.set_seed(42)
+
+n = 1000       # Number of observations
+p = 3          # Number of input variables
+q = 2          # Number of output variables
+
+# Generate input data: n observations, p variables
+X = np.random.randn(n, p)
+
+# Specify true A and b, just for generating the example data.
+# A_true has dimensions q x p.
+# b_true has dimensions q.
+
+A_true = np.array([
+    [2.0, -1.0,  0.5],
+    [1.0,  3.0, -2.0]
+])
+
+b_true = np.array([4.0, -2.0])
+
+# Generate output data.
+# Each row of Y is one q-dimensional response vector.
+
+Y = X @ A_true.T + b_true
+
+# Add some random noise.
+Y += 0.1 * np.random.randn(n, q)
+
+
+# ------------------------------------------------------------
+# 2. CHECK DATA DIMENSIONS
+# ------------------------------------------------------------
+
+print("Input matrix X:", X.shape)
+print("Output matrix Y:", Y.shape)
+
+assert X.ndim == 2
+assert Y.ndim == 2
+assert X.shape[0] == Y.shape[0]
+
+p = X.shape[1]
+q = Y.shape[1]
+
+
+# ------------------------------------------------------------
+# 3. DEFINE THE NEURAL NETWORK
+# ------------------------------------------------------------
+
+# There is exactly ONE Dense layer.
+#
+# It has q neurons, each receiving all p inputs.
+#
+# activation='linear' means NO nonlinear activation.
+#
+# use_bias=True introduces the vector b.
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(p,)),
+    tf.keras.layers.Dense(
+        q,
+        activation='linear',
+        use_bias=True
+    )
+])
+
+# Display the architecture.
+
+model.summary()
+
+
+# ------------------------------------------------------------
+# 4. COMPILE THE NETWORK
+# ------------------------------------------------------------
+
+# Mean squared error is the loss function.
+#
+# SGD = Stochastic Gradient Descent.
+#
+# Keras automatically calculates all gradients
+# using backpropagation.
+
+optimizer = tf.keras.optimizers.SGD(
+    learning_rate=0.01
+)
+
+model.compile(
+    optimizer=optimizer,
+    loss='mean_squared_error'
+)
+
+
+# ------------------------------------------------------------
+# 5. TRAIN THE NETWORK
+# ------------------------------------------------------------
+
+# Keras performs:
+#   Forward propagation
+#   Loss calculation
+#   Backpropagation
+#   Gradient descent updates
+#
+# batch_size = 32 means that each update uses 32 observations.
+#
+# epochs = 500 means that the entire dataset is passed
+# through the network 500 times.
+
+history = model.fit(
+    X,
+    Y,
+    epochs=500,
+    batch_size=32,
+    verbose=0
+)
+
+
+# ------------------------------------------------------------
+# 6. EXTRACT THE ESTIMATED A AND b
+# ------------------------------------------------------------
+
+# Keras stores the Dense-layer kernel as a p x q matrix.
+# Its transpose is our estimated A (q x p).
+
+kernel, bias = model.layers[-1].get_weights()
+
+A_hat = kernel.T
+b_hat = bias
+
+print("\nTRUE A:")
+print(A_true)
+
+print("\nESTIMATED A:")
+print(A_hat)
+
+print("\nTRUE b:")
+print(b_true)
+
+print("\nESTIMATED b:")
+print(b_hat)
+
+
+# ------------------------------------------------------------
+# 7. PREDICTIONS
+# ------------------------------------------------------------
+
+Y_pred = model.predict(X, verbose=0)
+
+print("\nFIRST FIVE OBSERVED OUTPUTS:")
+print(Y[:5])
+
+print("\nFIRST FIVE PREDICTED OUTPUTS:")
+print(Y_pred[:5])
+
+
+# ------------------------------------------------------------
+# 8. PLOT THE LOSS DURING TRAINING
+# ------------------------------------------------------------
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(8, 5))
+
+plt.plot(history.history['loss'])
+
+plt.xlabel("Epoch")
+plt.ylabel("Mean Squared Error")
+plt.title("Training Loss")
+plt.grid(alpha=0.3)
+
+plt.show()
+
+
+# ------------------------------------------------------------
+# 9. CALCULATE FINAL MEAN SQUARED ERROR
+# ------------------------------------------------------------
+
+mse = np.mean((Y - Y_pred)**2)
+
+print("\nFINAL MEAN SQUARED ERROR:", mse)
+
+
+# ============================================================
+# END OF PROGRAM
+# ============================================================
+#+end_src
+
+**** Using R
+#+begin_src r
+
+  # ============================================================
+  # MATRIX REGRESSION USING A NEURAL NETWORK IN R
+  #
+  # Model: y = A x + b
+  #
+  # p input nodes, q output nodes
+  # No hidden layer; no nonlinear activation.
+  # Keras performs backpropagation and gradient descent.
+  # ============================================================
+
+  # Install once if necessary:
+  # install.packages("keras3")
+  # library(keras3)
+  #
+  # If the required Keras backend is not installed, follow
+  # the keras3 installation instructions for your system.
+
+  library(keras3)
+
+  # ------------------------------------------------------------
+  # 1. Generate artificial data
+  # ------------------------------------------------------------
+
+  set.seed(42)
+
+  n <- 1000       # Number of observations
+  p <- 3          # Number of input variables
+  q <- 2          # Number of output variables
+
+  # Each row of X is one observation
+  X <- matrix(rnorm(n * p), nrow = n, ncol = p)
+
+  # True parameter matrix and bias vector
+  A_true <- matrix(
+    c(2, -1, 0.5,
+      1,  3, -2),
+    nrow = q, byrow = TRUE
+  )
+
+  b_true <- c(4, -2)
+
+  # Generate Y = X A' + b
+  Y <- X %*% t(A_true) +
+       matrix(b_true, nrow = n, ncol = q, byrow = TRUE)
+
+  # Add a little random noise
+  Y <- Y + matrix(rnorm(n * q, sd = 0.1), nrow = n)
+
+
+  # ------------------------------------------------------------
+  # 2. Define the neural network
+  # ------------------------------------------------------------
+
+  model <- keras_model_sequential() |>
+    layer_dense(
+      units = q,
+      activation = "linear",
+      use_bias = TRUE,
+      input_shape = c(p)
+    )
+
+  # Notice:
+  # - There is only one Dense layer.
+  # - It has q output nodes.
+  # - Its activation is linear.
+  # - It includes a bias.
+  #
+  # Therefore this network represents Y = X W + b,
+  # where W is a p x q matrix.
+  #
+  # In our mathematical notation, A = t(W).
+
+
+  # ------------------------------------------------------------
+  # 3. Compile the model
+  # ------------------------------------------------------------
+
+  model |> compile(
+    optimizer = optimizer_sgd(learning_rate = 0.01),
+    loss = "mean_squared_error"
+  )
+
+
+  # ------------------------------------------------------------
+  # 4. Train the network
+  # ------------------------------------------------------------
+
+  history <- model |> fit(
+    x = X,
+    y = Y,
+    epochs = 500,
+    batch_size = 32,
+    verbose = 0
+  )
+
+  # batch_size = 32 means mini-batch gradient descent.
+  # For full-batch gradient descent, use batch_size = n.
+
+
+  # ------------------------------------------------------------
+  # 5. Extract the estimated parameters
+  # ------------------------------------------------------------
+
+  weights <- model |> get_weights()
+
+  # First element is the p x q weight matrix
+  # Second element is the q-dimensional bias vector
+
+  W_hat <- weights[[1]]
+  b_hat <- as.vector(weights[[2]])
+
+  # Convert to our mathematical convention:
+  # y = A x + b, with A of dimension q x p
+
+  A_hat <- t(W_hat)
+
+
+  # ------------------------------------------------------------
+  # 6. Display the results
+  # ------------------------------------------------------------
+
+  cat("\nTrue A:\n")
+  print(A_true)
+
+  cat("\nEstimated A:\n")
+  print(A_hat)
+
+  cat("\nTrue b:\n")
+  print(b_true)
+
+  cat("\nEstimated b:\n")
+  print(b_hat)
+
+
+  # ------------------------------------------------------------
+  # 7. Predictions and mean squared error
+  # ------------------------------------------------------------
+
+  Y_pred <- predict(model, X)
+
+  final_mse <- mean((Y - Y_pred)^2)
+
+  cat("\nFinal mean squared error:\n")
+  print(final_mse)
+
+
+  # ------------------------------------------------------------
+  # 8. Plot the training loss
+  # ------------------------------------------------------------
+
+  plot(
+    history$metrics$loss,
+    type = "l",
+    xlab = "Epoch",
+    ylab = "Mean squared error",
+    main = "Training loss"
+  )
+
+#+end_src
+** [page:logit]Probit and logistic regression 
+*** Story
+
+Suppose we have data on 500 individuals. For each individual, we record:
+|--+--+--|
+|Variable| Meaning| Type|
+|-----+---------+------|
+|Hypertension| 1 if the individual has hypertension, 0 otherwise| Binary dependent variable|
+|Age |Age in years |Continuous regressor|
+|BMI |Body Mass Index (kg/m²) |Continuous regressor|
+|--+-+-|
+Our objective is to investigate how age and BMI influence the probability of hypertension.
+*** Using python 
+
+#+begin_src python
+
+
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+# -------------------------------------------
+# 1. Generate an illustrative dataset
+# -------------------------------------------
+
+np.random.seed(123)
+
+n = 500
+
+Age = np.random.uniform(20, 75, n)
+BMI = np.random.uniform(18, 40, n)
+
+# Generate the probability using a probit model
+z = -4.5 + 0.035*Age + 0.09*BMI
+
+from scipy.stats import norm
+
+prob = norm.cdf(z)
+
+# Generate binary observations
+Hypertension = np.random.binomial(1, prob, n)
+
+# Create the data frame
+df = pd.DataFrame({
+    'Hypertension': Hypertension,
+    'Age': Age,
+    'BMI': BMI
+})
+
+print(df.head())
+
+# -------------------------------------------
+# 2. Specify dependent and independent variables
+# -------------------------------------------
+
+X = df[['Age', 'BMI']]
+X = sm.add_constant(X)
+
+y = df['Hypertension']
+
+# -------------------------------------------
+# 3. Estimate probit regression
+# -------------------------------------------
+
+probit_model = sm.Probit(y, X)
+probit_result = probit_model.fit()
+
+# Display estimation results
+print(probit_result.summary())
+
+# -------------------------------------------
+# 4. Calculate marginal effects
+# -------------------------------------------
+
+marginal_effects = probit_result.get_margeff()
+
+print("\nMarginal Effects:")
+print(marginal_effects.summary())
+
+# -------------------------------------------
+# 5. Obtain predicted probabilities
+# -------------------------------------------
+
+df['Predicted_Probability'] = probit_result.predict(X)
+
+print("\nFirst few predicted probabilities:")
+print(df[['Hypertension',
+          'Predicted_Probability']].head())
+#+end_src
+
+To chnge is to logistic regression relace:
+#+begin_src python 
+probit_model = sm.Probit(y, X)
+probit_result = probit_model.fit()
+#+end_src
+with:
+#+begin_src python 
+logit_model = sm.Logit(y, X)
+logit_result = logit_model.fit()
+#+end_src
+*** Using R
+#+begin_src r
+
+# -------------------------------------------
+# 1. Generate an illustrative dataset
+# -------------------------------------------
+
+set.seed(123)
+
+n <- 500
+
+Age <- runif(n, 20, 75)
+BMI <- runif(n, 18, 40)
+
+# Generate probabilities using a probit model
+
+z <- -4.5 + 0.035*Age + 0.09*BMI
+
+prob <- pnorm(z)
+
+# Generate binary observations
+
+Hypertension <- rbinom(n, 1, prob)
+
+# Create data frame
+
+df <- data.frame(
+  Hypertension = Hypertension,
+  Age = Age,
+  BMI = BMI
+)
+
+head(df)
+
+# -------------------------------------------
+# 2. Estimate probit regression
+# -------------------------------------------
+
+probit_model <- glm(
+  Hypertension ~ Age + BMI,
+  data = df,
+  family = binomial(link = "probit")
+)
+
+# Display results
+
+summary(probit_model)
+
+# -------------------------------------------
+# 3. Calculate marginal effects
+# -------------------------------------------
+
+# Marginal effects at the sample means
+
+mean_age <- mean(df$Age)
+mean_bmi <- mean(df$BMI)
+
+z_mean <- coef(probit_model)[1] +
+          coef(probit_model)[2]*mean_age +
+          coef(probit_model)[3]*mean_bmi
+
+density_mean <- dnorm(z_mean)
+
+ME_age <- coef(probit_model)[2] * density_mean
+ME_bmi <- coef(probit_model)[3] * density_mean
+
+cat("\nMarginal effects at means:\n")
+cat("Age:", ME_age, "\n")
+cat("BMI:", ME_bmi, "\n")
+
+# -------------------------------------------
+# 4. Predicted probabilities
+# -------------------------------------------
+
+df$Predicted_Probability <- predict(
+  probit_model,
+  type = "response"
+)
+
+head(df[, c("Hypertension", "Predicted_Probability")])
+
+#+end_src
+To switch to logistic just change ~link = "probit"~ to ~link = "logit"~.
+** [page:boot]Bootstrapping 
+** [page:pca]Eigen analysis for face recognition 
+** Classification 
+*** [page:cart]CART
+
+**** Using R
+
+#+begin_src r
+# Install once, if necessary
+# install.packages("rpart")
+# install.packages("rpart.plot")
+
+library(rpart)
+library(rpart.plot)
+
+# Read the data
+# Three columns: X1, X2, Class
+data <- read.csv("classification_data.csv")
+
+# Make sure Class is treated as a categorical variable
+data$Class <- as.factor(data$Class)
+
+# Fit CART classification tree
+set.seed(123)
+
+cart_model <- rpart(
+  Class ~ X1 + X2,
+  data = data,
+  method = "class",
+  parms = list(split = "gini"),
+  control = rpart.control(
+    minsplit = 10,
+    minbucket = 5,
+    cp = 0.01,
+    maxdepth = 10
+  )
+)
+
+# Display the fitted tree
+print(cart_model)
+
+# Plot the tree
+rpart.plot(
+  cart_model,
+  type = 3,
+  extra = 104,
+  fallen.leaves = TRUE,
+  main = "CART Classification Tree"
+)
+
+# Predict class membership
+predicted_class <- predict(
+  cart_model,
+  newdata = data,
+  type = "class"
+)
+
+# Confusion matrix
+cat("\nConfusion Matrix:\n")
+print(table(
+  Actual = data$Class,
+  Predicted = predicted_class
+))
+
+# Training classification accuracy
+accuracy <- mean(predicted_class == data$Class)
+
+cat("\nTraining Accuracy:", accuracy, "\n")
+
+# Cross-validation information
+printcp(cart_model)
+
+# Plot cross-validation error against complexity
+plotcp(cart_model)
+
+# Prune the tree using the minimum cross-validation error
+best_cp <- cart_model$cptable[
+  which.min(cart_model$cptable[, "xerror"]),
+  "CP"
+]
+
+pruned_model <- prune(cart_model, cp = best_cp)
+
+# Display pruned tree
+rpart.plot(
+  pruned_model,
+  type = 3,
+  extra = 104,
+  fallen.leaves = TRUE,
+  main = "Pruned CART Classification Tree"
+)
+ggg
+
+#+end_src
+**** Using Python
+
+#+begin_src python
+
+# ============================================
+# CART Classification Tree: Python
+# ============================================
+
+# Install once, if necessary:
+# pip install pandas scikit-learn matplotlib
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.model_selection import (
+    train_test_split,
+    GridSearchCV
+)
+from sklearn.metrics import (
+    confusion_matrix,
+    classification_report,
+    accuracy_score
+)
+
+# Read the data
+# Three columns: X1, X2, Class
+data = pd.read_csv("classification_data.csv")
+
+# Explanatory variables and class labels
+X = data[["X1", "X2"]]
+y = data["Class"]
+
+# Split into training and test sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,
+    random_state=123,
+    stratify=y
+)
+
+# Fit CART classification tree
+cart_model = DecisionTreeClassifier(
+    criterion="gini",
+    max_depth=10,
+    min_samples_split=10,
+    min_samples_leaf=5,
+    random_state=123
+)
+
+cart_model.fit(X_train, y_train)
+
+# Display the tree
+plt.figure(figsize=(14, 8))
+
+plot_tree(
+    cart_model,
+    feature_names=["X1", "X2"],
+    class_names=[str(c) for c in cart_model.classes_],
+    filled=True,
+    rounded=True,
+    proportion=True
+)
+
+plt.title("CART Classification Tree")
+plt.show()
+
+# Predictions on test data
+y_pred = cart_model.predict(X_test)
+
+# Confusion matrix
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+# Classification report
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+# Test accuracy
+print("Test Accuracy:", accuracy_score(y_test, y_pred))
+
+# ============================================
+# Optional: Cross-validation for pruning
+# ============================================
+
+param_grid = {
+    "ccp_alpha": [0.0, 0.001, 0.005, 0.01, 0.02, 0.05]
+}
+
+grid = GridSearchCV(
+    DecisionTreeClassifier(
+        criterion="gini",
+        random_state=123
+    ),
+    param_grid,
+    cv=5,
+    scoring="accuracy"
+)
+
+grid.fit(X_train, y_train)
+
+best_model = grid.best_estimator_
+
+print("\nBest pruning parameter:", grid.best_params_)
+
+# Plot the pruned tree
+plt.figure(figsize=(14, 8))
+
+plot_tree(
+    best_model,
+    feature_names=["X1", "X2"],
+    class_names=[str(c) for c in best_model.classes_],
+    filled=True,
+    rounded=True,
+    proportion=True
+)
+
+plt.title("Pruned CART Classification Tree")
+plt.show()
+
+# Evaluate pruned tree
+y_pred_pruned = best_model.predict(X_test)
+
+print("\nPruned Tree Confusion Matrix:")
+print(confusion_matrix(y_test, y_pred_pruned))
+
+print("Pruned Tree Test Accuracy:",
+      accuracy_score(y_test, y_pred_pruned))
+#+end_src
+*** [page:knn]k-nearest neighbour
+**** Using python
+#+begin_src python
+
+# ============================================
+# K-Nearest Neighbour Classification: Python
+# ============================================
+
+# Install once, if necessary:
+# pip install pandas scikit-learn matplotlib
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+
+from sklearn.metrics import (
+    confusion_matrix,
+    classification_report,
+    accuracy_score
+)
+
+# --------------------------------------------
+# 1. Read the data
+# --------------------------------------------
+
+# Three columns: X1, X2, Class
+data = pd.read_csv("classification_data.csv")
+
+X = data[["X1", "X2"]]
+y = data["Class"]
+
+# --------------------------------------------
+# 2. Divide into training and test samples
+# --------------------------------------------
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,
+    random_state=123,
+    stratify=y
+)
+
+# --------------------------------------------
+# 3. Standardise explanatory variables
+# --------------------------------------------
+
+scaler = StandardScaler()
+
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# --------------------------------------------
+# 4. Fit KNN classifier
+# --------------------------------------------
+
+k = 5
+
+knn_model = KNeighborsClassifier(
+    n_neighbors=k,
+    weights="uniform",
+    metric="euclidean"
+)
+
+knn_model.fit(X_train_scaled, y_train)
+
+# --------------------------------------------
+# 5. Predict class membership
+# --------------------------------------------
+
+y_pred = knn_model.predict(X_test_scaled)
+
+# --------------------------------------------
+# 6. Classification performance
+# --------------------------------------------
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+print("Test Accuracy:",
+      accuracy_score(y_test, y_pred))
+
+# --------------------------------------------
+# 7. Predict class probabilities
+# --------------------------------------------
+
+probabilities = knn_model.predict_proba(X_test_scaled)
+
+print("\nPredicted class probabilities:")
+print(pd.DataFrame(
+    probabilities,
+    columns=knn_model.classes_
+))
+
+# --------------------------------------------
+# 8. Try different values of k
+# --------------------------------------------
+
+print("\nAccuracy for different values of k:")
+
+for k in range(1, 16):
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train_scaled, y_train)
+
+    predictions = model.predict(X_test_scaled)
+
+    print(
+        "k =", k,
+        " Accuracy =", round(
+            accuracy_score(y_test, predictions), 4
+        )
+    )
+
+# --------------------------------------------
+# 9. Plot accuracy against k
+# --------------------------------------------
+
+k_values = range(1, 16)
+accuracies = []
+
+for k in k_values:
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train_scaled, y_train)
+
+    predictions = model.predict(X_test_scaled)
+
+    accuracies.append(
+        accuracy_score(y_test, predictions)
+    )
+
+plt.plot(k_values, accuracies, marker="o")
+plt.xlabel("Number of neighbours (k)")
+plt.ylabel("Test accuracy")
+plt.title("KNN: Accuracy versus k")
+plt.xticks(list(k_values))
+plt.grid(True)
+plt.show()
+#+end_src
+
+**** Using R
+#+begin_src r
+
+# ============================================
+# K-Nearest Neighbour Classification: R
+# ============================================
+
+# Install once, if necessary
+# install.packages("class")
+
+library(class)
+
+# --------------------------------------------
+# 1. Read the data
+# --------------------------------------------
+
+# Three columns: X1, X2, Class
+data <- read.csv("classification_data.csv")
+
+# Treat class identifiers as categorical
+data$Class <- as.factor(data$Class)
+
+# --------------------------------------------
+# 2. Divide into training and test samples
+# --------------------------------------------
+
+set.seed(123)
+
+n <- nrow(data)
+
+train_index <- sample(
+  seq_len(n),
+  size = floor(0.75 * n)
+)
+
+train_data <- data[train_index, ]
+test_data  <- data[-train_index, ]
+
+# --------------------------------------------
+# 3. Standardise explanatory variables
+# --------------------------------------------
+
+# Calculate mean and standard deviation
+# using training data only
+
+means <- sapply(train_data[, c("X1", "X2")], mean)
+sds   <- sapply(train_data[, c("X1", "X2")], sd)
+
+# Standardise training data
+X_train <- scale(
+  train_data[, c("X1", "X2")],
+  center = means,
+  scale = sds
+)
+
+# Standardise test data using training parameters
+X_test <- scale(
+  test_data[, c("X1", "X2")],
+  center = means,
+  scale = sds
+)
+
+# --------------------------------------------
+# 4. Fit KNN classifier
+# --------------------------------------------
+
+k <- 5
+
+predicted_class <- knn(
+  train = X_train,
+  test = X_test,
+  cl = train_data$Class,
+  k = k
+)
+
+# --------------------------------------------
+# 5. Classification performance
+# --------------------------------------------
+
+cat("\nConfusion Matrix:\n")
+
+print(table(
+  Actual = test_data$Class,
+  Predicted = predicted_class
+))
+
+# Test accuracy
+accuracy <- mean(predicted_class == test_data$Class)
+
+cat("\nTest Accuracy:", accuracy, "\n")
+
+# --------------------------------------------
+# 6. Try different values of k
+# --------------------------------------------
+
+cat("\nAccuracy for different values of k:\n")
+
+k_values <- 1:15
+accuracies <- numeric(length(k_values))
+
+for (i in seq_along(k_values)) {
+
+  k <- k_values[i]
+
+  prediction <- knn(
+    train = X_train,
+    test = X_test,
+    cl = train_data$Class,
+    k = k
+  )
+
+  accuracies[i] <- mean(
+    prediction == test_data$Class
+  )
+
+  cat(
+    "k =", k,
+    " Accuracy =", round(accuracies[i], 4),
+    "\n"
+  )
+}
+
+# --------------------------------------------
+# 7. Plot accuracy against k
+# --------------------------------------------
+
+plot(
+  k_values,
+  accuracies,
+  type = "b",
+  pch = 19,
+  xlab = "Number of neighbours (k)",
+  ylab = "Test accuracy",
+  main = "KNN: Accuracy versus k"
+)
+
+grid()
+
+# --------------------------------------------
+# 8. Predict class probabilities
+# --------------------------------------------
+
+# Use prob = TRUE to obtain the proportion
+# of neighbours voting for the winning class.
+
+prediction_prob <- knn(
+  train = X_train,
+  test = X_test,
+  cl = train_data$Class,
+  k = 5,
+  prob = TRUE
+)
+
+# The attribute gives the winning-class probability
+winning_class_probability <- attr(
+  prediction_prob, "prob"
+)
+
+cat("\nPredicted classes:\n")
+print(prediction_prob)
+
+cat("\nWinning-class probabilities:\n")
+print(winning_class_probability)
+#+end_src
+
+** [page:kmeans]Clustering using k-means
+*** Using Python
+#+begin_src python
+
+# ============================================
+# Bivariate data generation and K-means
+# Three clusters, 100 observations
+# ============================================
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.cluster import KMeans
+
+# --------------------------------------------
+# 1. Generate bivariate data
+# --------------------------------------------
+
+np.random.seed(123)
+
+# Cluster 1: clearly separated
+C1 = np.random.multivariate_normal(
+    mean=[0, 0],
+    cov=[[0.25, 0], [0, 0.25]],
+    size=35
+)
+
+# Cluster 2: close to cluster 3
+C2 = np.random.multivariate_normal(
+    mean=[5, 0],
+    cov=[[1.44, 0], [0, 1.44]],
+    size=33
+)
+
+# Cluster 3: slightly overlapping with cluster 2
+C3 = np.random.multivariate_normal(
+    mean=[7, 0.5],
+    cov=[[1.44, 0], [0, 1.44]],
+    size=32
+)
+
+# Combine observations
+X = np.vstack((C1, C2, C3))
+
+# True labels (used only for comparison)
+true_labels = np.array(
+    [1]*35 + [2]*33 + [3]*32
+)
+
+data = pd.DataFrame(X, columns=["X1", "X2"])
+data["TrueCluster"] = true_labels
+
+print("First few observations:")
+print(data.head())
+
+print("\nDataset size:", data.shape)
+
+# --------------------------------------------
+# 2. Plot the original data
+# --------------------------------------------
+
+plt.figure(figsize=(8, 6))
+
+for c in [1, 2, 3]:
+    subset = data[data["TrueCluster"] == c]
+    plt.scatter(
+        subset["X1"],
+        subset["X2"],
+        label=f"True cluster {c}"
+    )
+
+plt.xlabel("X1")
+plt.ylabel("X2")
+plt.title("Original Bivariate Data")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+# --------------------------------------------
+# 3. Perform K-means clustering
+# --------------------------------------------
+
+# IMPORTANT:
+# TrueCluster is NOT supplied to K-means.
+
+kmeans = KMeans(
+    n_clusters=3,
+    init="k-means++",
+    n_init=20,
+    random_state=123
+)
+
+kmeans.fit(X)
+
+# Estimated cluster membership
+predicted_labels = kmeans.labels_
+
+# Add estimated labels to dataframe
+data["KMeansCluster"] = predicted_labels + 1
+
+# Estimated cluster centres
+centres = kmeans.cluster_centers_
+
+print("\nEstimated cluster centres:")
+print(centres)
+
+print("\nCluster membership:")
+print(data["KMeansCluster"].value_counts().sort_index())
+
+print("\nInertia (within-cluster sum of squares):")
+print(kmeans.inertia_)
+
+# --------------------------------------------
+# 4. Plot K-means clustering results
+# --------------------------------------------
+
+plt.figure(figsize=(8, 6))
+
+plt.scatter(
+    X[:, 0],
+    X[:, 1],
+    c=predicted_labels,
+    cmap="viridis",
+    s=45
+)
+
+plt.scatter(
+    centres[:, 0],
+    centres[:, 1],
+    marker="X",
+    color="red",
+    s=200,
+    label="Cluster centres"
+)
+
+plt.xlabel("X1")
+plt.ylabel("X2")
+plt.title("K-means Clustering (k=3)")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+# --------------------------------------------
+# 5. Compare true and estimated clusters
+# --------------------------------------------
+
+print("\nTrue versus estimated cluster membership:")
+print(pd.crosstab(
+    data["TrueCluster"],
+    data["KMeansCluster"]
+))
+#+end_src
+
+*** Using R
+#+begin_src r
+
+# ============================================
+# Bivariate data generation and K-means
+# Three clusters, 100 observations
+# ============================================
+
+# --------------------------------------------
+# 1. Generate bivariate data
+# --------------------------------------------
+
+set.seed(123)
+
+# Cluster 1: clearly separated
+C1 <- matrix(
+  rnorm(35 * 2),
+  ncol = 2
+) %*% chol(matrix(c(0.25, 0, 0, 0.25), 2, 2)) +
+  matrix(c(0, 0), nrow = 35, ncol = 2, byrow = TRUE)
+
+# Cluster 2: close to cluster 3
+C2 <- matrix(
+  rnorm(33 * 2),
+  ncol = 2
+) %*% chol(matrix(c(1.44, 0, 0, 1.44), 2, 2)) +
+  matrix(c(5, 0), nrow = 33, ncol = 2, byrow = TRUE)
+
+# Cluster 3: slightly overlapping with cluster 2
+C3 <- matrix(
+  rnorm(32 * 2),
+  ncol = 2
+) %*% chol(matrix(c(1.44, 0, 0, 1.44), 2, 2)) +
+  matrix(c(7, 0.5), nrow = 32, ncol = 2, byrow = TRUE)
+
+# Combine observations
+X <- rbind(C1, C2, C3)
+
+# True cluster labels (for comparison only)
+true_labels <- factor(
+  c(rep(1, 35), rep(2, 33), rep(3, 32))
+)
+
+data <- data.frame(
+  X1 = X[, 1],
+  X2 = X[, 2],
+  TrueCluster = true_labels
+)
+
+cat("First few observations:\n")
+print(head(data))
+
+cat("\nDataset dimensions:\n")
+print(dim(data))
+
+# --------------------------------------------
+# 2. Plot the original data
+# --------------------------------------------
+
+plot(
+  data$X1, data$X2,
+  col = as.integer(data$TrueCluster),
+  pch = 19,
+  xlab = "X1",
+  ylab = "X2",
+  main = "Original Bivariate Data"
+)
+
+legend(
+  "topright",
+  legend = paste("True cluster", 1:3),
+  col = 1:3,
+  pch = 19
+)
+
+# --------------------------------------------
+# 3. Perform K-means clustering
+# --------------------------------------------
+
+# TrueCluster is NOT supplied to K-means.
+
+set.seed(123)
+
+kmeans_model <- kmeans(
+  X,
+  centers = 3,
+  nstart = 20,
+  iter.max = 100
+)
+
+# Estimated cluster membership
+data$KMeansCluster <- factor(kmeans_model$cluster)
+
+# Estimated cluster centres
+cat("\nEstimated cluster centres:\n")
+print(kmeans_model$centers)
+
+cat("\nCluster membership:\n")
+print(table(data$KMeansCluster))
+
+cat("\nWithin-cluster sum of squares:\n")
+print(kmeans_model$tot.withinss)
+
+# --------------------------------------------
+# 4. Plot K-means clustering results
+# --------------------------------------------
+
+plot(
+  X[, 1], X[, 2],
+  col = kmeans_model$cluster,
+  pch = 19,
+  xlab = "X1",
+  ylab = "X2",
+  main = "K-means Clustering (k=3)"
+)
+
+points(
+  kmeans_model$centers[, 1],
+  kmeans_model$centers[, 2],
+  col = "red",
+  pch = 8,
+  cex = 2,
+  lwd = 3
+)
+
+legend(
+  "topright",
+  legend = c(
+    paste("Cluster", 1:3),
+    "Cluster centres"
+  ),
+  col = c(1:3, "red"),
+  pch = c(19, 19, 19, 8)
+)
+
+# --------------------------------------------
+# 5. Compare true and estimated clusters
+# --------------------------------------------
+
+cat("\nTrue versus estimated cluster membership:\n")
+
+print(table(
+  True = data$TrueCluster,
+  Estimated = data$KMeansCluster
+))
+
+# --------------------------------------------
+# 6. Experiment: Try k = 2 and k = 4
+# --------------------------------------------
+
+for (k in c(2, 4)) {
+
+  set.seed(123)
+
+  model <- kmeans(
+    X,
+    centers = k,
+    nstart = 20
+  )
+
+  cat("\nResults for k =", k, "\n")
+  print(table(model$cluster))
+
+  plot(
+    X[, 1], X[, 2],
+    col = model$cluster,
+    pch = 19,
+    xlab = "X1",
+    ylab = "X2",
+    main = paste("K-means with k =", k)
+  )
+
+  points(
+    model$centers[, 1],
+    model$centers[, 2],
+    col = "red",
+    pch = 8,
+    cex = 2,
+    lwd = 3
+  )
+}
+#+end_src
+#Local variables:
+#   org-support-shift-select: t
+#End:

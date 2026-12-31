@@ -1,0 +1,190 @@
+* Basics
+** Intro to R 
+   See this [[./arnabRtut.pdf]]
+
+** DONE Concept of notebook and dynamically updated code, like Jupyter or Tangle, etc. 
+   CLOSED: [2026-12-14 Mon 16:40]
+* Simple
+** DONE Plotting and dashboard creation using R and Python 
+   CLOSED: [2026-12-14 Mon 18:06]
+One first needs to know about plotting before going into
+dashboards, as the latter are basically a wrapper around plots
+and summaries.
+
+*** DONE Plots and summaries
+    CLOSED: [2026-12-14 Mon 18:07]
+
+  Use ggplot2 in R and matplotlib/seaborn in Python
+
+  For saving/exporting use ggsave() and fig.saveFig().
+
+  The main plot categories are as follows.
+
+**** Histogram
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(mtcars, aes(x = mpg)) +
+  geom_histogram(bins = 8, fill = "#2b6cb0", color = "white") +
+  labs(title = "Fuel Efficiency Distribution", x = "Miles per Gallon", y = "Count")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg").dropna(subset=["mpg"])
+ax = sns.histplot(data=df, x="mpg", bins=8, color="#2b6cb0")
+ax.set_title("Fuel Efficiency Distribution")
+ax.set_xlabel("Miles per Gallon")
+ax.set_ylabel("Count")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+**** Box-n-whisker
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(mtcars, aes(x = factor(cyl), y = mpg, fill = factor(cyl))) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(title = "MPG by Cylinder Count", x = "Cylinders", y = "Miles per Gallon")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg").dropna(subset=["cylinders", "mpg"])
+ax = sns.boxplot(data=df, x="cylinders", y="mpg")
+ax.set_title("MPG by Cylinder Count")
+ax.set_xlabel("Cylinders")
+ax.set_ylabel("Miles per Gallon")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+**** Bar chart
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(mtcars, aes(x = factor(cyl))) +
+  geom_bar(fill = "#2b6cb0") +
+  labs(title = "Vehicle Count by Cylinder Group", x = "Cylinders", y = "Number of Cars")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg").dropna(subset=["cylinders"])
+ax = sns.countplot(data=df, x="cylinders", color="#2b6cb0")
+ax.set_title("Vehicle Count by Cylinder Group")
+ax.set_xlabel("Cylinders")
+ax.set_ylabel("Number of Cars")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+**** Line chart
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(economics, aes(x = date, y = unemploy)) +
+  geom_line(color = "#2b6cb0", linewidth = 0.8) +
+  labs(title = "US Unemployment Over Time", x = "Date", y = "Unemployed (Thousands)")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+flights = sns.load_dataset("flights")
+annual = flights.groupby("year", as_index=False)["passengers"].sum()
+
+ax = sns.lineplot(data=annual, x="year", y="passengers", marker="o", color="#2b6cb0")
+ax.set_title("Total Passengers by Year")
+ax.set_xlabel("Year")
+ax.set_ylabel("Passengers")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+**** Scatter plot
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+ggplot(mtcars, aes(x = hp, y = mpg)) +
+  geom_point(color = "#2b6cb0", alpha = 0.8) +
+  geom_smooth(method = "lm", se = FALSE, color = "#c53030") +
+  labs(title = "Horsepower vs. Fuel Efficiency", x = "Horsepower", y = "Miles per Gallon")
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg").dropna(subset=["horsepower", "mpg"])
+ax = sns.regplot(
+    data=df,
+    x="horsepower",
+    y="mpg",
+    scatter_kws={"alpha": 0.7, "color": "#2b6cb0"},
+    line_kws={"color": "#c53030"},
+    ci=None,
+)
+ax.set_title("Horsepower vs. Fuel Efficiency")
+ax.set_xlabel("Horsepower")
+ax.set_ylabel("Miles per Gallon")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+
+**** Heat map
+In R:
+#+BEGIN_SRC R
+library(ggplot2)
+
+corr_mat <- cor(mtcars[, c("mpg", "disp", "hp", "wt")])
+corr_df <- as.data.frame(as.table(corr_mat))
+names(corr_df) <- c("Var1", "Var2", "Correlation")
+
+ggplot(corr_df, aes(x = Var1, y = Var2, fill = Correlation)) +
+  geom_tile(color = "white") +
+  scale_fill_gradient2(low = "#2b6cb0", mid = "white", high = "#c53030", midpoint = 0, limits = c(-1, 1)) +
+  labs(title = "Correlation Matrix", x = NULL, y = NULL)
+#+END_SRC
+In Python:
+#+BEGIN_SRC python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = sns.load_dataset("mpg")[["mpg", "displacement", "horsepower", "weight"]].dropna()
+corr = df.corr()
+
+ax = sns.heatmap(corr, annot=True, fmt=".2f", cmap="RdBu_r", center=0, vmin=-1, vmax=1)
+ax.set_title("Correlation Matrix")
+plt.tight_layout()
+plt.show()
+#+END_SRC
+
+     
+*** DONE Dashboards
+    CLOSED: [2026-12-14 Mon 18:07]
+     Quarto for static and Shiny for interactive (both for R and
+     Python)
+
+     See this [[https://www.youtube.com/watch?v=HW7QbqI4fH0][youtube video]] for quarto (both R and Python)
+
+** Tabular data, contingency tables, chi-square test of independence 
+** Random number generation and simulation, with mention of initializing and possibly generating artificial data for neural network training 
+* Special topics
+** DONE EM algorithm together with application, as in Moses, for speech recognition 
+   CLOSED: [2026-12-14 Mon 18:38]
+   [[./ref/em-for-word-alignment.pdf][EM for word alignment]] Also see [[./ref/toy-em.pdf][this small numerical example]]. 
+** Regression, together with matrix regression, and introduction to fitting one layer of a neural network 
+** Bootstrapping 
+** Eigen analysis for face recognition 
+** Classification techniques, typically tree-based techniques also k-nearest neighbor method 
+

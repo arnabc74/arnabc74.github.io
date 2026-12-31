@@ -1,0 +1,36 @@
+---
+title: "Mixed Python & R Notebook"
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .Rmd
+      format_name: rmarkdown
+  kernelspec:
+    display_name: Python 3
+    language: python
+    name: python3
+---
+
+# Markdown, LaTeX, and Images
+Write standard Markdown directly without comment symbols:
+
+$$
+\hat{\beta} = (X^T X)^{-1} X^T y
+$$
+
+![Plot](chart.png)
+
+## Python Cell
+```{python}
+import numpy as np
+import pandas as pd
+x = np.array([10, 20, 30])
+print("Python mean:", x.mean())
+%load_ext rpy2.ipython
+```
+
+## R Cell
+```{r}
+y <- c(10, 20, 30)
+cat("R mean:", mean(y), "\n")
+```

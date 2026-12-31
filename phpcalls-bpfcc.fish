@@ -1,0 +1,1 @@
+/home/asu/.local/share/fish/generated_completions/phpcalls-bpfcc.fish

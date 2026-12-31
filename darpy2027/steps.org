@@ -1,0 +1,79 @@
+* Python Notebook
+** Installs
+
+#+BEGIN_SRC fish
+python3 -m pip install ipykernel jupyterlab
+#+END_SRC
+
+#+BEGIN_SRC fish
+python3 -m ipykernel install --user --name python3-system --display-name "Python 3"
+#+END_SRC  
+This makes python3 visible to jupyter. Check this as:
+#+BEGIN_SRC fish
+jupyter kernelspec list
+#+END_SRC
+
+** Creating
+Create <yourfile>.py in emacs. See [[./test.py]]
+#+BEGIN_SRC fish
+jupytext -to notebook --execute <yourfile>.py 
+#+END_SRC
+If you drop the "--execute" then the output is not embedded beforehand.
+
+** Running in browser offline
+#+BEGIN_SRC fish
+jupyter lab
+#+END_SRC 
+   
+This starts a local server and a browser pointing to it. Can open
+existing files from the file browser (left panel) or start new
+notebook by clicking the cards. 
+
+** Running in browser online
+
+Upload to web. Go to Google colab, and paste the URL of the ipynb file.
+* R notebook
+We have three options R Markdown (old) and Quarto Markdown
+(new). Both are R-only solutions. They are good at producing
+static outputs (html or pdf). To create interactive stuff with
+.qmd files you need R wasm, which implements many packages from
+CRAN but not all. Also involves lots of fresh installation. 
+
+So I prefer running R in Jupyter notebook instead. 
+
+** Installation
+From inside R you need to install IRkernel:
+#+BEGIN_SRC R
+install.packages("IRkernel")
+#+END_SRC
+Then we have to notify Jupyter (already installed as part of the
+python endeavour). We do this from inside R as well:
+
+#+BEGIN_SRC R
+IRkernel::installspec()
+#+END_SRC
+
+Then from commandline we check:
+
+#+BEGIN_SRC fish
+jupyter kernelspec list
+#+END_SRC
+A successful output has a line starting with "ir". 
+
+** Creating
+Create a .r file like [[./try.r]] 
+Then turn it into .ipynb:
+
+#+BEGIN_SRC fish
+jupytext --to ipynb try.r
+#+END_SRC 
+
+This will create try.ipynb in the current folder which you may
+load in a local server as:
+
+#+BEGIN_SRC fish
+jupyter notebook try.ipynb
+#+END_SRC
+
+** Running
+As with any ipynb file (see above).

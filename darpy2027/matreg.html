@@ -1,0 +1,756 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 24 19:34:30 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Matrix regression using NN</h3>
+<ul>
+<li>1. <a href="#N10007">Matrix regression using NN</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000A">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N1000D">GENERATE A SAMPLE DATASET</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. <a href="#N1002F">DEFINE THE NEURAL NETWORK</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.3. <a href="#N1003D">COMPILE THE NETWORK</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.4. <a href="#N10047">TRAIN THE NETWORK</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.5. <a href="#N10051">EXTRACT THE ESTIMATED A AND b</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.6. <a href="#N10065">Predictions</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.7. <a href="#N10071">Diagnostics</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N10089">R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. <a href="#N10096"> Generate artificial data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. <a href="#N100AA"> Define the neural network</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.3. <a href="#N100B4"> Compile the model</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.4. <a href="#N100BC"> Train the network</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.5. <a href="#N100C6"> Extract the estimated parameters</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.6. <a href="#N100D6"> Display the results</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.7. <a href="#N100E4"> Predictions and mean squared error</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.8. <a href="#N100F0"> Plot the training loss</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Matrix regression using NN</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Matrix regression using NN</a>
+</h1>
+
+<h2>
+<a name="N1000A"><span class="header">1.1</span>.
+Python</a>
+</h2>
+
+<h3>
+<a name="N1000D"><span class="header">1.1.1</span>. GENERATE A SAMPLE DATASET</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ============================================================
+# MULTIVARIATE LINEAR REGRESSION USING A NEURAL NETWORK
+#
+# Model: y = A x + b
+#
+# p input nodes
+# q output nodes
+# No hidden layer
+# No ReLU or other nonlinear activation
+# Linear output layer with bias
+#
+# Backpropagation and gradient descent are performed
+# automatically by Keras.
+#
+# Install:
+# pip install tensorflow numpy
+# ============================================================
+<p></p>
+import numpy as np
+import tensorflow as tf
+<p></p>
+np.random.seed(42)
+tf.random.set_seed(42)
+<p></p>
+n = 1000       # Number of observations
+p = 3          # Number of input variables
+q = 2          # Number of output variables
+<p></p>
+# Generate input data: n observations, p variables
+X = np.random.randn(n, p)
+<p></p>
+# Specify true A and b, just for generating the example data.
+# A_true has dimensions q x p.
+# b_true has dimensions q.
+<p></p>
+A_true = np.array([
+    [2.0, -1.0,  0.5],
+    [1.0,  3.0, -2.0]
+])
+<p></p>
+b_true = np.array([4.0, -2.0])
+<p></p>
+# Generate output data.
+# Each row of Y is one q-dimensional response vector.
+<p></p>
+Y = X @ A_true.T + b_true
+<p></p>
+# Add some random noise.
+Y += 0.1 * np.random.randn(n, q)
+<p></p>
+# ------------------------------------------------------------
+# 2. CHECK DATA DIMENSIONS
+# ------------------------------------------------------------
+<p></p>
+print("Input matrix X:", X.shape)
+print("Output matrix Y:", Y.shape)
+<p></p>
+assert X.ndim == 2
+assert Y.ndim == 2
+assert X.shape[0] == Y.shape[0]
+<p></p>
+p = X.shape[1]
+q = Y.shape[1]
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N1002F"><span class="header">1.1.2</span>. DEFINE THE NEURAL NETWORK</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# There is exactly ONE Dense layer.
+#
+# It has q neurons, each receiving all p inputs.
+#
+# activation='linear' means NO nonlinear activation.
+#
+# use_bias=True introduces the vector b.
+<p></p>
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(p,)),
+    tf.keras.layers.Dense(
+        q,
+        activation='linear',
+        use_bias=True
+    )
+])
+<p></p>
+# Display the architecture.
+<p></p>
+model.summary()
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N1003D"><span class="header">1.1.3</span>. COMPILE THE NETWORK</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# Mean squared error is the loss function.
+#
+# SGD = Stochastic Gradient Descent.
+#
+# Keras automatically calculates all gradients
+# using backpropagation.
+<p></p>
+optimizer = tf.keras.optimizers.SGD(
+    learning_rate=0.01
+)
+<p></p>
+model.compile(
+    optimizer=optimizer,
+    loss='mean_squared_error'
+)
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10047"><span class="header">1.1.4</span>. TRAIN THE NETWORK</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# Keras performs:
+#   Forward propagation
+#   Loss calculation
+#   Backpropagation
+#   Gradient descent updates
+#
+# batch_size = 32 means that each update uses 32 observations.
+#
+# epochs = 500 means that the entire dataset is passed
+# through the network 500 times.
+<p></p>
+history = model.fit(
+    X,
+    Y,
+    epochs=500,
+    batch_size=32,
+    verbose=0
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10051"><span class="header">1.1.5</span>. EXTRACT THE ESTIMATED A AND b</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# Keras stores the Dense-layer kernel as a p x q matrix.
+# Its transpose is our estimated A (q x p).
+<p></p>
+kernel, bias = model.layers[-1].get_weights()
+<p></p>
+A_hat = kernel.T
+b_hat = bias
+<p></p>
+print("\nTRUE A:")
+print(A_true)
+<p></p>
+print("\nESTIMATED A:")
+print(A_hat)
+<p></p>
+print("\nTRUE b:")
+print(b_true)
+<p></p>
+print("\nESTIMATED b:")
+print(b_hat)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10065"><span class="header">1.1.6</span>. Predictions</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+Y_pred = model.predict(X, verbose=0)
+<p></p>
+print("\nFIRST FIVE OBSERVED OUTPUTS:")
+print(Y[:5])
+<p></p>
+print("\nFIRST FIVE PREDICTED OUTPUTS:")
+print(Y_pred[:5])
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N10071"><span class="header">1.1.7</span>. Diagnostics</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+# ------------------------------------------------------------
+# 8. PLOT THE LOSS DURING TRAINING
+# ------------------------------------------------------------
+<p></p>
+import matplotlib.pyplot as plt
+<p></p>
+plt.figure(figsize=(8, 5))
+<p></p>
+plt.plot(history.history['loss'])
+<p></p>
+plt.xlabel("Epoch")
+plt.ylabel("Mean Squared Error")
+plt.title("Training Loss")
+plt.grid(alpha=0.3)
+<p></p>
+plt.show()
+<p></p>
+# ------------------------------------------------------------
+# 9. CALCULATE FINAL MEAN SQUARED ERROR
+# ------------------------------------------------------------
+<p></p>
+mse = np.mean((Y - Y_pred)**2)
+<p></p>
+print("\nFINAL MEAN SQUARED ERROR:", mse)
+<p></p>
+# ============================================================
+# END OF PROGRAM
+# ============================================================
+</code>
+</pre>
+</fieldset>
+
+<h2>
+<a name="N10089"><span class="header">1.2</span>.
+R</a>
+</h2>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# ============================================================
+# MATRIX REGRESSION USING A NEURAL NETWORK IN R
+#
+# Model: y = A x + b
+#
+# p input nodes, q output nodes
+# No hidden layer; no nonlinear activation.
+# Keras performs backpropagation and gradient descent.
+# ============================================================
+<p></p>
+# Install once if necessary:
+# install.packages("keras3")
+# library(keras3)
+#
+# If the required Keras backend is not installed, follow
+# the keras3 installation instructions for your system.
+<p></p>
+library(keras3)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10096"><span class="header">1.2.1</span>.  Generate artificial data</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+set.seed(42)
+<p></p>
+n = 1000       # Number of observations
+p = 3          # Number of input variables
+q = 2          # Number of output variables
+<p></p>
+# Each row of X is one observation
+X = matrix(rnorm(n * p), nrow = n, ncol = p)
+<p></p>
+# True parameter matrix and bias vector
+A_true = matrix(
+  c(2, -1, 0.5,
+    1,  3, -2),
+  nrow = q, byrow = TRUE
+)
+<p></p>
+b_true = c(4, -2)
+<p></p>
+# Generate Y = X A' + b
+Y = X %*% t(A_true) +
+     matrix(b_true, nrow = n, ncol = q, byrow = TRUE)
+<p></p>
+# Add a little random noise
+Y = Y + matrix(rnorm(n * q, sd = 0.1), nrow = n)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100AA"><span class="header">1.2.2</span>.  Define the neural network</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+model = keras_model_sequential() |&gt;
+  layer_dense(
+    units = q,
+    activation = "linear",
+    use_bias = TRUE,
+    input_shape = c(p)
+  )
+<p></p>
+# Notice:
+ There is only one Dense layer.
+ It has q output nodes.
+ Its activation is linear.
+ It includes a bias.
+#
+# Therefore this network represents Y = X W + b,
+# where W is a p x q matrix.
+#
+# In our mathematical notation, A = t(W).
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100B4"><span class="header">1.2.3</span>.  Compile the model</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+model |&gt; compile(
+  optimizer = optimizer_sgd(learning_rate = 0.01),
+  loss = "mean_squared_error"
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100BC"><span class="header">1.2.4</span>.  Train the network</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+history = model |&gt; fit(
+  x = X,
+  y = Y,
+  epochs = 500,
+  batch_size = 32,
+  verbose = 0
+)
+<p></p>
+# batch_size = 32 means mini-batch gradient descent.
+# For full-batch gradient descent, use batch_size = n.
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100C6"><span class="header">1.2.5</span>.  Extract the estimated parameters</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+weights = model |&gt; get_weights()
+<p></p>
+# First element is the p x q weight matrix
+# Second element is the q-dimensional bias vector
+<p></p>
+W_hat = weights\frac 1
+b_hat = as.vector(weights\frac 2)
+<p></p>
+# Convert to our mathematical convention:
+# y = A x + b, with A of dimension q x p
+<p></p>
+A_hat = t(W_hat)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100D6"><span class="header">1.2.6</span>.  Display the results</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+cat("\nTrue A:\n")
+print(A_true)
+<p></p>
+cat("\nEstimated A:\n")
+print(A_hat)
+<p></p>
+cat("\nTrue b:\n")
+print(b_true)
+<p></p>
+cat("\nEstimated b:\n")
+print(b_hat)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100E4"><span class="header">1.2.7</span>.  Predictions and mean squared error</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+Y_pred = predict(model, X)
+<p></p>
+final_mse = mean((Y - Y_pred)^2)
+<p></p>
+cat("\nFinal mean squared error:\n")
+print(final_mse)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100F0"><span class="header">1.2.8</span>.  Plot the training loss</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+plot(
+  history$metrics$loss,
+  type = "l",
+  xlab = "Epoch",
+  ylab = "Mean squared error",
+  main = "Training loss"
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

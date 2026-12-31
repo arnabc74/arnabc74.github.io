@@ -1,0 +1,518 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Sun Dec 27 20:32:37 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Monte Carlo techniques</h3>
+<ul>
+<li>1. <a href="#N10007">Monte Carlo techniques</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000C">Generating random numbers</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N1000F">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. <a href="#N1001E">R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N10028">Plotting barplot or histogram</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. <a href="#N1002B">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. <a href="#N1004B">R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.3. <a href="#N10059">Using $Unif(0,1)$ random numbers</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.4. <a href="#N10088">Empirical Cumulative Distribution Function</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.4.1. <a href="#N1008B">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.4.2. <a href="#N1009D">R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.5. <a href="#N100A5">Sampling distribution</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Monte Carlo techniques</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Monte Carlo techniques</a>
+</h1>
+A computer is a deterministic machine. Yet it can produce
+(pseudo)-random numbers. We shall not go into the "pseudo" part
+here. 
+<p></p>
+
+<h2>
+<a name="N1000C"><span class="header">1.1</span>.
+Generating random numbers</a>
+</h2>
+
+<h3>
+<a name="N1000F"><span class="header">1.1.1</span>. Python</a>
+</h3>
+We shall always start with these. 
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+import numpy as np
+<p></p>
+rng = np.random.default_rng(seed=12345)
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+x = rng.choice(population, sampleSize,replace = TRUE, prob = probs)
+x = rng.binomial(n=10, p=0.4, size=1000)
+x = rng.poisson(lam=4, size=1000)
+x = rng.geometric(p=0.3, size=1000) #number of trials until first success
+x = rng.uniform(low=0, high=1, size=1000)
+x = rng.normal(loc=0, scale=1, size=1000) #scale is sd
+x = rng.exponential(scale=1, size=1000) #scale = mean = 1/rate
+x = rng.gamma(shape=2, scale=2, size=1000)
+x = rng.beta(a=2, b=5, size=1000)
+x = rng.chisquare(df=5, size=1000)
+x = rng.standard_t(df=5, size=1000)
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N1001E"><span class="header">1.1.2</span>. R</a>
+</h3>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+set.seed(12345)
+x = sample(...)
+x = rbinom(1000, size = 1, prob = 0.4)
+x = rbinom(1000, size = 10, prob = 0.3)
+x = rpois(1000, lambda = 4)
+x = rgeom(1000, prob = 0.3) + 1,
+x = runif(1000, min = 0, max = 1)
+x = rnorm(1000, mean = 0, sd = 1)
+x = rexp(1000, rate = 1)
+x = rgamma(1000, shape = 2, scale = 2)
+x = rbeta(1000, shape1 = 2, shape2 = 5)
+x = rchisq(1000, df = 5)
+x = rt(1000, df = 5)
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h2>
+<a name="N10028"><span class="header">1.2</span>.
+Plotting barplot or histogram</a>
+</h2>
+
+<h3>
+<a name="N1002B"><span class="header">1.2.1</span>. Python</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+  # ------------------------------------------------------------
+  # 4. Plot bar charts / histograms and ECDFs
+  # ------------------------------------------------------------
+<p></p>
+  def plot_distribution(name, x):
+<p></p>
+      is_discrete = name in discrete_distributions
+<p></p>
+      fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+<p></p>
+      # --------------------------------------------------------
+      # Left plot: bar chart for discrete distributions,
+      #            histogram for continuous distributions
+      # --------------------------------------------------------
+<p></p>
+      if is_discrete:
+<p></p>
+          values, counts = np.unique(x, return_counts=True)
+<p></p>
+          # Relative frequencies
+          proportions = counts / len(x)
+<p></p>
+          axes[0].bar(
+              values,
+              proportions,
+              width=0.8,
+              edgecolor="black"
+          )
+<p></p>
+          axes[0].set_xlabel("Value")
+          axes[0].set_ylabel("Relative frequency")
+          axes[0].set_title(name + " - Bar chart")
+<p></p>
+      else:
+<p></p>
+          axes[0].hist(
+              x,
+              bins=40,
+              density=True,
+              edgecolor="black",
+              alpha=0.7
+          )
+<p></p>
+          axes[0].set_xlabel("Value")
+          axes[0].set_ylabel("Density")
+          axes[0].set_title(name + " - Histogram")
+</code>
+</pre>
+</fieldset>
+
+<h3>
+<a name="N1004B"><span class="header">1.2.2</span>. R</a>
+</h3>
+
+<p></p>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+frequencies = table(x)
+proportions = frequencies / length(x)
+<p></p>
+barplot(proportions,names.arg = names(frequencies),
+  ylab = "Relative frequency")
+<p></p>
+hist(x,breaks = 40,probability = TRUE)
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h2>
+<a name="N10059"><span class="header">1.3</span>.
+Using $Unif(0,1)$ random numbers</a>
+</h2>
+R and Python are loaded with functions to generate random numbers
+from standard distributions. But what if you have to generate
+random numbers from a non-standard distribution?
+<p></p>
+It is a surprising fact that you can simulate from any
+distribution starting from $Unif(0,1)$ random numbers. If
+the target distribution has CDF $F(x),$ then you first
+compute its inverse $F ^{-1}(x).$ If $F(x)$ happens to
+be non-invertible, then work with $F^-(x) = \min\{t:F(t)\geq x\}.$
+<p></p>
+Now generate $U\sim Unif(0,1).$ Then $F^-(U)$ will have
+CDF $F(x).$
+<p></p>
+
+<p>
+<b>EXAMPLE 1:</b>&nbsp;
+Use this technique to generate random numbers with
+density $f(x) = 2x$ for $x\in[0,1]$ (and 0 else).
+ ■
+</p>
+
+<p></p>
+
+<h2>
+<a name="N10088"><span class="header">1.4</span>.
+Empirical Cumulative Distribution Function</a>
+</h2>
+
+<h3>
+<a name="N1008B"><span class="header">1.4.1</span>. Python</a>
+</h3>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+sorted_x = np.sort(x)
+<p></p>
+ecdf_y = np.arange(1, len(x) + 1) / len(x)
+<p></p>
+axes[1].step(
+    sorted_x,
+    ecdf_y,
+    where="post"
+)
+<p></p>
+axes[1].set_xlabel("Value")
+axes[1].set_ylabel("Empirical cumulative probability")
+axes[1].set_title(name + " - ECDF")
+<p></p>
+axes[1].set_ylim(0, 1.02)
+axes[1].grid(alpha=0.3)
+<p></p>
+plt.tight_layout()
+plt.show()
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h3>
+<a name="N1009D"><span class="header">1.4.2</span>. R</a>
+</h3>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+plot(ecdf(x))
+</code>
+</pre>
+</fieldset>
+
+<p></p>
+
+<h2>
+<a name="N100A5"><span class="header">1.5</span>.
+Sampling distribution</a>
+</h2>
+Suppose we have a random sample $X_1,...,X_n$ from some
+underlying distribution. If we compute some
+statiatic $T(X_1,...,X_n)$ based on this random sample,
+then $T(X_1,...,X_n)$ is a random variable. Its distribution
+is called its <b><font color="red" size="40">sampling distribution</font></b>. In particular
+its standard deviation is called the <b><font color="red" size="40">standard error</font></b>
+of $T.$ Simulation is one possible way to estimate the
+standard error of a statistic if the underlying distribution can
+be simulated from.
+<p></p>
+
+<p>
+<b>EXAMPLE 2:</b>&nbsp;Estimate the standard error of the sample median of a
+random sample of size 10 from the $Poi(2)$
+distribution.<p></p>
+<b>SOLUTION:</b>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+vals = numeric(500)
+for(i in 1:500) {
+  vals[i] = median(rpois(10,lam=2))
+}
+print(sd(vals))
+</code>
+</pre>
+</fieldset>
+ ■
+</p>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>

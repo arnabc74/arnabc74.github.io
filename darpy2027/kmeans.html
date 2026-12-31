@@ -1,0 +1,695 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:arnab="xalan://FileDumper" xmlns:java="java">
+<head>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<link rel="stylesheet" type="text/css" href="../tools/ctut.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah"/>
+<link type="text/css" rel="stylesheet" href="../tools/style.css"/>
+<style type="text/css">@font-face {font-family: SHREE_BAN_OTF_0592;src: local("../tools/SHREE_BAN_OTF_0592"),url(../tools/SHREE-BAN-OTF-new.woff) format("opentype");</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script src="../tools/jquery-1.10.2.min.js"></script>
+
+<link href="../tools/default.min.css" rel="stylesheet"/>
+<link href="../tools/highlightjs-copy.min.css" rel="stylesheet"/>
+<script src="../tools/highlight.min.js">script not working</script>
+<script src="../tools/highlightjs-copy.min.js">script not working</script>
+<script>    hljs.addPlugin(new CopyButtonPlugin());hljs.highlightAll();</script>
+<script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" type="module">script
+not working</script>
+<script>
+aha = function(code) {
+  window.open("https://rdrr.io/snippets/embed/?code="+code)
+}
+
+togglePhoto = function(photoId) {
+   var me = document.getElementById("pic_"+photoId)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else if (me.style.display=="none"){
+     me.style.display="block";
+   }
+}
+
+hideShow = function(lb) {
+   var me = document.getElementById(lb)
+   if(me.style.display=="block"){
+     me.style.display="none";
+   }
+   else {
+     me.style.display="block";
+   }
+}
+
+grabData = function(data){
+  return "https://farm"+data.photo.farm+".staticflickr.com/"+data.photo.server+"/"+data.photo.id+"_"+
+            data.photo.secret+".jpg"
+}
+
+fromFlickr = function(photoId) {
+
+$.getJSON("https://api.flickr.com/services/rest/?method=flickr.photos.getInfo&api_key=23a138c73bdbe1e68601aa7866924e62&user_id=109924623@N07&photo_id="+photoId+"&lang=en-us&format=json&jsoncallback=?",
+  function(data) {
+    imgURL = grabData(data)
+    var l = document.getElementById("lnk_"+photoId)
+    l.href = "https://www.flickr.com/photos/109924623@N07/"+photoId
+    var i = document.getElementById("pic_"+photoId)
+    i.src=imgURL
+    i.onload = function() {
+      document.getElementById("status_"+photoId).innerHTML="[Image loaded. Click to show/hide.]"
+    }
+  })
+}
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js","color.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]},
+    TeX: {
+      Macros: {
+        h: ["{\\hat #1}",1],
+        b: ["{\\overline #1}", 1],
+        row: "{\\mathcal R}",
+        col: "{\\mathcal C}",
+        nul: "{\\mathcal N}"
+      }
+    }
+  });
+</script>
+<style>
+body,table {
+  margin: 0;
+  font-size: 40;
+  background: var(--all-bg,#fff);
+  color: var(--all-fg,#000);
+}
+
+a:link {
+  color: var(--link-col,#00f);
+}
+
+.ans {
+  display:none;
+  background: var(--ans-bg,#cfc);
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  display: inline-block;
+  background: #555;
+  color: #f1f1f1;
+}
+
+.cu {
+  background: #ffcccc;
+}
+
+.bu {
+  background: #ccccff;
+}
+
+.scrpt {
+  margin:10px;
+  background: #222;
+  border-left: 5px solid black;
+}
+
+.box {
+  background-color: yellow; 
+  //border: 2px solid black;
+  display: inline-block;
+}
+
+.hl {
+  list-style-type: upper-alpha;
+}
+
+.hand {
+font-family: 'Gloria Hallelujah', cursive;
+color: #055;
+}
+</style>
+<script>
+window.onscroll = function() {myFunction()};
+window.onload = function() {myInit()};
+
+var header, tphldr;
+function myInit() {
+  header = document.getElementsByClassName("header");
+  tphldr = document.getElementById("topholder");
+}
+
+function myFunction() {
+  var index = -1
+  for(i=0;i<header.length;i++) {
+    if (window.pageYOffset > header[i].offsetTop) {
+       index = i
+    }
+    else {
+       break
+    }
+  }
+
+  if(index < 0) 
+    tphldr.innerHTML = "";
+  else
+    tphldr.innerHTML = header[index].innerHTML
+}
+</script><script type="text/javascript" src="https://arnabc74.github.io/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script type="text/javascript" src="file:///home/asu/na/v/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><script src="../tools/htmlwidgets.js"></script>
+<link href="../tools/rgl.css" rel="stylesheet"></link>
+<script src="../tools/rglClass.src.js"></script>
+<script src="../tools/CanvasMatrix.src.js"></script>
+<script src="../tools/rglWebGL.js"></script>
+</head><body>
+<div class="sticky" id="topholder"> </div>
+<a href="http://web.isical.ac.in/~arnabc/">[Home]</a>
+<table width="100%">
+<tr>
+<td align="right">
+<i>Last
+updated on:
+Thu Dec 24 19:56:15 IST 2026</i>
+</td>
+</tr>
+</table>
+<script>
+isLight = true
+function daynight() {
+  let r = document.documentElement;
+  isLight = !isLight
+  if(isLight) {
+    r.style.setProperty('--all-bg','#fff')
+    r.style.setProperty('--all-fg','#000')
+    r.style.setProperty('--ans-bg','#cfc')
+    r.style.setProperty('--link-col','#00f')
+  }
+  else {
+    r.style.setProperty('--all-bg','#000')
+    r.style.setProperty('--all-fg','#fff')
+    r.style.setProperty('--ans-bg','#222')
+    r.style.setProperty('--link-col','#ff0')
+  }
+}
+</script>
+<button onclick="daynight()">Dark/Light</button>
+<h3>Clustering</h3>
+<ul>
+<li>1. <a href="#N10007">Clustering</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.1. <a href="#N1000A">Python</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. <a href="#N10017"> Generate bivariate data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. <a href="#N1002F"> Plot the original data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.3. <a href="#N1003B"> Perform K-means clustering</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.4. <a href="#N10053"> Plot K-means clustering results</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.5. <a href="#N10061"> Compare true and estimated clusters</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;1.2. <a href="#N10068">R</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. <a href="#N10071"> Generate bivariate data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. <a href="#N10089"> Plot the original data</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.3. <a href="#N10093"> Perform K-means clustering</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.4. <a href="#N100A7"> Plot K-means clustering results</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.5. <a href="#N100B3"> Compare true and estimated clusters</a>
+</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.6. <a href="#N100BD"> Experiment: Try k = 2 and k = 4</a>
+</li>
+</ul>
+<hr/>
+
+<title xmlns="">Clustering</title>
+
+<h1>
+<a name="N10007"><span class="header">1</span>. Clustering</a>
+</h1>
+
+<h2>
+<a name="N1000A"><span class="header">1.1</span>.
+Python</a>
+</h2>
+
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+# ============================================
+# Bivariate data generation and K-means
+# Three clusters, 100 observations
+# ============================================
+<p></p>
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+<p></p>
+from sklearn.cluster import KMeans
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10017"><span class="header">1.1.1</span>.  Generate bivariate data</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+np.random.seed(123)
+<p></p>
+# Cluster 1: clearly separated
+C1 = np.random.multivariate_normal(
+    mean=[0, 0],
+    cov=\frac{0.25, 0], [0, 0.25},
+    size=35
+)
+<p></p>
+# Cluster 2: close to cluster 3
+C2 = np.random.multivariate_normal(
+    mean=[5, 0],
+    cov=\frac{1.44, 0], [0, 1.44},
+    size=33
+)
+<p></p>
+# Cluster 3: slightly overlapping with cluster 2
+C3 = np.random.multivariate_normal(
+    mean=[7, 0.5],
+    cov=\frac{1.44, 0], [0, 1.44},
+    size=32
+)
+<p></p>
+# Combine observations
+X = np.vstack((C1, C2, C3))
+<p></p>
+# True labels (used only for comparison)
+true_labels = np.array(
+    [1]*35 + [2]*33 + [3]*32
+)
+<p></p>
+data = pd.DataFrame(X, columns=["X1", "X2"])
+data["TrueCluster"] = true_labels
+<p></p>
+print("First few observations:")
+print(data.head())
+<p></p>
+print("\nDataset size:", data.shape)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1002F"><span class="header">1.1.2</span>.  Plot the original data</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+plt.figure(figsize=(8, 6))
+<p></p>
+for c in [1, 2, 3]:
+    subset = data[data["TrueCluster"] == c]
+    plt.scatter(
+        subset["X1"],
+        subset["X2"],
+        label=f"True cluster {c}"
+    )
+<p></p>
+plt.xlabel("X1")
+plt.ylabel("X2")
+plt.title("Original Bivariate Data")
+plt.legend()
+plt.grid(True)
+plt.show()
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N1003B"><span class="header">1.1.3</span>.  Perform K-means clustering</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+# IMPORTANT:
+# TrueCluster is NOT supplied to K-means.
+<p></p>
+kmeans = KMeans(
+    n_clusters=3,
+    init="k-means++",
+    n_init=20,
+    random_state=123
+)
+<p></p>
+kmeans.fit(X)
+<p></p>
+# Estimated cluster membership
+predicted_labels = kmeans.labels_
+<p></p>
+# Add estimated labels to dataframe
+data["KMeansCluster"] = predicted_labels + 1
+<p></p>
+# Estimated cluster centres
+centres = kmeans.cluster_centers_
+<p></p>
+print("\nEstimated cluster centres:")
+print(centres)
+<p></p>
+print("\nCluster membership:")
+print(data["KMeansCluster"].value_counts().sort_index())
+<p></p>
+print("\nInertia (within-cluster sum of squares):")
+print(kmeans.inertia_)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10053"><span class="header">1.1.4</span>.  Plot K-means clustering results</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+plt.figure(figsize=(8, 6))
+<p></p>
+plt.scatter(
+    X[:, 0],
+    X[:, 1],
+    c=predicted_labels,
+    cmap="viridis",
+    s=45
+)
+<p></p>
+plt.scatter(
+    centres[:, 0],
+    centres[:, 1],
+    marker="X",
+    color="red",
+    s=200,
+    label="Cluster centres"
+)
+<p></p>
+plt.xlabel("X1")
+plt.ylabel("X2")
+plt.title("K-means Clustering (k=3)")
+plt.legend()
+plt.grid(True)
+plt.show()
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10061"><span class="header">1.1.5</span>.  Compare true and estimated clusters</a>
+</h3>
+<fieldset>
+<legend>Python:</legend>
+<pre>
+<code class="language-python">
+
+<p></p>
+print("\nTrue versus estimated cluster membership:")
+print(pd.crosstab(
+    data["TrueCluster"],
+    data["KMeansCluster"]
+))</code>
+</pre>
+</fieldset>
+
+<h2>
+<a name="N10068"><span class="header">1.2</span>.
+R</a>
+</h2>
+
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# ============================================
+# Bivariate data generation and K-means
+# Three clusters, 100 observations
+# ============================================
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10071"><span class="header">1.2.1</span>.  Generate bivariate data</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+set.seed(123)
+<p></p>
+# Cluster 1: clearly separated
+C1 &lt;- matrix(
+  rnorm(35 * 2),
+  ncol = 2
+) %*% chol(matrix(c(0.25, 0, 0, 0.25), 2, 2)) +
+  matrix(c(0, 0), nrow = 35, ncol = 2, byrow = TRUE)
+<p></p>
+# Cluster 2: close to cluster 3
+C2 &lt;- matrix(
+  rnorm(33 * 2),
+  ncol = 2
+) %*% chol(matrix(c(1.44, 0, 0, 1.44), 2, 2)) +
+  matrix(c(5, 0), nrow = 33, ncol = 2, byrow = TRUE)
+<p></p>
+# Cluster 3: slightly overlapping with cluster 2
+C3 &lt;- matrix(
+  rnorm(32 * 2),
+  ncol = 2
+) %*% chol(matrix(c(1.44, 0, 0, 1.44), 2, 2)) +
+  matrix(c(7, 0.5), nrow = 32, ncol = 2, byrow = TRUE)
+<p></p>
+# Combine observations
+X &lt;- rbind(C1, C2, C3)
+<p></p>
+# True cluster labels (for comparison only)
+true_labels &lt;- factor(
+  c(rep(1, 35), rep(2, 33), rep(3, 32))
+)
+<p></p>
+data &lt;- data.frame(
+  X1 = X[, 1],
+  X2 = X[, 2],
+  TrueCluster = true_labels
+)
+<p></p>
+cat("First few observations:\n")
+print(head(data))
+<p></p>
+cat("\nDataset dimensions:\n")
+print(dim(data))
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10089"><span class="header">1.2.2</span>.  Plot the original data</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+plot(
+  data$X1, data$X2,
+  col = as.integer(data$TrueCluster),
+  pch = 19,
+  xlab = "X1",
+  ylab = "X2",
+  main = "Original Bivariate Data"
+)
+<p></p>
+legend(
+  "topright",
+  legend = paste("True cluster", 1:3),
+  col = 1:3,
+  pch = 19
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N10093"><span class="header">1.2.3</span>.  Perform K-means clustering</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+# TrueCluster is NOT supplied to K-means.
+<p></p>
+set.seed(123)
+<p></p>
+kmeans_model &lt;- kmeans(
+  X,
+  centers = 3,
+  nstart = 20,
+  iter.max = 100
+)
+<p></p>
+# Estimated cluster membership
+data$KMeansCluster &lt;- factor(kmeans_model$cluster)
+<p></p>
+# Estimated cluster centres
+cat("\nEstimated cluster centres:\n")
+print(kmeans_model$centers)
+<p></p>
+cat("\nCluster membership:\n")
+print(table(data$KMeansCluster))
+<p></p>
+cat("\nWithin-cluster sum of squares:\n")
+print(kmeans_model$tot.withinss)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100A7"><span class="header">1.2.4</span>.  Plot K-means clustering results</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+plot(
+  X[, 1], X[, 2],
+  col = kmeans_model$cluster,
+  pch = 19,
+  xlab = "X1",
+  ylab = "X2",
+  main = "K-means Clustering (k=3)"
+)
+<p></p>
+points(
+  kmeans_model$centers[, 1],
+  kmeans_model$centers[, 2],
+  col = "red",
+  pch = 8,
+  cex = 2,
+  lwd = 3
+)
+<p></p>
+legend(
+  "topright",
+  legend = c(
+    paste("Cluster", 1:3),
+    "Cluster centres"
+  ),
+  col = c(1:3, "red"),
+  pch = c(19, 19, 19, 8)
+)
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100B3"><span class="header">1.2.5</span>.  Compare true and estimated clusters</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+cat("\nTrue versus estimated cluster membership:\n")
+<p></p>
+print(table(
+  True = data$TrueCluster,
+  Estimated = data$KMeansCluster
+))
+<p></p>
+
+</code>
+</pre>
+</fieldset>
+<h3>
+<a name="N100BD"><span class="header">1.2.6</span>.  Experiment: Try k = 2 and k = 4</a>
+</h3>
+<fieldset>
+<legend>R:</legend>
+<pre>
+<code class="language-r">
+
+<p></p>
+for (k in c(2, 4)) {
+<p></p>
+  set.seed(123)
+<p></p>
+  model &lt;- kmeans(
+    X,
+    centers = k,
+    nstart = 20
+  )
+<p></p>
+  cat("\nResults for k =", k, "\n")
+  print(table(model$cluster))
+<p></p>
+  plot(
+    X[, 1], X[, 2],
+    col = model$cluster,
+    pch = 19,
+    xlab = "X1",
+    ylab = "X2",
+    main = paste("K-means with k =", k)
+  )
+<p></p>
+  points(
+    model$centers[, 1],
+    model$centers[, 2],
+    col = "red",
+    pch = 8,
+    cex = 2,
+    lwd = 3
+  )
+}</code>
+</pre>
+</fieldset>
+
+<hr xmlns="http://www.w3.org/1999/xhtml"/>
+<table width="100%" border="0">
+<tr>
+<td align="left"/>
+<td align="right"/>
+</tr>
+</table>
+<hr/></body></html>
