@@ -1,1 +1,0 @@
-/home/asu/na/s/othernotes/isi/isijrfmult/tmp/Data/pca.R
